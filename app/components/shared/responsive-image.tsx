@@ -10,12 +10,23 @@ const ratios = {
   "16/9": "aspect-video",
 } as const
 
+const focuses = {
+  center: "object-center",
+  top: "object-top",
+  left: "object-left",
+  right: "object-right",
+} as const
+
 type ResponsiveImageProps = {
   /** Image URL. Leave empty to show a neutral placeholder until the photo exists. */
   src?: string
+  /** Width variants, as an img srcset string. */
+  srcSet?: string
   /** Describes what is in the photo. Never "image of". */
   alt: string
   ratio: keyof typeof ratios
+  /** Which part of the photo stays in view when it is cropped to the ratio. */
+  focus?: keyof typeof focuses
   /** The first image on a page (the LCP element). Loads eagerly at high priority. */
   priority?: boolean
   sizes?: string
@@ -25,12 +36,22 @@ type ResponsiveImageProps = {
 /** The only way pages render photographs. Always sets dimensions and loading. */
 export function ResponsiveImage({
   src,
+  srcSet,
   alt,
   ratio,
+  focus = "center",
   priority = false,
-  sizes = "(min-width: 1024px) 40vw, 100vw",
+  sizes,
   className,
 }: ResponsiveImageProps) {
+  // A portrait crop of a landscape photo uses only part of the picture, so it
+  // needs a larger file than its on-screen width suggests.
+  const sizesHint =
+    sizes ??
+    (ratio === "4/5"
+      ? "(min-width: 1024px) 60vw, 130vw"
+      : "(min-width: 1024px) 40vw, 100vw")
+
   const frame = cn(
     "w-full overflow-hidden rounded-lg bg-muted",
     ratios[ratio],
@@ -52,12 +73,13 @@ export function ResponsiveImage({
     <div className={frame}>
       <img
         src={src}
+        srcSet={srcSet}
         alt={alt}
-        sizes={sizes}
+        sizes={sizesHint}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        className="size-full object-cover"
+        className={cn("size-full object-cover", focuses[focus])}
       />
     </div>
   )

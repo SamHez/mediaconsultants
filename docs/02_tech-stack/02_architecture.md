@@ -97,6 +97,8 @@ Insights posts (Phase 2) are MDX files with frontmatter: title, description, dat
 
 ## Images
 
-- **At launch** images are plain `<img>` elements rendered by `ResponsiveImage`, which sets dimensions, `alt`, `sizes`, lazy loading and `fetchpriority`. Photos go in `public/images/` as already-optimised AVIF or WebP files (decision D18).
-- **Later** (Phase 8) an image pipeline converts originals to AVIF and WebP at several widths.
-- The hero image is the page's LCP element. It gets `fetchpriority="high"` and no lazy loading.
+- Originals (about 1600 px JPEGs) live in `assets-src/photos/`, with their sources and licences in `CREDITS.md`.
+- `pnpm images` (`scripts/make-images.mjs`, using `sharp`) writes WebP at 640, 960 and 1440 px to `public/images/`. The output is committed, so builds and CI never run `sharp`.
+- `app/content/images.ts` maps each photo to its `src` and `srcSet`. Pages spread one into `ResponsiveImage` and add their own `alt`.
+- `ResponsiveImage` sets `sizes`, lazy loading and `fetchpriority`. Portrait (4:5) crops request larger files, because they use only part of a landscape photo.
+- The hero image is the page's LCP element: `priority` gives it `fetchpriority="high"` and no lazy loading, and React emits a matching preload link.

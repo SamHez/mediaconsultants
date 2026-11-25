@@ -7,12 +7,33 @@ import { ServiceDirectory } from "~/components/blocks/service-directory"
 import { ServiceList } from "~/components/blocks/service-list"
 import { PageHeader } from "~/components/shared/page-header"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
-import { getPillar, pillars } from "~/content/services"
+import { photos, type PhotoKey } from "~/content/images"
+import { getPillar, pillars, type PillarSlug } from "~/content/services"
 import { serviceByPillar } from "~/lib/contact-schema"
 import { breadcrumbSchema, faqSchema, serviceSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 import type { Route } from "./+types/services.$slug"
+
+/** The photo and an honest description of it for each practice area. */
+const pillarPhotos: Record<PillarSlug, { photo: PhotoKey; alt: string }> = {
+  "media-relations": {
+    photo: "newspapers",
+    alt: "A stack of folded newspapers on a table",
+  },
+  "research-reputation": {
+    photo: "researchCharts",
+    alt: "Colleagues around a table pointing at printed charts and graphs",
+  },
+  "digital-branding": {
+    photo: "designLaptop",
+    alt: "A woman working on a laptop that shows a design moodboard",
+  },
+  "production-events": {
+    photo: "cameraCrew",
+    alt: "A camera operator and a sound technician filming an outdoor interview with a microphone",
+  },
+}
 
 export function meta({ params }: Route.MetaArgs) {
   const pillar = getPillar(params.slug)
@@ -53,7 +74,8 @@ export default function ServicePillarPage({ params }: Route.ComponentProps) {
         lead={pillar.tagline}
         media={
           <ResponsiveImage
-            alt={`${pillar.short} work by Media Consultants Limited`}
+            {...photos[pillarPhotos[pillar.slug].photo]}
+            alt={pillarPhotos[pillar.slug].alt}
             ratio="4/3"
             priority
           />

@@ -46,8 +46,9 @@ Avoid handshakes, people in headsets, laptop-on-a-desk flat-lays, mostly non-Afr
 
 ### Sources and licensing
 
-- Use Unsplash or Pexels (free commercial licence), preferring photographers based in Uganda or East Africa.
-- Record every image in `app/assets/images/CREDITS.md` with the file name, source URL, photographer and licence.
+- Stock photos come from Pexels or Unsplash (free commercial licences), preferring African subjects and settings.
+- Every photo is logged in `assets-src/photos/CREDITS.md` with its source URL and licence.
+- Alt text describes what is pictured. A stock photo is never described as MCL staff, clients or work.
 - Replace stock with real MCL photography as it becomes available (open question Q9).
 
 ### Treatment

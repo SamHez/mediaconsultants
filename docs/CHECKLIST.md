@@ -40,7 +40,7 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 - [x] Button `inverse` and `inverse-outline` variants, Alert `success` variant
 - [x] Layout components: Container, Section, SkipLink, Breadcrumbs, SiteHeader, MobileNav, SiteFooter
 - [x] Shared components: Logo, Eyebrow, SectionHeading, PageHeader, ArrowLink, ButtonLink, CheckList, ResponsiveImage, Prose, ContactMethod
-- [ ] Image pipeline (AVIF and WebP, `srcset`). Pages use a plain `<img>` for now (D18).
+- [x] Image pipeline: `pnpm images` converts `assets-src/photos` to WebP at three widths (D18)
 - [ ] A component preview route to review every component in one place. Skipped for launch.
 
 ## Phase 3: Content and layout shell
@@ -48,11 +48,11 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 - [x] `app/content/site.ts`: contacts, hours, registration, navigation
 - [x] `services.ts`, `company.ts` (process, advantages, purpose, values, team, clients, media houses)
 - [x] `lib/seo.ts` `buildMeta()`, `lib/schema.ts` builders, `lib/site-routes.ts`
-- [ ] Stock photos chosen, downloaded and logged in `CREDITS.md`. Every image slot shows a neutral placeholder until then.
+- [x] Stock photos chosen, processed and logged in `assets-src/photos/CREDITS.md` (D19)
 
 ## Phase 4: Pages (launch)
 
-- [~] Home: all launch sections built ([spec](04_pages/01_home.md)). Needs real photography.
+- [x] Home: all launch sections built, with stock photography ([spec](04_pages/01_home.md))
 - [~] About, including leadership and credentials ([spec](04_pages/02_about.md)). Team shows initials until headshots arrive.
 - [x] Services index ([spec](04_pages/03_services.md))
 - [x] Pillar pages: Media Relations, Research & Reputation, Digital & Branding, Production & Events
@@ -78,13 +78,13 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 
 ## Phase 6: Quality
 
-- [~] Layout checked at 1440 and 390 px (Home and inner pages). Still to do: 768 and 1024.
-- [ ] Lighthouse mobile at 95 or above in all 4 categories on Home, a pillar page and Contact
-- [ ] Performance budgets met ([05_performance-and-accessibility.md](02_tech-stack/05_performance-and-accessibility.md))
-- [ ] Keyboard-only pass on every page, including the Services menu and the mobile menu
+- [x] No horizontal overflow at 390 px on Home, About, Services, a pillar page, Contact and Privacy (browser-checked 2026-11-25). Still to look at by eye: 768 and 1024 px.
+- [~] Lighthouse mobile (simulated slow 4G, local preview with gzip), 2026-11-25: Home 100/100/100/100, Contact 100/100/100/100, Media Relations 96/100/100/100. The pillar page's LCP is 2.8 s simulated, above the 2.0 s target. Re-run on the live host.
+- [~] Performance budgets: Home is 309 KiB total with LCP 0.8 s. Per-page JS budget not yet measured.
+- [~] Keyboard: first Tab stop is the Skip link, and focus moves to the first invalid form field. Still to do: a full keyboard pass through the Services menu and mobile menu.
 - [ ] Screen reader spot-check (NVDA or VoiceOver) on Home and Contact
 - [ ] Real devices: an Android phone on mobile data, plus desktop Chrome, Safari and Firefox
-- [ ] Form: success, validation and failure states tested in the browser against the endpoint
+- [x] Form tested in a real browser against the real PHP endpoint (2026-11-25): validation errors, focus on first error, preselected service, success message, and a correctly formed email written to the outbox. The failure state is still to test on the host.
 - [ ] Copy proofread against the source profiles. No invented facts.
 - [ ] AI-slop review against [principles](03_design-system/01_principles.md#banned-ai-slop-checklist)
 
@@ -105,9 +105,9 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 - [ ] Final logo (PC-and-mouse concept) swapped in (Q12)
 - [ ] Case study pages (Q7)
 - [ ] Testimonials (Q8)
-- [ ] Real photography (Q9)
+- [ ] Real photography to replace the stock photos (Q9)
 - [ ] Social links (Q10)
 - [ ] Insights blog with the first 3 posts (Q11)
 - [ ] Capability statement PDF
-- [ ] Image pipeline, per-page Open Graph images, `.ico` favicon and manifest
+- [ ] Per-page Open Graph images, `.ico` favicon and manifest
 - [ ] Playwright, axe and Lighthouse CI added to the pipeline

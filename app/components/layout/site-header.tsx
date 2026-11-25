@@ -12,7 +12,7 @@ import {
   NavigationMenuTrigger,
 } from "~/components/ui/navigation-menu"
 import { pillars } from "~/content/services"
-import { primaryNav, site } from "~/content/site"
+import { primaryNav } from "~/content/site"
 
 const plainLink =
   "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-muted aria-[current=page]:text-primary"
@@ -22,7 +22,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
       <div className="mx-auto flex h-16 w-full max-w-site items-center justify-between gap-6 px-(--gutter)">
-        <Link to="/" aria-label={`${site.name}, home`} className="rounded-md">
+        <Link to="/" className="rounded-md">
           <Logo />
         </Link>
 

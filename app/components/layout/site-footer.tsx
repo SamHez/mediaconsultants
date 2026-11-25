@@ -16,11 +16,7 @@ export function SiteFooter() {
     <footer className="bg-surface-inverse text-surface-inverse-foreground">
       <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-5 lg:col-span-4">
-          <Link
-            to="/"
-            aria-label={`${site.name}, home`}
-            className="w-fit rounded-md"
-          >
+          <Link to="/" className="w-fit rounded-md">
             <Logo tone="inverse" />
           </Link>
           <p className="text-lg font-medium">{site.tagline}</p>

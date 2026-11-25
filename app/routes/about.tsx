@@ -7,6 +7,7 @@ import { TeamGrid } from "~/components/blocks/team-grid"
 import { ValuesList } from "~/components/blocks/values-list"
 import { PageHeader } from "~/components/shared/page-header"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
+import { photos } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
@@ -40,7 +41,8 @@ export default function About() {
         title="Every campaign starts with evidence"
         media={
           <ResponsiveImage
-            alt="MCL staff at work in the Kampala office"
+            {...photos.teamSession}
+            alt="A group of colleagues in a bright meeting room discussing their work, one holding a tablet"
             ratio="4/5"
           />
         }

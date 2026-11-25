@@ -58,7 +58,7 @@ export function SectionHeading({
             <p
               className={cn(
                 "max-w-prose text-lead text-muted-foreground",
-                "group-data-[tone=brand]/section:text-primary-foreground/90",
+                "group-data-[tone=brand]/section:text-primary-foreground",
                 "group-data-[tone=inverse]/section:text-surface-inverse-foreground/80"
               )}
             >

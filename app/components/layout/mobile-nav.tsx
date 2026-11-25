@@ -46,7 +46,7 @@ export function MobileNav() {
         className="w-full max-w-sm gap-0 p-0"
       >
         <div className="flex items-center justify-between border-b px-(--gutter) py-3">
-          <Link to="/" aria-label={`${site.name} home`}>
+          <Link to="/">
             <Logo />
           </Link>
           <Button

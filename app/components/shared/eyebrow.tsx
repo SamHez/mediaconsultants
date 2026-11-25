@@ -20,7 +20,7 @@ export function Eyebrow({
     <p
       className={cn(
         "text-label font-medium text-primary uppercase",
-        "group-data-[tone=brand]/section:text-primary-foreground/85",
+        "group-data-[tone=brand]/section:text-primary-foreground",
         "group-data-[tone=inverse]/section:text-surface-inverse-foreground/75",
         className
       )}

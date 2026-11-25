@@ -8,6 +8,7 @@ import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceDirectory } from "~/components/blocks/service-directory"
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
+import { photos } from "~/content/images"
 import { pillars } from "~/content/services"
 import { localBusinessSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -33,8 +34,10 @@ export default function Home() {
         title="Journalism and technology, working as your communications team"
         media={
           <ResponsiveImage
-            alt="MCL team members reviewing a campaign plan together"
+            {...photos.teamMeeting}
+            alt="Four women at a meeting table in a bright office, listening to a colleague speak"
             ratio="4/5"
+            focus="right"
           />
         }
       >

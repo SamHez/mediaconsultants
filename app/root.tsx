@@ -10,10 +10,19 @@ import {
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 
+import hostGroteskLatin from "@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url"
+
 import type { Route } from "./+types/root"
 import "./app.css"
 
 export const links: Route.LinksFunction = () => [
+  {
+    rel: "preload",
+    href: hostGroteskLatin,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ]
 
