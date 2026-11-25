@@ -1,0 +1,54 @@
+import { RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react"
+import { Link } from "react-router"
+
+import { cn } from "~/lib/utils"
+
+type ArrowLinkProps = {
+  href: string
+  children: React.ReactNode
+  /** Opens in a new tab and shows the up-right arrow. */
+  external?: boolean
+  className?: string
+}
+
+/** Text link with an arrow that nudges forward on hover. */
+export function ArrowLink({
+  href,
+  children,
+  external,
+  className,
+}: ArrowLinkProps) {
+  const classes = cn(
+    "group/arrow-link inline-flex items-center gap-1.5 rounded-sm font-medium text-primary underline-offset-4 hover:underline",
+    className
+  )
+  const Icon = external ? RiArrowRightUpLine : RiArrowRightLine
+  const icon = (
+    <Icon
+      className="size-4 transition-transform duration-150 group-hover/arrow-link:translate-x-0.5"
+      aria-hidden="true"
+    />
+  )
+
+  if (external) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {children}
+        {icon}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    )
+  }
+
+  return (
+    <Link to={href} className={classes}>
+      {children}
+      {icon}
+    </Link>
+  )
+}

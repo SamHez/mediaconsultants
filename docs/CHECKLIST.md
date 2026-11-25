@@ -1,0 +1,113 @@
+# Build checklist
+
+Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` partly done (see the note beside it).
+
+**Last updated:** 2026-11-25
+
+## Phase 0: Planning
+
+- [x] Read client context (both profiles in `00_context_and_content/`)
+- [x] Resolve conflicts between profiles: domain, Jomayi name, core values ([decisions](01_project/02_decisions.md) D1–D3)
+- [x] Choose framework: React Router v8 static prerender (D10)
+- [x] Choose primary colour, font and icon set (D8, D9, D12)
+- [x] Choose hosting: Momentum Hosting (D14)
+- [x] Planning docs: brief, decisions, open questions
+- [x] Tech stack docs
+- [x] Design system docs
+- [x] Page specs for every launch page
+- [ ] Client answers to blocking questions Q1–Q6 ([open questions](01_project/03_open-questions.md))
+
+## Phase 1: Project setup
+
+- [x] Scaffold React Router v8 framework-mode app with pnpm
+- [x] `ssr: false` and `prerender` driven by `getStaticPaths()` in `react-router.config.ts`
+- [x] TypeScript strict and path alias `~/`
+- [x] Tailwind v4
+- [x] `shadcn init` on Base UI, with `components.json` aliases matching `~/` and Remix Icon as the icon library
+- [x] `@remixicon/react` and `@fontsource-variable/host-grotesk` installed
+- [x] ESLint (with jsx-a11y and react-hooks) and Prettier (with the Tailwind plugin)
+- [x] `pnpm check` script (typecheck, lint, format check, build)
+- [x] `.env.example` and `.gitignore`
+- [x] GitHub Actions CI (install, check, build with one retry) and a manual deploy workflow
+- [ ] First commit and push
+
+## Phase 2: Design system in code
+
+- [x] `app/app.css` tokens, as in [02_tokens.md](03_design-system/02_tokens.md)
+- [x] Tailwind default palette disabled (`--color-*: initial`)
+- [x] Base layer: focus ring, `text-wrap` rules, reduced-motion handling
+- [x] shadcn primitives added, converted to Remix Icon by the CLI, and tuned to the tokens
+- [x] Button `inverse` and `inverse-outline` variants, Alert `success` variant
+- [x] Layout components: Container, Section, SkipLink, Breadcrumbs, SiteHeader, MobileNav, SiteFooter
+- [x] Shared components: Logo, Eyebrow, SectionHeading, PageHeader, ArrowLink, ButtonLink, CheckList, ResponsiveImage, Prose, ContactMethod
+- [ ] Image pipeline (AVIF and WebP, `srcset`). Pages use a plain `<img>` for now (D18).
+- [ ] A component preview route to review every component in one place. Skipped for launch.
+
+## Phase 3: Content and layout shell
+
+- [x] `app/content/site.ts`: contacts, hours, registration, navigation
+- [x] `services.ts`, `company.ts` (process, advantages, purpose, values, team, clients, media houses)
+- [x] `lib/seo.ts` `buildMeta()`, `lib/schema.ts` builders, `lib/site-routes.ts`
+- [ ] Stock photos chosen, downloaded and logged in `CREDITS.md`. Every image slot shows a neutral placeholder until then.
+
+## Phase 4: Pages (launch)
+
+- [~] Home: all launch sections built ([spec](04_pages/01_home.md)). Needs real photography.
+- [~] About, including leadership and credentials ([spec](04_pages/02_about.md)). Team shows initials until headshots arrive.
+- [x] Services index ([spec](04_pages/03_services.md))
+- [x] Pillar pages: Media Relations, Research & Reputation, Digital & Branding, Production & Events
+- [x] Pillar FAQs drafted from the profile wording
+- [ ] Pillar FAQs approved by the client
+- [x] Our Work ([spec](04_pages/04_work.md))
+- [x] Contact page and form ([spec](04_pages/05_contact.md))
+- [x] PHP contact endpoint, tested locally: validation, origin check, honeypot, timing, header injection, rate limit
+- [ ] Contact endpoint tested on the real host with real email delivery
+- [x] Privacy policy drafted
+- [ ] Privacy policy reviewed by the client
+- [x] 404 page, prerendered at `/404` and copied to `404.html`
+
+## Phase 5: SEO
+
+- [x] Every route exports `meta` through `buildMeta()`
+- [~] Open Graph image: one site-wide image. Per-page images are a later improvement.
+- [x] JSON-LD: Organization, ProfessionalService, Service, FAQPage, BreadcrumbList
+- [x] `sitemap.xml` generated after build from the prerendered pages
+- [x] `robots.txt`
+- [~] Favicon: SVG only. No `.ico` or web manifest yet.
+- [ ] Rich Results Test passes for Home, a pillar page and Contact (needs the live site)
+
+## Phase 6: Quality
+
+- [~] Layout checked at 1440 and 390 px (Home and inner pages). Still to do: 768 and 1024.
+- [ ] Lighthouse mobile at 95 or above in all 4 categories on Home, a pillar page and Contact
+- [ ] Performance budgets met ([05_performance-and-accessibility.md](02_tech-stack/05_performance-and-accessibility.md))
+- [ ] Keyboard-only pass on every page, including the Services menu and the mobile menu
+- [ ] Screen reader spot-check (NVDA or VoiceOver) on Home and Contact
+- [ ] Real devices: an Android phone on mobile data, plus desktop Chrome, Safari and Firefox
+- [ ] Form: success, validation and failure states tested in the browser against the endpoint
+- [ ] Copy proofread against the source profiles. No invented facts.
+- [ ] AI-slop review against [principles](03_design-system/01_principles.md#banned-ai-slop-checklist)
+
+## Phase 7: Launch
+
+- [x] `public/.htaccess` written (HTTPS, www redirect, clean URLs, 404, caching, headers)
+- [ ] `.htaccess` rules tested on Momentum Hosting, including the 404 status and trailing-slash behaviour
+- [ ] Hosting access confirmed (Q1), staging subdomain set up
+- [ ] DNS pointed and HTTPS active
+- [ ] Contact config file placed above the web root, mailbox `noreply@` created
+- [ ] Google Search Console verified and sitemap submitted
+- [ ] Bing Webmaster Tools
+- [ ] Analytics (Q14)
+- [ ] Google Business Profile created or updated with matching details
+
+## Phase 8: After launch
+
+- [ ] Final logo (PC-and-mouse concept) swapped in (Q12)
+- [ ] Case study pages (Q7)
+- [ ] Testimonials (Q8)
+- [ ] Real photography (Q9)
+- [ ] Social links (Q10)
+- [ ] Insights blog with the first 3 posts (Q11)
+- [ ] Capability statement PDF
+- [ ] Image pipeline, per-page Open Graph images, `.ico` favicon and manifest
+- [ ] Playwright, axe and Lighthouse CI added to the pipeline

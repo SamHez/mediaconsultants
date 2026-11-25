@@ -1,0 +1,32 @@
+# Media Consultants Limited website
+
+Marketing site for Media Consultants Limited (Kampala), served at https://mediaconsultants.co.ug.
+
+Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 19, Vite, TypeScript strict, Tailwind v4, shadcn/ui (Base UI), Remix Icon, Host Grotesk. Deployed as static files to Momentum Hosting (cPanel or Plesk).
+
+## Read before working
+
+- `docs/README.md`: index of all planning docs
+- `docs/03_design-system/03_components.md`: the component inventory. Check it before creating any component.
+- `docs/03_design-system/02_tokens.md`: the only allowed colours, type sizes, spacing and radii
+- `docs/02_tech-stack/03_conventions.md`: coding rules
+- `docs/CHECKLIST.md`: what's done and what's next
+
+## Hard rules
+
+1. **Reuse first.** Build pages only from components in the inventory. If you need something new, add it to the inventory, then build it. Extend existing components with `cva` variants rather than copying them.
+2. **Tokens only.** No hex values, no default Tailwind colours, no arbitrary values (`[…]`), no inline `style` for visual properties. Use semantic classes (`bg-primary`, `text-muted-foreground`).
+3. **Content lives in `app/content/`.** No copy hard-coded in components.
+4. **Icons come from `@remixicon/react` only,** in the line style, at `size-4`, `size-5` or `size-6`. Never use lucide-react.
+5. **Every route exports `meta`** through `buildMeta()`, and adds its JSON-LD.
+6. **No invented facts.** No made-up stats, quotes, logos or client results.
+7. **No AI-slop patterns.** See the banned list in `docs/03_design-system/01_principles.md`.
+8. **Keep it accessible.** Visible focus, labelled controls, one `h1` per page, reduced-motion support.
+9. **Update `docs/CHECKLIST.md`** in the same commit as the work. Record new decisions in `docs/01_project/02_decisions.md`.
+
+## Commands
+
+- `pnpm dev`: dev server
+- `pnpm check`: typecheck, lint, format check and build. Must pass before every push.
+- `pnpm build`: static output in `build/client`
+- `pnpm format`: Prettier (also sorts Tailwind classes)

@@ -1,0 +1,62 @@
+/**
+ * Company facts and navigation. This is the single source for every place the
+ * site shows contact details, so a change here updates the header, footer,
+ * contact page and structured data together.
+ */
+
+export const site = {
+  name: "Media Consultants Limited",
+  shortName: "MCL",
+  url: "https://mediaconsultants.co.ug",
+  tagline: "Inform. Engage. Transform.",
+  description:
+    "Media, public relations and digital communications agency in Kampala, Uganda.",
+  locale: "en_UG",
+
+  email: "info@mediaconsultants.co.ug",
+  phone: {
+    display: "+256 703 641 137",
+    tel: "+256703641137",
+    whatsapp: "https://wa.me/256703641137",
+  },
+  address: {
+    street: "Plot 20, Old Kampala Road, Yiga Chambers",
+    city: "Kampala",
+    country: "Uganda",
+    countryCode: "UG",
+    full: "Plot 20, Old Kampala Road, Yiga Chambers, Kampala, Uganda",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Yiga+Chambers+Plot+20+Old+Kampala+Road+Kampala",
+  },
+  hours: [
+    { days: "Monday to Friday", time: "8:00 AM to 5:30 PM EAT" },
+    { days: "Saturday", time: "By appointment" },
+  ],
+  registration: {
+    legalName: "Media Consultants Limited",
+    companyNumber: "159 119",
+    tin: "1002767387",
+    classification:
+      "Media Consultancy, Public Relations, Advertising & ICT Solutions",
+    teamSize: 13,
+  },
+  // Add profile URLs once the client supplies them (open question Q10).
+  socials: [] as { name: string; href: string }[],
+} as const
+
+export type NavLink = { label: string; href: string }
+
+/** Primary navigation. Insights is added in Phase 2 once posts exist. */
+export const primaryNav: NavLink[] = [
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Our work", href: "/work" },
+  { label: "Contact", href: "/contact" },
+]
+
+export const footerCompanyLinks: NavLink[] = [
+  { label: "About", href: "/about" },
+  { label: "Our work", href: "/work" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy policy", href: "/privacy" },
+]

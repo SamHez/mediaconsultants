@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+
+# Secrets. Commit the .example files only.
+.env
+.env.*
+!.env.example
+public/api/config.php
+mcl-contact-config.php
+*.log
+
+# Dependencies and build output
+/node_modules/
+/.react-router/
+/build/

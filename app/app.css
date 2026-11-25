@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/host-grotesk";
+
+/*
+  Design tokens for Media Consultants Limited.
+  Source of truth: docs/03_design-system/02_tokens.md. Change values there first.
+  The site is light-only. The `dark` variant is pinned to a class that is never
+  applied, so shadcn's `dark:` utilities compile but never fire.
+*/
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Theme: what Tailwind generates utilities from ---------- */
+@theme {
+  /* Turn off Tailwind's default palette so only our tokens exist. */
+  --color-*: initial;
+
+  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Fluid type scale (360px to 1440px viewport) */
+  --text-display: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  --container-site: 76rem;
+  --container-narrow: 46rem;
+  --container-heading: 22ch;
+  --container-display: 14ch;
+  --container-menu: 34rem;
+
+  --shadow-overlay: 0 8px 24px oklch(0.22 0.02 269.1 / 0.12);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-rise: rise 450ms var(--ease-out) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ---------- Raw scales and semantic values ---------- */
+:root {
+  color-scheme: light;
+
+  /* Brand blue, hue 269.1. 600 is #4462EF. */
+  --blue-50: oklch(0.975 0.011 269.1);
+  --blue-100: oklch(0.945 0.026 269.1);
+  --blue-200: oklch(0.895 0.05 269.1);
+  --blue-300: oklch(0.82 0.089 269.1);
+  --blue-400: oklch(0.72 0.144 269.1);
+  --blue-500: oklch(0.635 0.195 269.1);
+  --blue-600: oklch(0.559 0.214 269.1);
+  --blue-700: oklch(0.48 0.19 269.1);
+  --blue-800: oklch(0.405 0.155 269.1);
+  --blue-900: oklch(0.34 0.12 269.1);
+  --blue-950: oklch(0.26 0.085 269.1);
+
+  /* Neutrals with a slight blue tint */
+  --neutral-25: oklch(0.985 0.004 269.1);
+  --neutral-50: oklch(0.97 0.004 269.1);
+  --neutral-100: oklch(0.94 0.004 269.1);
+  --neutral-200: oklch(0.905 0.004 269.1);
+  --neutral-450: oklch(0.66 0.012 269.1);
+  --neutral-600: oklch(0.47 0.012 269.1);
+  --neutral-800: oklch(0.3 0.02 269.1);
+  --neutral-900: oklch(0.22 0.02 269.1);
+
+  /* Semantic tokens (these are what components use) */
+  --background: oklch(1 0 0);
+  --foreground: var(--neutral-900);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--neutral-900);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--neutral-900);
+  --primary: var(--blue-600);
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: var(--blue-700);
+  --secondary: var(--blue-50);
+  --secondary-foreground: var(--blue-800);
+  --muted: var(--neutral-50);
+  --muted-foreground: var(--neutral-600);
+  --accent: var(--blue-50);
+  --accent-foreground: var(--blue-700);
+  --destructive: oklch(0.55 0.2 27);
+  --success: oklch(0.52 0.13 150);
+  --warning: oklch(0.55 0.119 70);
+  --border: var(--neutral-200);
+  --input: var(--neutral-450);
+  --ring: var(--blue-500);
+  --surface-subtle: var(--neutral-25);
+  --surface-tint: var(--blue-50);
+  --surface-inverse: var(--blue-950);
+  --surface-inverse-foreground: oklch(1 0 0);
+
+  --radius: 0.5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-y: clamp(4rem, 3rem + 4vw, 7.5rem);
+  --section-y-compact: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+@theme inline {
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-inverse-foreground: var(--surface-inverse-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* ---------- Base layer ---------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-base text-foreground;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--blue-200);
+    color: var(--neutral-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,106 @@
+import { site } from "~/content/site"
+import type { ServicePillar } from "~/content/services"
+import { absoluteUrl } from "~/lib/url"
+
+const context = "https://schema.org"
+
+export function organizationSchema() {
+  return {
+    "@context": context,
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    alternateName: site.shortName,
+    url: site.url,
+    logo: absoluteUrl("/logo.svg"),
+    email: site.email,
+    telephone: site.phone.tel,
+    slogan: site.tagline,
+    ...(site.socials.length > 0
+      ? { sameAs: site.socials.map((s) => s.href) }
+      : {}),
+  }
+}
+
+/** Local business details. Used on Home and Contact. */
+export function localBusinessSchema() {
+  return {
+    "@context": context,
+    "@type": "ProfessionalService",
+    "@id": `${site.url}/#localbusiness`,
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    email: site.email,
+    telephone: site.phone.tel,
+    image: absoluteUrl("/og/default.png"),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressCountry: site.address.countryCode,
+    },
+    areaServed: { "@type": "Country", name: "Uganda" },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:30",
+      },
+    ],
+    parentOrganization: { "@id": `${site.url}/#organization` },
+  }
+}
+
+export function serviceSchema(pillar: ServicePillar) {
+  return {
+    "@context": context,
+    "@type": "Service",
+    name: pillar.title,
+    description: pillar.tagline,
+    url: absoluteUrl(`/services/${pillar.slug}`),
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: { "@type": "Country", name: "Uganda" },
+    serviceType: pillar.short,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: pillar.title,
+      itemListElement: pillar.services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.name,
+          description: s.description,
+        },
+      })),
+    },
+  }
+}
+
+export function faqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": context,
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  }
+}
+
+export type Crumb = { name: string; path: string }
+
+export function breadcrumbSchema(crumbs: Crumb[]) {
+  return {
+    "@context": context,
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: absoluteUrl(c.path),
+    })),
+  }
+}

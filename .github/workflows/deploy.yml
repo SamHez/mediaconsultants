@@ -1,0 +1,29 @@
+name: Deploy to Momentum Hosting
+
+# Manual for now. Switch to `push` on main once the FTPS secrets below exist
+# (docs/01_project/03_open-questions.md, Q1).
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build || (echo "Build failed, retrying once" && pnpm build)
+      - name: Upload build/client to the document root
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: build/client/
+          server-dir: ${{ secrets.FTP_DIR }}
