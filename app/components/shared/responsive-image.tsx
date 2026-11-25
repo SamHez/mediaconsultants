@@ -8,6 +8,9 @@ const ratios = {
   "4/5": "aspect-4/5",
   "1/1": "aspect-square",
   "16/9": "aspect-video",
+  "21/9": "aspect-21/9",
+  // Fills its parent. The parent decides the height.
+  fill: "h-full",
 } as const
 
 const focuses = {
@@ -15,6 +18,7 @@ const focuses = {
   top: "object-top",
   left: "object-left",
   right: "object-right",
+  third: "object-third",
 } as const
 
 type ResponsiveImageProps = {
@@ -29,6 +33,8 @@ type ResponsiveImageProps = {
   focus?: keyof typeof focuses
   /** The first image on a page (the LCP element). Loads eagerly at high priority. */
   priority?: boolean
+  /** Square corners, for photographs that run edge to edge. */
+  square?: boolean
   sizes?: string
   className?: string
 }
@@ -41,6 +47,7 @@ export function ResponsiveImage({
   ratio,
   focus = "center",
   priority = false,
+  square = false,
   sizes,
   className,
 }: ResponsiveImageProps) {
@@ -53,7 +60,8 @@ export function ResponsiveImage({
       : "(min-width: 1024px) 40vw, 100vw")
 
   const frame = cn(
-    "w-full overflow-hidden rounded-lg bg-muted",
+    "w-full overflow-hidden bg-muted",
+    !square && "rounded-lg",
     ratios[ratio],
     className
   )

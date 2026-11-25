@@ -27,3 +27,29 @@ export const photos = {
 } as const
 
 export type PhotoKey = keyof typeof photos
+
+/** The photo and an honest description of it for each practice area. */
+export const pillarPhotos: Record<
+  | "media-relations"
+  | "research-reputation"
+  | "digital-branding"
+  | "production-events",
+  { photo: PhotoKey; alt: string }
+> = {
+  "media-relations": {
+    photo: "newspapers",
+    alt: "A stack of folded newspapers on a table",
+  },
+  "research-reputation": {
+    photo: "researchCharts",
+    alt: "Colleagues around a table pointing at printed charts and graphs",
+  },
+  "digital-branding": {
+    photo: "designLaptop",
+    alt: "A woman working on a laptop that shows a design moodboard",
+  },
+  "production-events": {
+    photo: "cameraCrew",
+    alt: "A camera operator and a sound technician filming an outdoor interview with a microphone",
+  },
+}

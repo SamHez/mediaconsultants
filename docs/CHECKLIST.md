@@ -4,6 +4,21 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 
 **Last updated:** 2026-11-25
 
+## Design pass (page by page)
+
+A second pass after the first build was judged too generic. Each page is critiqued section by section, rebuilt, and checked at 1440 and 390 px. See [principles](03_design-system/01_principles.md#layout-moves-we-use).
+
+- [x] Navbar: utility bar, wordmark, underline states, Services mega-menu, mobile menu
+- [x] Home: hero, ledger, statement with wide photo, services directory, process, clients, advantages, closing call to action
+- [x] Footer: four-column grid fixed
+- [x] `cn()` fixed so custom type sizes survive colour classes (`app/lib/utils.ts`)
+- [ ] About
+- [ ] Services index and the four pillar pages
+- [ ] Our Work
+- [ ] Contact
+- [ ] Privacy and 404
+- [ ] Re-run Lighthouse and the browser checks after the design pass
+
 ## Phase 0: Planning
 
 - [x] Read client context (both profiles in `00_context_and_content/`)

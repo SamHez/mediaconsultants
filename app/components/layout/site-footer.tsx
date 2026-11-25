@@ -25,7 +25,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label="Company" className="lg:col-span-2 lg:col-start-6">
+        <nav aria-label="Company" className="lg:col-span-2">
           <h2 className="mb-4 text-label font-medium text-surface-inverse-foreground/70 uppercase">
             Company
           </h2>

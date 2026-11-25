@@ -41,7 +41,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 
 | Component | Props | Purpose | Status |
 |---|---|---|---|
-| `Logo` | `tone: "default" \| "inverse"` | Placeholder wordmark until the final SVG arrives | ✅ |
+| `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
 | `Eyebrow` | `place?`, `children` | Dateline label, for example "KAMPALA — MEDIA RELATIONS". The site's signature detail. | ✅ |
 | `SectionHeading` | `eyebrow?`, `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
 | `PageHeader` | `breadcrumbs`, `eyebrow`, `title`, `lead`, `image?` | Top of every inner page | ✅ |
@@ -49,6 +49,8 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `CheckList` | `items` | Short trust points, such as those under the hero | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
+| `UtilityBar` | — | Navy bar above the header: address, opening hours, phone and WhatsApp. Hidden below `md`. | ✅ |
+| `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
 | `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | Phone, email, WhatsApp, address and hours | ✅ |
 
@@ -58,21 +60,24 @@ Blocks take content through props, so they're reusable across pages.
 
 | Block | Contents | Pages | Status |
 |---|---|---|---|
-| `HomeHero` | Eyebrow, display `h1`, lead, two CTAs, CheckList, hero image | Home | ✅ |
+| `LedgerStrip` | Four true facts as large numerals: team size, practice areas, sectors, registration number | Home | ✅ |
+| `IntroStatement` | One large two-tone statement and a wide photograph | Home | ✅ |
+| `ServiceShowcase` | The four practice areas as large-type rows with a photo that swaps on hover or focus (wide screens) | Home | ✅ |
+| `HomeHero` | Dateline eyebrow, display `h1` with a blue second sentence, lead, two buttons, and a photo that bleeds to the right edge | Home | ✅ |
 | `MediaNetworkStrip` | "Placements across" plus media-house names or logos | Home, Media Relations | ✅ |
 | `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | Home, About | ✅ |
 | `ServiceDirectory` | The 4 pillars as full-width rows: title, summary, 3 key services, ArrowLink. Directory style, not cards. | Home, Services | ✅ |
 | `ServiceList` | Every service in a pillar, as name and description pairs in two columns | Service pillar pages | ✅ |
-| `ProcessSteps` | The 4 numbered steps on a horizontal line (vertical on mobile) | Home, Services, About | ✅ |
-| `AdvantagesGrid` | The 4 "Why MCL" points, as 2×2 text blocks with a hairline divider | Home, About | ✅ |
-| `ClientsBySector` | Sector headings with client names, or logos once approved | Home, Our Work | ✅ |
+| `ProcessSteps` | The 4 steps with large pale numerals on a line with dot markers (two columns, then one, on small screens) | Home, Services, About | ✅ |
+| `AdvantagesGrid` | Sticky heading on the left, the 4 points as title and description rows on the right | Home, About | ✅ |
+| `ClientsBySector` | Sector label and client names set large. `tone="inverse"` for the navy band. Splits "Name (detail)" into a name and a detail line. | Home, Our Work | ✅ |
 | `CaseStudyCard` / `CaseStudyGrid` | Image, sector badge, client, one-line outcome | Home, Our Work, pillar pages (Phase 2) | ⬜ |
 | `ValuesList` | The 4 core values with a one-line meaning each | About | ✅ |
 | `PurposeStatements` | Purpose, vision and mission | About | ✅ |
 | `TeamGrid` | Photo (or initials fallback), name, title | About | ✅ |
 | `CredentialsPanel` | Legal name, registration number, TIN, business classification, team size, capability statement link | About, Contact | ✅ |
 | `FaqList` | Accordion of questions and answers | Service pillar pages | ✅ |
-| `CtaBand` | Heading, one line, two actions. `tone="brand"` (blue) or `"inverse"`. | Every page except Contact | ✅ |
+| `CtaBand` | Heading, one line, two actions on the blue band. `size="large"` sets the title at display size (home only) and adds the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | A ContactMethod list and a link to Google Maps | Contact | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |
@@ -83,3 +88,7 @@ Blocks take content through props, so they're reusable across pages.
 `components.json` sets `iconLibrary` to `remixicon`, so `shadcn add` writes Remix Icon imports for you (for example `RiArrowDownSLine` in the accordion). Check each generated file for a stray `lucide-react` import. Our own code imports from `@remixicon/react` directly.
 
 Structured data is not a component: `buildMeta()` in `app/lib/seo.ts` emits the JSON-LD for every page, so there is no `JsonLd` component.
+
+## Retired from the home page
+
+`MediaNetworkStrip` and `IntroSplit` are no longer used on Home. `MediaNetworkStrip` still appears on Our Work and Media Relations. `ServiceDirectory` is still used on Services and the pillar pages until those pages get their design pass.

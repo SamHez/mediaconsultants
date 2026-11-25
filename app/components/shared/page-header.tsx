@@ -45,6 +45,7 @@ export function PageHeader({
               as="h1"
               id="page-title"
               eyebrow={eyebrow}
+              dateline
               title={title}
               lead={lead}
             />

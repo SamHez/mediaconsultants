@@ -3,6 +3,8 @@ import { cn } from "~/lib/utils"
 
 type SectionHeadingProps = {
   eyebrow?: string
+  /** Set the eyebrow as a "KAMPALA — LABEL" dateline. Page headers only. */
+  dateline?: boolean
   title: string
   lead?: React.ReactNode
   as?: "h1" | "h2"
@@ -17,6 +19,7 @@ type SectionHeadingProps = {
 /** The standard heading block for every section. */
 export function SectionHeading({
   eyebrow,
+  dateline,
   title,
   lead,
   as: Tag = "h2",
@@ -39,7 +42,7 @@ export function SectionHeading({
           align === "split" && "lg:col-span-7"
         )}
       >
-        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+        {eyebrow ? <Eyebrow dateline={dateline}>{eyebrow}</Eyebrow> : null}
         <Tag
           id={id}
           className={cn(Tag === "h1" ? "text-h1" : "text-h2", "max-w-heading")}

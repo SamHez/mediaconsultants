@@ -8,24 +8,18 @@ type LogoProps = {
 
 /**
  * Placeholder logo: a monitor with a cursor, after the client's PC-and-mouse
- * concept. Replace with the final SVG when it arrives (open question Q12).
+ * concept, beside the company name. Replace the mark with the final SVG when
+ * it arrives (open question Q12).
  */
 export function Logo({ tone = "default", className }: LogoProps) {
+  const inverse = tone === "inverse"
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2.5 font-semibold tracking-tight",
-        tone === "inverse"
-          ? "text-surface-inverse-foreground"
-          : "text-foreground",
-        className
-      )}
-    >
+    <span className={cn("inline-flex items-center gap-3", className)}>
       <svg
         viewBox="0 0 32 32"
         className={cn(
-          "size-8 shrink-0",
-          tone === "inverse" ? "text-white" : "text-primary"
+          "size-9 shrink-0",
+          inverse ? "text-white" : "text-primary"
         )}
         fill="none"
         aria-hidden="true"
@@ -53,9 +47,25 @@ export function Logo({ tone = "default", className }: LogoProps) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="text-lg leading-none">
-        {site.shortName}
-        <span className="sr-only"> {site.name}</span>
+      <span
+        className={cn(
+          "flex flex-col gap-1 leading-none",
+          inverse ? "text-surface-inverse-foreground" : "text-foreground"
+        )}
+      >
+        <span className="text-lg font-semibold tracking-tight">
+          Media Consultants
+        </span>
+        <span
+          className={cn(
+            "text-xs font-medium tracking-widest uppercase",
+            inverse
+              ? "text-surface-inverse-foreground/70"
+              : "text-muted-foreground"
+          )}
+        >
+          Limited · {site.address.city}
+        </span>
       </span>
     </span>
   )

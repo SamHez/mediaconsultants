@@ -1,18 +1,21 @@
 import { cn } from "~/lib/utils"
 
 type EyebrowProps = {
-  /** Dateline place. Defaults to Kampala. */
-  place?: string
+  /**
+   * Sets the label as a press-release dateline, "KAMPALA — LABEL". Reserved
+   * for the home hero and page headers so it stays a signature.
+   */
+  dateline?: boolean
   children: React.ReactNode
   className?: string
 }
 
 /**
- * The site's signature detail: a section label set like a press-release
- * dateline, for example "KAMPALA — MEDIA RELATIONS".
+ * A small uppercase label above a heading. With `dateline` it reads like the
+ * opening of a press release, for example "KAMPALA — MEDIA RELATIONS".
  */
 export function Eyebrow({
-  place = "Kampala",
+  dateline = false,
   children,
   className,
 }: EyebrowProps) {
@@ -25,8 +28,13 @@ export function Eyebrow({
         className
       )}
     >
-      {place} <span aria-hidden="true">—</span>
-      <span className="sr-only">,</span> {children}
+      {dateline ? (
+        <>
+          Kampala <span aria-hidden="true">—</span>
+          <span className="sr-only">,</span>{" "}
+        </>
+      ) : null}
+      {children}
     </p>
   )
 }
