@@ -10,7 +10,7 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 
 - [x] Plan: critique of v1, direction, palette, type, page structure and phases
 - [x] Phase 1, foundation: logo-based navy and magenta tokens (D28); General Sans self-hosted and the new type scale (D29); `tint` tone removed; `brand` tone set to raised navy for now; focus ring turns white on navy; favicon recoloured; dev-only `/styleguide` (D32); tokens, principles and decisions docs updated
-- [ ] Phase 1 review approved by the client
+- [x] Phase 1 review approved by the client
 - [ ] Phase 2, shell: single header, transparent then solid (D30); Services menu; mobile nav; footer with `FooterCta`; new `PageHeader`; utility bar and pill shape removed
 - [ ] Phase 3, home: hero with `ServiceQuickLinks`, who we are, `ServiceCard` grid, why MCL navy band, process, sectors and media network
 - [ ] Phase 4, services: index and the pillar template
