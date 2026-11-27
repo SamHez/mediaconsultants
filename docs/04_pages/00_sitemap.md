@@ -22,23 +22,26 @@
 ## Header navigation
 
 ```
-[Logo → /]   About   Services ▾   Our work   Insights*   Contact        [Request a consultation]
+[Logo → /]   About   Services ▾   Our work   Insights*   Contact     ☎ +256 703 641 137   [Request a consultation]
 ```
 
 - **Services ▾** opens a menu with the four pillars (each with a one-line summary) and "All services".
 - **Insights\*** stays hidden until Phase 2 has at least 3 posts.
 - **Request a consultation** goes to `/contact`.
 - **Mobile:** logo, then a menu button that opens a Sheet with the same links, a full-width "Request a consultation" button, phone and WhatsApp.
-- The current page is marked with `aria-current="page"` and a visual underline.
+- The current page is marked with `aria-current="page"` and a magenta underline.
+- The bar is transparent over photo headers and turns solid white on scroll (D30). There is no utility bar.
 
 ## Footer
 
 | Column | Contents |
 |---|---|
 | Brand | Logo, tagline "Inform. Engage. Transform.", one-line description |
-| Company | About, Our work, Insights (Phase 2), Contact |
+| Company | About, Services, Our work, Insights (Phase 2), Contact |
 | Services | The 4 pillar pages |
 | Contact | Address, phone, WhatsApp, email, hours |
+
+Above the footer, every page except Contact ends with the `FooterCta` contact block.
 
 Bottom row: `© 2026 Media Consultants Limited · Reg. No. 159 119 · TIN 1002767387 · Privacy policy`
 

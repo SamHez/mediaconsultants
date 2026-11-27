@@ -22,7 +22,7 @@ Contrast was measured with WCAG 2.2 formulas.
 | 700 | `oklch(0.37 0.12 260.5)` | `#163C7E` | 10.60 | — | `primary-hover` |
 | 800 | `oklch(0.3 0.105 260.5)` | `#0A2A61` | 13.85 | — | `surface-inverse-raised` |
 | **900** | `oklch(0.229 0.081 260.5)` | **`#041A42`** | **17.05** | — | **logo navy: `primary`, `surface-inverse`** |
-| 950 | `oklch(0.18 0.06 260.5)` | `#03102B` | 18.87 | — | footer bottom bar |
+| 950 | `oklch(0.18 0.06 260.5)` | `#03102B` | 18.87 | — | (reserved) |
 
 ### Magenta (from the logo)
 
@@ -108,11 +108,11 @@ Rules:
 | Grid | 12 columns, gap `1.5rem` mobile, `2rem` desktop | page layouts |
 | Breakpoints | `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280 | Tailwind defaults |
 
-`Section` tones: `default` (white), `subtle` (navy-50), `inverse` (navy-900), and `brand` (navy-800, kept only until `CtaBand` is replaced in phase 2). The v1 `tint` tone was removed.
+`Section` tones: `default` (white), `subtle` (navy-50) and `inverse` (navy-900). The v1 `tint` and `brand` tones were removed; raised navy (`surface-inverse-raised`) is used only by `FooterCta`.
 
 ## Radius
 
-`--radius: 0.5rem`: `rounded-sm` 4.8px, `rounded-md` 6.4px (buttons, inputs), `rounded-lg` 8px (cards, images) and `rounded-xl` 11.2px (sheets, dialogs). No pills except badges. The island header and `shape="pill"` (D21) go in phase 2 (D30).
+`--radius: 0.5rem`: `rounded-sm` 4.8px, `rounded-md` 6.4px (buttons, inputs), `rounded-lg` 8px (cards, images) and `rounded-xl` 11.2px (sheets, dialogs). No pills except badges. The island header and the button `shape="pill"` variant were removed (D30).
 
 ## Elevation
 
@@ -133,4 +133,4 @@ There are no entrance animations. Everything is cut to near zero under `prefers-
 
 ## Focus
 
-`outline: 2px solid var(--ring); outline-offset: 2px;` on `:focus-visible`, applied globally in the base layer. Inside `data-tone="inverse"` and `data-tone="brand"` sections the outline turns white. Components never remove it.
+`outline: 2px solid var(--ring); outline-offset: 2px;` on `:focus-visible`, applied globally in the base layer. Inside `data-tone="inverse"` (dark sections, the footer, and the header while it is transparent) the outline turns white. Components never remove it.

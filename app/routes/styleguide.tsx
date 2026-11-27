@@ -1,12 +1,11 @@
 import {
   RiArrowRightLine,
   RiBriefcase4Line,
-  RiPhoneLine,
   RiSearchEyeLine,
   RiTeamLine,
-  RiWhatsappLine,
 } from "@remixicon/react"
 
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 import { Logo } from "~/components/shared/logo"
@@ -256,26 +255,11 @@ export default function Styleguide() {
         </div>
       </Section>
 
-      <Section tone="brand" aria-labelledby="sg-raised" spacing="compact">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <h2 id="sg-raised" className="text-h2">
-            Talk to us about your next campaign
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/contact" variant="inverse">
-              Request a consultation
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="inverse-outline">
-              <RiPhoneLine aria-hidden="true" />
-              Call
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="inverse-outline">
-              <RiWhatsappLine aria-hidden="true" />
-              WhatsApp
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
+      <FooterCta
+        id="sg-raised"
+        title="Talk to us about your next campaign"
+        lead="FooterCta on raised navy. Every page ends with it except Contact."
+      />
     </main>
   )
 }

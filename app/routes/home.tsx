@@ -1,6 +1,6 @@
 import { AdvantagesGrid } from "~/components/blocks/advantages-grid"
 import { ClientsBySector } from "~/components/blocks/clients-by-sector"
-import { CtaBand } from "~/components/blocks/cta-band"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { HomeHero } from "~/components/blocks/home-hero"
 import { IntroStatement } from "~/components/blocks/intro-statement"
 import { LedgerStrip } from "~/components/blocks/ledger-strip"
@@ -34,9 +34,8 @@ export default function Home() {
         title="Trusted by institutions and brands across Uganda"
       />
       <AdvantagesGrid id="advantages-title" />
-      <CtaBand
+      <FooterCta
         id="cta-title"
-        size="large"
         title="Ready to make your message count?"
         lead="Partner with Media Consultants Limited for public relations, media campaigns, research and digital work built around your goals."
       />

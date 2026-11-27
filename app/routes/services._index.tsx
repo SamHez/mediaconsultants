@@ -1,4 +1,4 @@
-import { CtaBand } from "~/components/blocks/cta-band"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceDirectory } from "~/components/blocks/service-directory"
 import { PageHeader } from "~/components/shared/page-header"
@@ -37,11 +37,10 @@ export default function Services() {
         pillars={pillars}
       />
       <ProcessSteps id="process-title" />
-      <CtaBand
+      <FooterCta
         id="cta-title"
         title="Not sure where to start?"
         lead="Book a discovery call and we will help you decide which services fit your goals."
-        primaryLabel="Request a consultation"
       />
     </>
   )

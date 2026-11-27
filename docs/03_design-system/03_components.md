@@ -31,9 +31,9 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
 | `Section` | `tone: "default" \| "subtle" \| "inverse" \| "brand"` (`brand` is navy-800, kept until phase 2; `tint` removed, D28), `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
-| `SiteHeader` | — | Floating island (D21): a rounded, translucent, blurred bar inset from the window edges and pinned on scroll. Logo, pill nav links with the Services mega-menu, pill "Request a consultation" button. | ✅ |
-| `MobileNav` | — | Sheet with nav links, phone and WhatsApp | ✅ |
-| `SiteFooter` | — | Link columns, contact details, registration and TIN, copyright | ✅ |
+| `SiteHeader` | `solid?` | One fixed bar (D30). Transparent with white text and the white logo over photo headers; solid white with navy text after 24px of scroll, while the Services menu is open, or from the top when the route sets `handle.solidHeader`. Links are 14px with a magenta underline on the current page. Services menu: four pillars with icons, a blurb and "All services". Phone number from `xl`, and the main button. | ✅ |
+| `MobileNav` | `inverse?` | Sheet with nav links, the main button, call and WhatsApp. `inverse` makes the trigger white over photos. | ✅ |
+| `SiteFooter` | — | Navy. Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
 | `SkipLink` | — | "Skip to content". The first focusable element on every page. | ✅ |
 | `Breadcrumbs` | `items` | Inner pages. Also feeds the BreadcrumbList JSON-LD. | ✅ |
 
@@ -43,12 +43,11 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
 | `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
-| `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?` | Top of every inner page. With `photo` it is a full-width banner behind the floating header, under a `surface-inverse` overlay with white text (D26). Without it, a plain header (privacy). | ✅ |
+| `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?` | Top of every inner page. With `photo` it is a full-bleed banner (384px, 448px on `lg`) under the transparent header, with a navy wash and white text bottom-aligned (D26). Without it, a plain header (privacy). | ✅ |
 | `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
 | `CheckList` | `items` | Short trust points, such as those under the hero | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
-| `UtilityBar` | — | Navy bar above the header: address, opening hours, phone and WhatsApp. Hidden below `md`. | ✅ |
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
 | `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | Phone, email, WhatsApp, address and hours | ✅ |
@@ -76,7 +75,7 @@ Blocks take content through props, so they're reusable across pages.
 | `TeamGrid` | Photo (or initials fallback), name, title | About | ✅ |
 | `CredentialsPanel` | Legal name, registration number, TIN, business classification, team size, capability statement link | About, Contact | ✅ |
 | `FaqList` | Accordion of questions and answers | Service pillar pages | ✅ |
-| `CtaBand` | Heading, one line, two actions on the raised navy band (replaced by `FooterCta` in phase 2). `size="large"` sets the title at display size (home only) and adds the phone number. | Every page except Contact | ✅ |
+| `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | The closing contact block on raised navy, sitting on the footer: heading and lead, then three tiles (send a brief, call, WhatsApp) with magenta icons. Tiles are rows on phones. Replaces `CtaBand`. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | A ContactMethod list and a link to Google Maps | Contact | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |

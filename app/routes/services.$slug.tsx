@@ -1,6 +1,6 @@
 import { data } from "react-router"
 
-import { CtaBand } from "~/components/blocks/cta-band"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { FaqList } from "~/components/blocks/faq-list"
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { ServiceDirectory } from "~/components/blocks/service-directory"
@@ -66,12 +66,11 @@ export default function ServicePillarPage({ params }: Route.ComponentProps) {
         compact
         tone="subtle"
       />
-      <CtaBand
+      <FooterCta
         id="cta-title"
         title={`Talk to us about ${pillar.short.toLowerCase()}`}
         lead="Tell us what you want to achieve and we will recommend where to start."
-        primaryHref={`/contact?service=${serviceByPillar[pillar.slug]}`}
-        primaryLabel="Request a consultation"
+        briefHref={`/contact?service=${serviceByPillar[pillar.slug]}`}
       />
     </>
   )

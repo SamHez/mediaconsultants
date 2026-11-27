@@ -1,5 +1,5 @@
 import { ClientsBySector } from "~/components/blocks/clients-by-sector"
-import { CtaBand } from "~/components/blocks/cta-band"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { PageHeader } from "~/components/shared/page-header"
 import { headerPhoto } from "~/content/images"
@@ -32,11 +32,10 @@ export default function Work() {
       />
       <ClientsBySector id="clients-title" title="Clients by sector" showScope />
       <MediaNetworkStrip />
-      <CtaBand
+      <FooterCta
         id="cta-title"
         title="Have a project like these?"
         lead="Tell us about your goals and we will outline how we would approach them."
-        primaryLabel="Request a proposal"
       />
     </>
   )

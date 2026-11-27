@@ -46,12 +46,12 @@ export function PageHeader({
   }
 
   return (
-    // Pulled up by the floating header's height (68px) so the photo runs to the
-    // top of the window; pt-27 and lg:pt-32 add that 68px back inside.
+    // Starts at the top of the window, under the transparent fixed header
+    // (64px, 72px on lg). The top padding clears it; content sits at the bottom.
     <section
       aria-labelledby="page-title"
       data-tone="inverse"
-      className="group/section relative -mt-17 overflow-hidden bg-surface-inverse text-surface-inverse-foreground"
+      className="group/section relative flex min-h-96 items-end overflow-hidden bg-surface-inverse text-surface-inverse-foreground lg:min-h-112"
     >
       {/* Decorative background: the h1 carries the meaning, so no alt text. */}
       <div className="absolute inset-0">
@@ -65,11 +65,12 @@ export function PageHeader({
           className="bg-surface-inverse"
         />
       </div>
+      {/* An even navy wash, slightly heavier on the left where the text sits. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-surface-inverse/80 lg:bg-transparent lg:bg-linear-to-r lg:from-surface-inverse/90 lg:via-surface-inverse/75 lg:to-surface-inverse/50"
+        className="absolute inset-0 bg-surface-inverse/75 lg:bg-transparent lg:bg-linear-to-r lg:from-surface-inverse/85 lg:to-surface-inverse/55"
       />
-      <Container className="relative pt-27 pb-12 sm:pb-14 lg:pt-32 lg:pb-16">
+      <Container className="relative pt-28 pb-12 sm:pb-14 lg:pt-36 lg:pb-16">
         {content}
       </Container>
     </section>

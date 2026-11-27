@@ -1,7 +1,10 @@
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 import { site } from "~/content/site"
+import type { RouteHandle } from "~/lib/route-handle"
 import { buildMeta } from "~/lib/seo"
+
+export const handle: RouteHandle = { solidHeader: true }
 
 export function meta() {
   return buildMeta({

@@ -56,7 +56,27 @@ export const primaryNav: NavLink[] = [
 
 export const footerCompanyLinks: NavLink[] = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Our work", href: "/work" },
   { label: "Contact", href: "/contact" },
-  { label: "Privacy policy", href: "/privacy" },
 ]
+
+/** The site's main action, used in the header, mobile menu and footer. */
+export const primaryCta: NavLink = {
+  label: "Request a consultation",
+  href: "/contact",
+}
+
+/** Copy for the header's Services menu. */
+export const servicesMenu = {
+  blurb: "Four practice areas, one accountable team.",
+  allLabel: "All services",
+} as const
+
+/** The three ways to reach us in the contact block above the footer. */
+export const contactPrompts = {
+  brief: "Send a brief",
+  call: "Call us",
+  whatsapp: "WhatsApp",
+  whatsappValue: "Chat with our team",
+} as const

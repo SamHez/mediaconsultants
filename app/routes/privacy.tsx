@@ -2,8 +2,11 @@ import { Section } from "~/components/layout/section"
 import { PageHeader } from "~/components/shared/page-header"
 import { Prose } from "~/components/shared/prose"
 import { site } from "~/content/site"
+import type { RouteHandle } from "~/lib/route-handle"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
+
+export const handle: RouteHandle = { solidHeader: true }
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },

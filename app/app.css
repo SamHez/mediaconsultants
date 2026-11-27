@@ -242,8 +242,7 @@
   }
 
   /* On navy grounds the navy ring would disappear, so it turns white. */
-  [data-tone="inverse"] :focus-visible,
-  [data-tone="brand"] :focus-visible {
+  [data-tone="inverse"] :focus-visible {
     outline-color: var(--surface-inverse-foreground);
   }
 

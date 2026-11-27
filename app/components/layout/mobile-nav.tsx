@@ -18,13 +18,19 @@ import {
 import { ButtonLink } from "~/components/shared/button-link"
 import { Logo } from "~/components/shared/logo"
 import { pillars } from "~/content/services"
-import { primaryNav, site } from "~/content/site"
+import { primaryCta, primaryNav, site } from "~/content/site"
+import { cn } from "~/lib/utils"
 
 const linkClass =
-  "flex min-h-11 items-center rounded-md px-3 text-base font-medium hover:bg-muted aria-[current=page]:text-primary"
+  "flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-muted aria-[current=page]:bg-secondary"
+
+type MobileNavProps = {
+  /** White trigger, for when the header sits over a photo. */
+  inverse?: boolean
+}
 
 /** Full-screen-height side panel navigation for phones and tablets. */
-export function MobileNav() {
+export function MobileNav({ inverse = false }: MobileNavProps) {
   const { pathname } = useLocation()
   // The panel is open only for the page it was opened on, so navigating
   // closes it without an effect.
@@ -39,8 +45,11 @@ export function MobileNav() {
           <Button
             variant="ghost"
             size="icon"
-            shape="pill"
-            className="lg:hidden"
+            className={cn(
+              "lg:hidden",
+              inverse &&
+                "text-surface-inverse-foreground hover:bg-surface-inverse-foreground/10"
+            )}
           />
         }
         aria-label="Open menu"
@@ -54,7 +63,7 @@ export function MobileNav() {
       >
         <div className="flex items-center justify-between border-b px-(--gutter) py-3">
           <Link to="/">
-            <Logo />
+            <Logo className="h-8" />
           </Link>
           <Button
             variant="ghost"
@@ -89,7 +98,7 @@ export function MobileNav() {
                     <li key={pillar.slug}>
                       <NavLink
                         to={`/services/${pillar.slug}`}
-                        className="flex min-h-11 items-center px-4 text-base text-muted-foreground hover:text-foreground aria-[current=page]:text-primary"
+                        className="flex min-h-11 items-center px-4 text-muted-foreground hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                       >
                         {pillar.short}
                       </NavLink>
@@ -102,8 +111,8 @@ export function MobileNav() {
         </nav>
 
         <div className="flex flex-col gap-3 border-t px-(--gutter) py-5">
-          <ButtonLink href="/contact" size="lg">
-            Request a consultation
+          <ButtonLink href={primaryCta.href} size="lg">
+            {primaryCta.label}
           </ButtonLink>
           <div className="grid grid-cols-2 gap-3">
             <ButtonLink href={`tel:${site.phone.tel}`} variant="outline">

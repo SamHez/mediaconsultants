@@ -1,5 +1,5 @@
 import { CredentialsPanel } from "~/components/blocks/credentials-panel"
-import { CtaBand } from "~/components/blocks/cta-band"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { IntroSplit } from "~/components/blocks/intro-split"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { PurposeStatements } from "~/components/blocks/purpose-statements"
@@ -61,11 +61,10 @@ export default function About() {
       <TeamGrid id="team-title" />
       <ProcessSteps id="process-title" />
       <CredentialsPanel id="credentials-title" tone="subtle" />
-      <CtaBand
+      <FooterCta
         id="cta-title"
         title="Work with a team that answers for results"
         lead="Tell us what you want to achieve and we will recommend where to start."
-        primaryLabel="Request a consultation"
       />
     </>
   )

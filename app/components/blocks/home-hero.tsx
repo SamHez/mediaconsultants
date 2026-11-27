@@ -19,7 +19,7 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative -mt-17 flex min-h-112 items-center overflow-hidden bg-surface-inverse text-surface-inverse-foreground lg:min-h-128"
+      className="relative flex min-h-112 items-center overflow-hidden bg-surface-inverse text-surface-inverse-foreground lg:min-h-128"
     >
       {/* Decorative background: the h1 carries the meaning, so no alt text. */}
       <div className="absolute inset-0">
@@ -40,7 +40,7 @@ export function HomeHero() {
       />
 
       <Container className="relative">
-        <div className="flex flex-col gap-8 pt-17 pb-10 sm:pb-12 lg:w-7/12 lg:pr-10">
+        <div className="flex flex-col gap-8 pt-28 pb-16 lg:w-7/12 lg:pt-32 lg:pr-10 lg:pb-20">
           <h1 id="hero-title" className="text-display">
             Strategic communication.{" "}
             <span className="text-surface-inverse-foreground/70">

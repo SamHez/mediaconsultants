@@ -1,6 +1,8 @@
-import { RiArrowRightLine } from "@remixicon/react"
-import { Link, NavLink } from "react-router"
+import { RiArrowRightLine, RiPhoneLine } from "@remixicon/react"
+import { useState } from "react"
+import { Link, NavLink, useLocation } from "react-router"
 
+import { Container } from "~/components/layout/container"
 import { MobileNav } from "~/components/layout/mobile-nav"
 import { ButtonLink } from "~/components/shared/button-link"
 import { Logo } from "~/components/shared/logo"
@@ -14,82 +16,98 @@ import {
   NavigationMenuTrigger,
 } from "~/components/ui/navigation-menu"
 import { pillars } from "~/content/services"
-import { primaryNav } from "~/content/site"
+import { primaryCta, primaryNav, servicesMenu, site } from "~/content/site"
+import { useScrolled } from "~/lib/use-scrolled"
+import { cn } from "~/lib/utils"
 
-// Links sit inside the island as soft pills: a muted fill on hover, a tinted
-// fill on the current page.
-const navLink =
-  "inline-flex h-10 items-center rounded-full px-4 text-base text-foreground transition-colors hover:bg-muted aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground"
+// White over the photo, navy once the bar is solid. The current page gets a
+// magenta underline on the header's bottom edge.
+const navLink = cn(
+  "relative inline-flex h-16 items-center px-3 text-sm font-medium transition-colors duration-150 lg:h-18",
+  "text-surface-inverse-foreground/85 hover:text-surface-inverse-foreground",
+  "group-data-solid/header:text-foreground/75 group-data-solid/header:hover:text-foreground",
+  "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-brand-accent after:opacity-0",
+  "aria-[current=page]:text-surface-inverse-foreground aria-[current=page]:after:opacity-100",
+  "group-data-solid/header:aria-[current=page]:text-foreground",
+  "data-current:text-surface-inverse-foreground data-current:after:opacity-100",
+  "group-data-solid/header:data-current:text-foreground"
+)
+
+type SiteHeaderProps = {
+  /** Solid from the top, for pages that don't open on a photo. */
+  solid?: boolean
+}
 
 /**
- * Floating "island" header: a rounded, translucent bar inset from the window
- * edges that stays pinned while the page scrolls under it. Logo, main
- * navigation with a Services mega-menu, and the main action.
+ * One fixed bar. Transparent with white text over the photo header that opens
+ * each page; solid white with navy text once the page scrolls, while the
+ * Services menu is open, or from the top when `solid` is set (D30).
  */
-export function SiteHeader() {
+export function SiteHeader({ solid: forceSolid = false }: SiteHeaderProps) {
+  const scrolled = useScrolled()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const solid = forceSolid || scrolled || menuOpen
+
   return (
-    // The strip around the island is transparent and lets clicks through to
-    // the page; only the island itself catches them.
-    <header className="pointer-events-none sticky top-0 z-40 px-(--gutter) pt-3">
-      <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-site items-center justify-between gap-4 rounded-full border bg-background/85 pr-2.5 pl-5 shadow-overlay backdrop-blur-md">
-        <Link to="/" className="flex items-center rounded-md">
-          <Logo />
+    <header
+      data-solid={solid ? "" : undefined}
+      // Over the photo the focus ring must be white (see app.css).
+      data-tone={solid ? undefined : "inverse"}
+      className="group/header fixed inset-x-0 top-0 z-40 border-b border-surface-inverse-foreground/15 transition-colors duration-150 data-solid:border-border data-solid:bg-background"
+    >
+      <Container className="flex h-16 items-center justify-between gap-6 lg:h-18">
+        <Link to="/" className="shrink-0 rounded-md">
+          <Logo
+            tone="inverse"
+            className="h-8 group-data-solid/header:hidden lg:h-9"
+          />
+          <Logo className="hidden h-8 group-data-solid/header:block lg:h-9" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          {/* 20px clears the island's lower edge and leaves an 8px gap. */}
-          <NavigationMenu align="center" sideOffset={20}>
-            <NavigationMenuList className="gap-1">
+          <NavigationMenu
+            align="center"
+            sideOffset={1}
+            onValueChange={(value) => setMenuOpen(value != null)}
+          >
+            <NavigationMenuList>
               {primaryNav.map((link) =>
                 link.href === "/services" ? (
                   <NavigationMenuItem key={link.href}>
                     <NavigationMenuTrigger
-                      className={`${navLink} bg-transparent data-popup-open:bg-muted data-open:bg-muted`}
+                      data-current={
+                        pathname.startsWith("/services") ? "" : undefined
+                      }
+                      className={cn(
+                        navLink,
+                        "rounded-none bg-transparent hover:bg-transparent focus-visible:ring-0 data-popup-open:bg-transparent data-open:bg-transparent"
+                      )}
                     >
-                      Services
+                      {link.label}
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="p-0">
-                      <div className="grid w-menu grid-cols-12">
-                        <div className="col-span-4 flex flex-col justify-between gap-8 bg-surface-subtle p-6">
-                          <div className="flex flex-col gap-3">
-                            <p className="text-label font-medium text-primary uppercase">
-                              Services
-                            </p>
-                            <p className="text-h3">
-                              Four practice areas, one accountable team.
-                            </p>
-                          </div>
-                          <NavigationMenuLink
-                            render={<Link to="/services" />}
-                            className="w-fit gap-1.5 p-0 font-medium text-primary hover:bg-transparent hover:underline"
-                          >
-                            All services
-                            <RiArrowRightLine
-                              className="size-4"
-                              aria-hidden="true"
-                            />
-                          </NavigationMenuLink>
-                        </div>
-                        <ul className="col-span-8 grid grid-cols-2 gap-x-2 gap-y-1 p-3">
+                      <div className="w-menu p-2">
+                        <ul className="grid grid-cols-2 gap-1">
                           {pillars.map((pillar) => (
                             <li key={pillar.slug}>
                               <NavigationMenuLink
                                 render={
                                   <Link to={`/services/${pillar.slug}`} />
                                 }
-                                className="h-full items-start gap-3 p-3"
+                                className="h-full items-start gap-4 p-4 hover:bg-secondary focus:bg-secondary"
                               >
-                                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-subtle text-primary">
+                                <span className="grid size-10 shrink-0 place-items-center rounded-md border bg-background text-primary">
                                   <PillarIcon
                                     name={pillar.icon}
                                     className="size-5"
                                   />
                                 </span>
                                 <span className="flex flex-col gap-1">
-                                  <span className="text-base font-medium">
+                                  <span className="font-medium text-foreground">
                                     {pillar.short}
                                   </span>
-                                  <span className="text-sm leading-snug text-muted-foreground">
+                                  <span className="leading-snug text-muted-foreground">
                                     {pillar.summary}
                                   </span>
                                 </span>
@@ -97,6 +115,21 @@ export function SiteHeader() {
                             </li>
                           ))}
                         </ul>
+                        <div className="mt-1 flex items-center justify-between gap-4 border-t px-4 pt-3 pb-2">
+                          <p className="text-sm text-muted-foreground">
+                            {servicesMenu.blurb}
+                          </p>
+                          <NavigationMenuLink
+                            render={<Link to="/services" />}
+                            className="gap-1.5 p-0 font-medium text-primary hover:bg-transparent hover:underline focus:bg-transparent"
+                          >
+                            {servicesMenu.allLabel}
+                            <RiArrowRightLine
+                              className="size-4"
+                              aria-hidden="true"
+                            />
+                          </NavigationMenuLink>
+                        </div>
                       </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
@@ -112,18 +145,24 @@ export function SiteHeader() {
           </NavigationMenu>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <a
+            href={`tel:${site.phone.tel}`}
+            className={cn(navLink, "hidden h-auto gap-2 py-2 xl:inline-flex")}
+          >
+            <RiPhoneLine className="size-4" aria-hidden="true" />
+            {site.phone.display}
+          </a>
           <ButtonLink
-            href="/contact"
-            shape="pill"
+            href={primaryCta.href}
+            variant={solid ? "default" : "inverse"}
             className="hidden sm:inline-flex"
           >
-            Request a consultation
-            <RiArrowRightLine aria-hidden="true" />
+            {primaryCta.label}
           </ButtonLink>
-          <MobileNav />
+          <MobileNav inverse={!solid} />
         </div>
-      </div>
+      </Container>
     </header>
   )
 }
