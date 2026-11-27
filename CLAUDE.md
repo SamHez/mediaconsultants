@@ -2,7 +2,7 @@
 
 Marketing site for Media Consultants Limited (Kampala), served at https://mediaconsultants.co.ug.
 
-Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 19, Vite, TypeScript strict, Tailwind v4, shadcn/ui (Base UI), Remix Icon, DM Sans (body) and Host Grotesk (headings). Deployed as static files to Momentum Hosting (cPanel or Plesk).
+Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 19, Vite, TypeScript strict, Tailwind v4, shadcn/ui (Base UI), Remix Icon, DM Sans (body) and General Sans (headings). Deployed as static files to Momentum Hosting (cPanel or Plesk).
 
 ## Read before working
 

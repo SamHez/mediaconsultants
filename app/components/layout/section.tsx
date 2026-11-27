@@ -7,9 +7,9 @@ const sectionVariants = cva("group/section", {
     tone: {
       default: "bg-background text-foreground",
       subtle: "bg-surface-subtle text-foreground",
-      tint: "bg-surface-tint text-foreground",
       inverse: "bg-surface-inverse text-surface-inverse-foreground",
-      brand: "bg-primary text-primary-foreground",
+      // Raised navy. Only the v1 CtaBand uses it; it goes with CtaBand in phase 2.
+      brand: "bg-surface-inverse-raised text-surface-inverse-foreground",
     },
     spacing: {
       default: "py-(--section-y)",

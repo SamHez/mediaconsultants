@@ -53,7 +53,7 @@ export function HomeHero() {
             public perception, earn coverage and reach the right audiences.
           </p>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/contact" size="lg">
+            <ButtonLink href="/contact" size="lg" variant="inverse">
               Start a project
               <RiArrowRightLine aria-hidden="true" />
             </ButtonLink>

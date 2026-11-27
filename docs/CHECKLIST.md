@@ -2,11 +2,25 @@
 
 Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` partly done (see the note beside it).
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-27
 
-## Design pass (page by page)
+## Redesign v2 (D27)
 
-A second pass after the first build was judged too generic. Each page is critiqued section by section, rebuilt, and checked at 1440 and 390 px. See [principles](03_design-system/01_principles.md#layout-moves-we-use).
+A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each phase passes `pnpm check`, is screenshotted at 1440 and 390 px, and is approved before the next one starts.
+
+- [x] Plan: critique of v1, direction, palette, type, page structure and phases
+- [x] Phase 1, foundation: logo-based navy and magenta tokens (D28); General Sans self-hosted and the new type scale (D29); `tint` tone removed; `brand` tone set to raised navy for now; focus ring turns white on navy; favicon recoloured; dev-only `/styleguide` (D32); tokens, principles and decisions docs updated
+- [ ] Phase 1 review approved by the client
+- [ ] Phase 2, shell: single header, transparent then solid (D30); Services menu; mobile nav; footer with `FooterCta`; new `PageHeader`; utility bar and pill shape removed
+- [ ] Phase 3, home: hero with `ServiceQuickLinks`, who we are, `ServiceCard` grid, why MCL navy band, process, sectors and media network
+- [ ] Phase 4, services: index and the pillar template
+- [ ] Phase 5, About and Our work
+- [ ] Phase 6, Contact, Privacy and 404
+- [ ] Phase 7, clean-up and QA: retired components deleted; Host Grotesk package removed and the OG image redone; contrast, keyboard, reduced motion; Lighthouse; checks at 360, 390, 768, 1024 and 1440 px
+
+## Design pass v1 (superseded by v2)
+
+A second pass after the first build was judged too generic. Kept for history.
 
 - [x] Navbar: utility bar, wordmark, underline states, Services mega-menu, mobile menu
 - [x] Home: hero, ledger, statement with wide photo, services directory, process, clients, advantages, closing call to action
@@ -15,13 +29,6 @@ A second pass after the first build was judged too generic. Each page is critiqu
 - [x] Body font switched to DM Sans; Host Grotesk kept for headings (D20)
 - [x] Home refactor, section by section: island navbar (D21)
 - [x] Type scale reduced and headings lightened to 500, site-wide (D22)
-- [ ] Home refactor: remaining sections
-- [ ] About
-- [ ] Services index and the four pillar pages
-- [ ] Our Work
-- [ ] Contact
-- [ ] Privacy and 404
-- [ ] Re-run Lighthouse and the browser checks after the design pass
 
 ## Phase 0: Planning
 

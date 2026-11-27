@@ -10,7 +10,7 @@ type IntroSplitProps = {
   media: React.ReactNode
   /** Puts the media on the left on wide screens. */
   reverse?: boolean
-  tone?: "default" | "subtle" | "tint"
+  tone?: "default" | "subtle"
 }
 
 /** Text on one side, an image on the other. */

@@ -50,7 +50,7 @@ export function SiteHeader() {
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="p-0">
                       <div className="grid w-menu grid-cols-12">
-                        <div className="col-span-4 flex flex-col justify-between gap-8 bg-surface-tint p-6">
+                        <div className="col-span-4 flex flex-col justify-between gap-8 bg-surface-subtle p-6">
                           <div className="flex flex-col gap-3">
                             <p className="text-label font-medium text-primary uppercase">
                               Services
@@ -79,7 +79,7 @@ export function SiteHeader() {
                                 }
                                 className="h-full items-start gap-3 p-3"
                               >
-                                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-tint text-primary">
+                                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-subtle text-primary">
                                   <PillarIcon
                                     name={pillar.icon}
                                     className="size-5"

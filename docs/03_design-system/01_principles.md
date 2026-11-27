@@ -1,47 +1,37 @@
-# Design principles
+# Design principles (v2)
+
+v2 replaced the first direction on 2026-11-27 (D27). The full plan, with the critique of v1 and the phases, is in [../05_redesign/00_plan.md](../05_redesign/00_plan.md).
 
 ## The idea
 
-**Press-office precision on a clean white page.** MCL comes from journalism and runs on ICT. The site should feel like a well-edited news page meeting a well-built product site. It's calm, exact and confident, with one blue doing all the talking.
+**A confident corporate consultancy in the logo's navy.** MCL comes from journalism and runs on ICT. The site should feel established and organised: strong photography at the top of every page, clear sections that each do one job, and the brand's navy doing the talking. Calm, not loud. Structured, not sparse.
 
-## What we take from the references
+## References
 
-We borrow principles from these sites, never layouts, copy or assets.
+We borrow structure and principles, never layouts, copy or assets.
 
 | From | We take | We leave |
 |---|---|---|
-| **read.ai** | A white canvas with one strong blue. Generous space. A clear step-by-step "how it works". Short, plain section headings. | Product-app UI, purple-indigo gradients, cartoon illustration, chat widgets. |
-| **eabbafrica.com** | A corporate, editorial voice. Fluid type that scales with the screen. Tight letter-spacing on big headings. Photo-led sections. A directory-style list for sectors (we use it for the four service pillars). Small radii. | The green and gold palette. Heavy entrance animations. |
+| **Konkrid** (UiCore template) | A full-bleed photo hero with a clean header over it. Image-led sections alternating with plain ones. Inner pages that open on a photo header. A strong closing contact block. | Its stats counters, video lightboxes, news and history sections, and anything we have no true content for. |
+| **eabbafrica.com** | A corporate voice, fluid type, tight tracking on large headings, small radii. | Its palette and entrance animations. |
 
 ## Visual rules
 
-1. **One accent.** Blue (`primary`) marks actions and key emphasis only. Everything else is black, greys and white.
-2. **Type carries the hierarchy.** Size, weight and space do the work before colour, borders or boxes.
-3. **Borders over shadows.** Use hairline borders to separate. Shadows are reserved for floating layers (menus, sheets).
-4. **Cards only when items are separate objects** (case studies, team members). Lists of services are rows, not a grid of identical boxes.
-5. **Small, consistent radii.** 6px on controls, 8px on cards and images. Nothing pill-shaped except badges and the island header (D21).
-6. **A real grid.** Everything aligns to the container and a 12-column grid. Left-aligned text, never centred paragraphs.
-7. **Numbers only when they mean order.** The 4-step process is numbered because it's a sequence. Service pillars aren't numbered.
-8. **Little motion.** Hover and focus states, the services photo swap, and nothing else. The hero does not animate in, because the headline is the largest paint and must appear immediately. Content is fully visible without animation.
+1. **Navy does the work.** Logo navy (`primary`, `surface-inverse`) is the action colour on light grounds and the dark ground for the hero overlay, dark bands and the footer.
+2. **Magenta is a signature.** `brand-accent` appears in small doses: the active nav underline, a short rule, icons on navy. Never a large fill, a button or body text.
+3. **Small text, clear headings.** Body text is 15px and nav 14px. Hierarchy comes from the gap between body and heading sizes, not from colour.
+4. **Neighbouring sections never share a pattern.** Alternate split layouts, card grids, a dark band and numbered steps. Grounds alternate between white, `surface-subtle` and navy.
+5. **Cards with icons where items are parallel and scannable**: services, sectors, values, the services inside a pillar. Cards use a hairline border and an 8px radius, with no shadows. The icon sits in a small bordered square or stands alone; it is never in a tinted circle.
+6. **Icons from Remix (line), with meaning.** Each icon names its item (a newspaper for media relations, a survey sheet for research). No decorative icons.
+7. **Numbers only for sequences.** The four-step process is numbered. Nothing else is.
+8. **Little motion.** Hover and focus states, plus the header's change from transparent to solid on scroll. No entrance animations, parallax or counters.
+9. **A real grid.** Everything aligns to the container and a 12-column grid. Text is left-aligned.
+10. **Less copy.** Each section says one thing in a heading and at most two sentences. Detail lives on the inner pages.
 
-## Signature detail
+## Photography
 
-Eyebrow labels (the small uppercase tags above headings, including the "KAMPALA — …" dateline) were removed on 2026-11-27 (D24). Headings stand on their own.
-
-The PC-and-mouse concept belongs to the logo (Phase 2). The interface doesn't repeat it with cursor gimmicks.
-
-## Layout moves we use
-
-Boldness goes in a few places and everything around it stays quiet.
-
-1. **Big type.** The home hero headline is set at display size with the second sentence in blue. It is the only place the display size is used, apart from the closing call to action.
-2. **Edge-to-edge photography with square corners.** The hero photo runs to the right edge of the window, and the Who we are photo spans the container. Small rounded photo boxes are not used for hero or feature images.
-3. **A change of ground.** White, then a pale blue band for the process, a deep navy band for clients, and the brand blue for the closing call to action. Adjacent sections never look alike.
-4. **Type before boxes.** Services and clients are rows of large type separated by hairlines, not cards.
-5. **One interaction.** On wide screens the services directory swaps a large photo as you point at a row. Every row is still a plain link, and nothing is hidden on touch screens.
-6. **Facts as a ledger.** Team size, practice areas, sectors and registration number sit in a row of large numerals under the hero. Every figure must be true and checkable.
-
-A numbered marker is allowed only where order matters, which on the home page means the four-step process.
+- **Full-bleed photo with a navy overlay** for the home hero and every inner page header (D26). The overlay is an even wash or a gentle left-weighted wash, never a coloured gradient.
+- Elsewhere, photos sit in cards or split layouts at an 8px radius.
 
 ## Banned ("AI slop" checklist)
 
@@ -50,12 +40,13 @@ Reject any design or code review that includes:
 - Gradient hero backgrounds, mesh blobs, glassmorphism, glowing orbs.
 - Emoji as icons or bullets.
 - Purple-to-blue gradients, or any gradient text.
-- Every card with the same rounded corners, shadow and an icon in a tinted circle.
+- Icons in tinted circles on every card; identical cards with shadows repeated down the page.
 - Centred, three-column "feature" grids repeated down the page.
 - Stock photos of handshakes, people in headsets, or generic skylines. AI-generated people.
-- Invented statistics ("500+ happy clients", "98% satisfaction").
+- Invented statistics ("500+ happy clients", "98% satisfaction"), and stats rows filled with numbers that don't matter to a visitor.
 - Buzzwords: elevate, unlock, seamless, cutting-edge, leverage, synergy, world-class, empower, game-changer.
 - `01 / 02 / 03` labels on things that aren't a sequence.
+- Eyebrow labels above headings (D24).
 - Fake testimonials or placeholder logos left in production.
 
 ## Writing

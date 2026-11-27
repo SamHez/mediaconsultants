@@ -10,7 +10,7 @@ type ProcessStepsProps = { id: string }
  */
 export function ProcessSteps({ id }: ProcessStepsProps) {
   return (
-    <Section tone="tint" aria-labelledby={id}>
+    <Section tone="subtle" aria-labelledby={id}>
       <div className="flex flex-col gap-16">
         <SectionHeading
           id={id}

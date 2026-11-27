@@ -10,7 +10,7 @@ Added with `pnpm dlx shadcn@latest add <name>`. Swap any lucide icon imports for
 
 | Component | Variants and notes | Used by | Status |
 |---|---|---|---|
-| `button` | variant: `default` (primary), `secondary`, `outline`, `ghost`, `link`, `inverse` (on dark or blue bands). size: `sm`, `default`, `lg`, `icon`. Links styled as buttons use the Base UI `render` prop: `<Button render={<Link to="/contact" />}>`. | everywhere | ✅ |
+| `button` | variant: `default` (primary), `secondary`, `outline`, `ghost`, `link`, `inverse` (white, on navy grounds and photo headers), `inverse-outline`. size: `sm`, `default`, `lg`, `icon`. Links styled as buttons use the Base UI `render` prop: `<Button render={<Link to="/contact" />}>`. | everywhere | ✅ |
 | `badge` | `default`, `secondary`, `outline` | case study tags, sector labels | ✅ |
 | `input` | 44px tall on mobile | contact form | ✅ |
 | `textarea` | | contact form | ✅ |
@@ -30,7 +30,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | Component | Props | Purpose | Status |
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
-| `Section` | `tone: "default" \| "subtle" \| "tint" \| "inverse" \| "brand"`, `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
+| `Section` | `tone: "default" \| "subtle" \| "inverse" \| "brand"` (`brand` is navy-800, kept until phase 2; `tint` removed, D28), `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
 | `SiteHeader` | — | Floating island (D21): a rounded, translucent, blurred bar inset from the window edges and pinned on scroll. Logo, pill nav links with the Services mega-menu, pill "Request a consultation" button. | ✅ |
 | `MobileNav` | — | Sheet with nav links, phone and WhatsApp | ✅ |
 | `SiteFooter` | — | Link columns, contact details, registration and TIN, copyright | ✅ |
@@ -76,7 +76,7 @@ Blocks take content through props, so they're reusable across pages.
 | `TeamGrid` | Photo (or initials fallback), name, title | About | ✅ |
 | `CredentialsPanel` | Legal name, registration number, TIN, business classification, team size, capability statement link | About, Contact | ✅ |
 | `FaqList` | Accordion of questions and answers | Service pillar pages | ✅ |
-| `CtaBand` | Heading, one line, two actions on the blue band. `size="large"` sets the title at display size (home only) and adds the phone number. | Every page except Contact | ✅ |
+| `CtaBand` | Heading, one line, two actions on the raised navy band (replaced by `FooterCta` in phase 2). `size="large"` sets the title at display size (home only) and adds the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | A ContactMethod list and a link to Google Maps | Contact | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |

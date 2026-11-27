@@ -31,7 +31,7 @@ export function TeamGrid({ id }: TeamGridProps) {
           {team.map((person) => (
             <li key={person.name} className="flex flex-col gap-4">
               <div
-                className="grid aspect-square place-items-center rounded-lg bg-surface-tint text-h1 text-primary"
+                className="grid aspect-square place-items-center rounded-lg bg-surface-subtle text-h1 text-primary"
                 aria-hidden="true"
               >
                 {initials(person.name)}

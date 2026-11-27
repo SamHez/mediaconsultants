@@ -11,13 +11,13 @@ import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 
 import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url"
-import hostGroteskLatin from "@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url"
+import generalSans from "~/assets/fonts/general-sans/GeneralSans-Variable.woff2?url"
 
 import type { Route } from "./+types/root"
 import "./app.css"
 
 export const links: Route.LinksFunction = () => [
-  ...[dmSansLatin, hostGroteskLatin].map((href) => ({
+  ...[dmSansLatin, generalSans].map((href) => ({
     rel: "preload",
     href,
     as: "font",
@@ -33,7 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#4462EF" />
+        <meta name="theme-color" content="#041A42" />
         <Meta />
         <Links />
       </head>

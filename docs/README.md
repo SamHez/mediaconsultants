@@ -9,6 +9,7 @@ This folder holds everything needed to build and maintain the website at **media
 | [02_tech-stack/](02_tech-stack/) | The stack, architecture, coding conventions, SEO, performance and accessibility, and deployment. |
 | [03_design-system/](03_design-system/) | Principles, tokens, the component inventory, and imagery and icon rules. |
 | [04_pages/](04_pages/) | The sitemap, plus one spec per page with sections, content sources and SEO fields. |
+| [05_redesign/](05_redesign/) | The v2 redesign plan: critique, palette, type, page structure and phases. |
 | [CHECKLIST.md](CHECKLIST.md) | Build progress. Tick items here as they are finished. |
 
 ## Rules that apply everywhere

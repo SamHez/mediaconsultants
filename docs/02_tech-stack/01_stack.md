@@ -15,7 +15,7 @@ Versions were checked on npm on 2026-11-25. Pin exact versions in `package.json`
 | Styling | Tailwind CSS | 4.3.x | Tokens live in CSS (`@theme`), not in a JS config file. |
 | UI primitives | shadcn/ui on **Base UI** (`@base-ui/react`) | CLI 4.23.x, Base UI 1.9.x | The component source is copied into `app/components/ui/` and owned by us. Triggers use the `render` prop, not `asChild`. |
 | Icons | Remix Icon | `@remixicon/react` 4.9.x | See [../03_design-system/04_imagery-and-icons.md](../03_design-system/04_imagery-and-icons.md). |
-| Fonts | DM Sans (body) and Host Grotesk (headings), variable | `@fontsource-variable/dm-sans` 5.x, `@fontsource-variable/host-grotesk` 5.3.x | Self-hosted, so there's no request to Google Fonts. |
+| Fonts | DM Sans (body, variable) and General Sans (headings, variable) | `@fontsource-variable/dm-sans` 5.x; General Sans woff2 from Fontshare in `app/assets/fonts/general-sans/` (D29) | Self-hosted, so there are no requests to Google Fonts or Fontshare. |
 | Forms | react-hook-form and zod | 7.92.x and 4.x | Used with the shadcn `Field` components. |
 | Class helpers | `clsx`, `tailwind-merge`, `class-variance-authority` | Installed by shadcn | Used through `cn()` and `cva()` only. |
 

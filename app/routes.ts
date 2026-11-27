@@ -5,7 +5,15 @@ import {
   route,
 } from "@react-router/dev/routes"
 
+// The style guide exists only in `pnpm dev`. Production builds leave the route
+// out entirely, so it can't be reached through the SPA fallback either.
+const devOnly =
+  process.env.NODE_ENV === "production"
+    ? []
+    : [route("styleguide", "routes/styleguide.tsx")]
+
 export default [
+  ...devOnly,
   layout("routes/site-layout.tsx", [
     index("routes/home.tsx"),
     route("about", "routes/about.tsx"),
