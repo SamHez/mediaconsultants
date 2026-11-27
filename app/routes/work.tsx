@@ -2,6 +2,7 @@ import { ClientsBySector } from "~/components/blocks/clients-by-sector"
 import { CtaBand } from "~/components/blocks/cta-band"
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { PageHeader } from "~/components/shared/page-header"
+import { headerPhoto } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
@@ -25,6 +26,7 @@ export default function Work() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
+        photo={headerPhoto("work")}
         title="Work for institutions and brands across Uganda"
         lead="We partner with respected organisations in government, defence, education, real estate and consumer manufacturing."
       />

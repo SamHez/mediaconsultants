@@ -38,6 +38,6 @@
   - Registered company, Reg. No. 159 119
   - 13 media, research and ICT specialists
   - Clients in government, education, real estate and manufacturing
-- **Image:** a press briefing or studio shoot, 4:3, loaded with priority (it's the LCP element).
-- **Layout:** text in 7 columns, image in 5 on desktop. Stacked on mobile with the text first.
+- **Image:** the press-briefing photo as a full-bleed background (D26), loaded with priority (it's the LCP element). A `surface-inverse` overlay keeps white text readable: an even wash on mobile, a left-to-right fade on desktop.
+- **Layout:** the section runs behind the floating header. Text in 7 of 12 columns on the left over the darker side, the speaker visible on the right.
 - **Motion:** the text and image fade up 12px over 450ms, once. Skipped when reduced motion is set.

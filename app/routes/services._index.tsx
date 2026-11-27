@@ -2,6 +2,7 @@ import { CtaBand } from "~/components/blocks/cta-band"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceDirectory } from "~/components/blocks/service-directory"
 import { PageHeader } from "~/components/shared/page-header"
+import { headerPhoto } from "~/content/images"
 import { pillars } from "~/content/services"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -26,6 +27,7 @@ export default function Services() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
+        photo={headerPhoto("services")}
         title="Communication services, from research to results"
         lead="End-to-end communication solutions organised across four integrated practice areas, so the work moves smoothly from the first question to the final media placement."
       />

@@ -55,14 +55,16 @@ Avoid handshakes, people in headsets, laptop-on-a-desk flat-lays, mostly non-Afr
 
 | Use | Ratio | Radius |
 |---|---|---|
-| Home hero | 4:3 on desktop, 3:2 on mobile | `rounded-lg` |
+| Home hero (full-bleed background) | Fills the section, about 2:1 on desktop; subject kept on the right | square |
 | IntroSplit | 4:5 (portrait) | `rounded-lg` |
 | Case study card | 3:2 | `rounded-lg` |
 | Team | 1:1 | `rounded-lg` |
 | Open Graph image | 1200×630 | n/a |
 
-- No filters, duotones or overlays on photos. Colour-correct for natural tone only.
-- Text never sits on top of a photo. Text and image sit side by side.
+- No filters or duotones. Colour-correct for natural tone only.
+- Text sits on a photo only in full-bleed heroes and page headers (D26). Those use one overlay made from the `surface-inverse` token (never a hex or black), the text is white (`surface-inverse-foreground`), and the photo has a calm, dark area for the text. Everywhere else, text and image sit side by side.
+- Hero photos are decorative: `alt=""`, because the `h1` carries the meaning.
+- A full-bleed photo is exported wider than 1440 px (2400 px) through `widthOverrides` in `scripts/make-images.mjs`.
 - Every image has `alt` text that describes what's in it, not "image of".
 
 ## Logos

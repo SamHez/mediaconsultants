@@ -9,20 +9,23 @@ type BreadcrumbsProps = { items: Crumb[] }
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground group-data-[tone=inverse]/section:text-surface-inverse-foreground/75">
         {items.map((item, index) => {
           const last = index === items.length - 1
           return (
             <li key={item.path} className="flex items-center gap-1">
               {last ? (
-                <span aria-current="page" className="text-foreground">
+                <span
+                  aria-current="page"
+                  className="text-foreground group-data-[tone=inverse]/section:text-surface-inverse-foreground"
+                >
                   {item.name}
                 </span>
               ) : (
                 <>
                   <Link
                     to={item.path}
-                    className="rounded-sm underline-offset-4 hover:text-foreground hover:underline"
+                    className="rounded-sm underline-offset-4 hover:text-foreground hover:underline group-data-[tone=inverse]/section:hover:text-surface-inverse-foreground"
                   >
                     {item.name}
                   </Link>

@@ -7,7 +7,7 @@ import { TeamGrid } from "~/components/blocks/team-grid"
 import { ValuesList } from "~/components/blocks/values-list"
 import { PageHeader } from "~/components/shared/page-header"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
-import { photos } from "~/content/images"
+import { headerPhoto, photos } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
@@ -31,6 +31,7 @@ export default function About() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
+        photo={headerPhoto("about")}
         title="A strategic extension of your communications team"
         lead="Media Consultants Limited is a full-service media consultancy and strategic communications firm in Kampala, built on journalism and modern information and communication technology."
       />

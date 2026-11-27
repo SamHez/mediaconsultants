@@ -49,3 +49,30 @@ export const pillarPhotos: Record<
     alt: "A camera operator and a sound technician filming a seated man in a suit outdoors, in front of a school",
   },
 }
+
+type Focus = "center" | "top" | "left" | "right"
+
+type HeaderPage =
+  "about" | "services" | "work" | "contact" | keyof typeof pillarPhotos
+
+/**
+ * The photo behind each page header, with the part of the picture that stays
+ * in view when it is cropped to a wide strip. The text sits on the left, so
+ * the first choice is a photo whose subject is not hidden there.
+ */
+const headerPhotos: Record<HeaderPage, { photo: PhotoKey; focus?: Focus }> = {
+  about: { photo: "strategySession" },
+  services: { photo: "pressConference", focus: "right" },
+  work: { photo: "filmCrew" },
+  contact: { photo: "kampalaStreet" },
+  "media-relations": { photo: "mediaMonitoring" },
+  "research-reputation": { photo: "researchTeam" },
+  "digital-branding": { photo: "designer" },
+  "production-events": { photo: "filmCrew" },
+}
+
+/** Props for the `photo` of a PageHeader. */
+export function headerPhoto(page: HeaderPage) {
+  const { photo: key, focus } = headerPhotos[page]
+  return { ...photos[key], focus }
+}

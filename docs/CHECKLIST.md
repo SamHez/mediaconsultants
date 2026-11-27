@@ -72,6 +72,8 @@ A second pass after the first build was judged too generic. Each page is critiqu
 ## Phase 4: Pages (launch)
 
 - [x] Home: all launch sections built, with stock photography ([spec](04_pages/01_home.md))
+- [x] Home hero: full-bleed press-briefing photo with navy overlay (D26)
+- [x] Page headers with a background photo on About, Services, the four pillar pages, Our work and Contact (D26). Privacy keeps the plain header.
 - [~] About, including leadership and credentials ([spec](04_pages/02_about.md)). Team shows initials until headshots arrive.
 - [x] Services index ([spec](04_pages/03_services.md))
 - [x] Pillar pages: Media Relations, Research & Reputation, Digital & Branding, Production & Events

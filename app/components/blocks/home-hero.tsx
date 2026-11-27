@@ -7,23 +7,47 @@ import { photos } from "~/content/images"
 import { site } from "~/content/site"
 
 /**
- * Home opener. Large type on the left; on wide screens the photograph runs to
- * the right edge of the window with square corners. The photo is the page's
- * largest paint, so it loads first.
+ * Home opener. A full-bleed press-briefing photograph fills the section, with
+ * a navy overlay (surface-inverse) so the white headline stays readable. The
+ * section is pulled up behind the floating header, which is 68px tall (12px
+ * top padding plus the 56px island), so the photo runs to the top of the
+ * window. The speaker sits on the right of the photo, so the crop keeps the
+ * right edge and the text sits over the darker left side. The photo is the
+ * page's largest paint, so it loads first.
  */
 export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-background"
+      className="relative -mt-17 flex min-h-112 items-center overflow-hidden bg-surface-inverse text-surface-inverse-foreground lg:min-h-128"
     >
-      <Container>
-        <div className="flex flex-col gap-8 py-14 sm:py-20 lg:w-7/12 lg:py-20 lg:pr-10">
+      {/* Decorative background: the h1 carries the meaning, so no alt text. */}
+      <div className="absolute inset-0">
+        <ResponsiveImage
+          {...photos.pressConference}
+          alt=""
+          ratio="fill"
+          square
+          focus="right"
+          priority
+          className="bg-surface-inverse"
+        />
+      </div>
+      {/* Even wash on small screens, where text spans the photo; a left-to-right fade on wide ones. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-surface-inverse/75 lg:bg-transparent lg:bg-linear-to-r lg:from-surface-inverse/90 lg:via-surface-inverse/60 lg:to-surface-inverse/10"
+      />
+
+      <Container className="relative">
+        <div className="flex flex-col gap-8 pt-17 pb-10 sm:pb-12 lg:w-7/12 lg:pr-10">
           <h1 id="hero-title" className="text-display">
             Strategic communication.{" "}
-            <span className="text-primary">Measurable impact.</span>
+            <span className="text-surface-inverse-foreground/70">
+              Measurable impact.
+            </span>
           </h1>
-          <p className="max-w-xl text-lead text-muted-foreground">
+          <p className="max-w-xl text-lead text-surface-inverse-foreground/80">
             {site.name} is a Kampala media, public relations and digital agency.
             We help government institutions, schools and growing brands shape
             public perception, earn coverage and reach the right audiences.
@@ -33,26 +57,12 @@ export function HomeHero() {
               Start a project
               <RiArrowRightLine aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/services" size="lg" variant="outline">
+            <ButtonLink href="/services" size="lg" variant="inverse-outline">
               Explore our services
             </ButtonLink>
           </div>
         </div>
       </Container>
-
-      {/* Stacked under the text on small screens, bleeding off the right edge on wide ones. */}
-      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-5/12">
-        <ResponsiveImage
-          {...photos.pressConference}
-          alt="A speaker at a wooden podium with a cluster of microphones, facing journalists and camera operators at a press conference"
-          ratio="fill"
-          square
-          focus="right"
-          priority
-          sizes="(min-width: 1024px) 70vw, 100vw"
-          className="aspect-4/3 lg:aspect-auto"
-        />
-      </div>
     </section>
   )
 }

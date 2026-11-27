@@ -43,7 +43,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
 | `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
-| `PageHeader` | `breadcrumbs`, `title`, `lead`, `image?` | Top of every inner page | ✅ |
+| `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?` | Top of every inner page. With `photo` it is a full-width banner behind the floating header, under a `surface-inverse` overlay with white text (D26). Without it, a plain header (privacy). | ✅ |
 | `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
 | `CheckList` | `items` | Short trust points, such as those under the hero | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
@@ -62,7 +62,7 @@ Blocks take content through props, so they're reusable across pages.
 | `LedgerStrip` | Four true facts as large numerals: team size, practice areas, sectors, registration number | Home | ✅ |
 | `IntroStatement` | One large two-tone statement and a wide photograph | Home | ✅ |
 | `ServiceShowcase` | The four practice areas as large-type rows with a photo that swaps on hover or focus (wide screens) | Home | ✅ |
-| `HomeHero` | Display `h1` with a blue second sentence, lead, two buttons, and a photo that bleeds to the right edge | Home | ✅ |
+| `HomeHero` | Full-bleed photo background with a `surface-inverse` overlay, white display `h1`, lead and two buttons. Pulled up behind the floating header. | Home | ✅ |
 | `MediaNetworkStrip` | "Placements across" plus media-house names or logos | Home, Media Relations | ✅ |
 | `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | Home, About | ✅ |
 | `ServiceDirectory` | The 4 pillars as full-width rows: title, summary, 3 key services, ArrowLink. Directory style, not cards. | Home, Services | ✅ |

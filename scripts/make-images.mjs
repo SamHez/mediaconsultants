@@ -18,6 +18,9 @@ const sourceDir = fileURLToPath(
 )
 const outDir = fileURLToPath(new URL("../public/images", import.meta.url))
 
+// Full-bleed backgrounds need more pixels than a 1440 px column image.
+const widthOverrides = { "press-conference": 2400 }
+
 mkdirSync(outDir, { recursive: true })
 
 const files = readdirSync(sourceDir).filter((f) =>
@@ -30,7 +33,7 @@ for (const file of files) {
   const { width: sourceWidth = 0 } = await input.metadata()
   // Never upscale a source smaller than the target width.
   const info = await input
-    .resize({ width: Math.min(width, sourceWidth) })
+    .resize({ width: Math.min(widthOverrides[name] ?? width, sourceWidth) })
     .webp({ quality: 76, effort: 5 })
     .toFile(`${outDir}/${name}.webp`)
   console.log(

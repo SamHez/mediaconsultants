@@ -8,6 +8,7 @@ import { PageHeader } from "~/components/shared/page-header"
 import { serviceOptions } from "~/lib/contact-schema"
 import { breadcrumbSchema, localBusinessSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
+import { headerPhoto } from "~/content/images"
 import { site } from "~/content/site"
 
 const crumbs: Crumb[] = [
@@ -34,6 +35,7 @@ export default function Contact() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
+        photo={headerPhoto("contact")}
         title="Tell us about your project"
         lead="Send a brief and we will come back to you. You can also call, WhatsApp or visit our Kampala office."
       />

@@ -6,8 +6,7 @@ import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { ServiceDirectory } from "~/components/blocks/service-directory"
 import { ServiceList } from "~/components/blocks/service-list"
 import { PageHeader } from "~/components/shared/page-header"
-import { ResponsiveImage } from "~/components/shared/responsive-image"
-import { photos, pillarPhotos } from "~/content/images"
+import { headerPhoto } from "~/content/images"
 import { getPillar, pillars } from "~/content/services"
 import { serviceByPillar } from "~/lib/contact-schema"
 import { breadcrumbSchema, faqSchema, serviceSchema } from "~/lib/schema"
@@ -51,14 +50,7 @@ export default function ServicePillarPage({ params }: Route.ComponentProps) {
         ]}
         title={pillar.title}
         lead={pillar.tagline}
-        media={
-          <ResponsiveImage
-            {...photos[pillarPhotos[pillar.slug].photo]}
-            alt={pillarPhotos[pillar.slug].alt}
-            ratio="4/3"
-            priority
-          />
-        }
+        photo={headerPhoto(pillar.slug)}
       />
       <ServiceList
         id="what-we-do-title"
