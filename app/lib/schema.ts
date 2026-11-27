@@ -12,7 +12,7 @@ export function organizationSchema() {
     name: site.name,
     alternateName: site.shortName,
     url: site.url,
-    logo: absoluteUrl("/logo.svg"),
+    logo: absoluteUrl("/images/logo/logo.webp"),
     email: site.email,
     telephone: site.phone.tel,
     slogan: site.tagline,

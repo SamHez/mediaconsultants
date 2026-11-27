@@ -57,22 +57,27 @@ Contrast ratios were measured against white (`#FFFFFF`) and meet WCAG 2.2 AA.
 | `success` | `oklch(0.52 0.130 150)` · `#1D7D3E` (5.18) | form sent |
 | `warning` | `oklch(0.55 0.119 70)` · `#9D6300` (4.98) | notices |
 
-## Typography: Host Grotesk
+## Typography: DM Sans and Host Grotesk
 
-One family with variable weight. Use **400** (body), **500** (labels, nav, buttons) and **600** (headings) only.
+Two variable families, both self-hosted (D20):
+
+- `font-sans`: **DM Sans**, for body copy, leads, labels, nav and buttons. It's the default on `html`.
+- `font-heading`: **Host Grotesk**, for `h1` to `h4` and for anything set in `text-display`, `text-h1`, `text-h2` or `text-h3`, even on a `dt`, `dd` or `span`. The base layer applies it, so components don't add `font-heading` by hand.
+
+Use **400** (body, nav links) and **500** (headings, labels, buttons) only. No 600 or bold anywhere except the placeholder wordmark (D22).
 
 Fluid sizes scale between a 360px and a 1440px viewport.
 
 | Token | Size | Line height | Tracking | Weight | Use |
 |---|---|---|---|---|---|
-| `text-display` | `clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem)` (44→72px) | 1.02 | −0.035em | 600 | Home hero `h1` only |
-| `text-h1` | `clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem)` (36→56px) | 1.05 | −0.03em | 600 | Inner page `h1` |
-| `text-h2` | `clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)` (28→40px) | 1.1 | −0.025em | 600 | Section headings |
-| `text-h3` | `clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem)` (20→24px) | 1.25 | −0.015em | 600 | Card and row titles |
-| `text-lead` | `clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)` (17→20px) | 1.55 | 0 | 400 | Intro paragraphs |
+| `text-display` | `clamp(2.125rem, 1.75rem + 1.67vw, 3.25rem)` (34→52px) | 1.05 | −0.03em | 500 | Home hero `h1`, large CTA band |
+| `text-h1` | `clamp(1.875rem, 1.67rem + 0.93vw, 2.5rem)` (30→40px) | 1.1 | −0.025em | 500 | Inner page `h1`, stat figures |
+| `text-h2` | `clamp(1.5rem, 1.375rem + 0.56vw, 1.875rem)` (24→30px) | 1.15 | −0.02em | 500 | Section headings |
+| `text-h3` | `clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem)` (18→20px) | 1.3 | −0.01em | 500 | Card and row titles |
+| `text-lead` | `clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem)` (17→18px) | 1.6 | 0 | 400 | Intro paragraphs |
 | `text-base` | 1rem (16px) | 1.65 | 0 | 400 | Body |
 | `text-sm` | 0.875rem (14px) | 1.5 | 0 | 400/500 | Meta, captions, nav |
-| `text-label` | 0.8125rem (13px) | 1.3 | 0.08em, uppercase | 500 | Eyebrows (datelines), form labels on dense UI |
+| `text-label` | 0.8125rem (13px) | 1.3 | 0.08em, uppercase | 500 | Form labels on dense UI |
 
 Rules:
 
@@ -95,7 +100,7 @@ Rules:
 
 ## Radius
 
-`--radius: 0.5rem`. Using the shadcn calculation, `rounded-sm` is 4px (badges, inputs on dense UI), `rounded-md` is 6px (buttons, inputs), `rounded-lg` is 8px (cards, images) and `rounded-xl` is 12px (sheets, dialogs). Nothing larger, and no pills except badges.
+`--radius: 0.5rem`. Using the shadcn calculation, `rounded-sm` is 4px (badges, inputs on dense UI), `rounded-md` is 6px (buttons, inputs), `rounded-lg` is 8px (cards, images) and `rounded-xl` is 12px (sheets, dialogs). Nothing larger, and no pills except badges and the island header (D21): the bar, its links, and buttons inside it with `shape="pill"`.
 
 ## Elevation
 
@@ -125,25 +130,27 @@ Every animation sits inside `@media (prefers-reduced-motion: no-preference)`.
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/host-grotesk";
+@import "@fontsource-variable/dm-sans";
 
 @theme {
   --color-*: initial;                 /* turn off Tailwind's default palette */
-  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
-  --text-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.03em;
-  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.025em;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.015em;
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --text-lead--line-height: 1.55;
+  --text-display: clamp(2.125rem, 1.75rem + 1.67vw, 3.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(1.875rem, 1.67rem + 0.93vw, 2.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.5rem, 1.375rem + 0.56vw, 1.875rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-lead--line-height: 1.6;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.3;
   --text-label--letter-spacing: 0.08em;

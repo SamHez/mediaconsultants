@@ -49,7 +49,6 @@ export default function ServicePillarPage({ params }: Route.ComponentProps) {
           { name: "Services", path: "/services" },
           { name: pillar.short, path: `/services/${pillar.slug}` },
         ]}
-        eyebrow={pillar.short}
         title={pillar.title}
         lead={pillar.tagline}
         media={

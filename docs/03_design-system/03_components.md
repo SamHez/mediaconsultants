@@ -31,7 +31,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
 | `Section` | `tone: "default" \| "subtle" \| "tint" \| "inverse" \| "brand"`, `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
-| `SiteHeader` | — | Logo, desktop nav, "Request a consultation" button. Sticky with a hairline border on scroll. | ✅ |
+| `SiteHeader` | — | Floating island (D21): a rounded, translucent, blurred bar inset from the window edges and pinned on scroll. Logo, pill nav links with the Services mega-menu, pill "Request a consultation" button. | ✅ |
 | `MobileNav` | — | Sheet with nav links, phone and WhatsApp | ✅ |
 | `SiteFooter` | — | Link columns, contact details, registration and TIN, copyright | ✅ |
 | `SkipLink` | — | "Skip to content". The first focusable element on every page. | ✅ |
@@ -42,9 +42,8 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | Component | Props | Purpose | Status |
 |---|---|---|---|
 | `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
-| `Eyebrow` | `place?`, `children` | Dateline label, for example "KAMPALA — MEDIA RELATIONS". The site's signature detail. | ✅ |
-| `SectionHeading` | `eyebrow?`, `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
-| `PageHeader` | `breadcrumbs`, `eyebrow`, `title`, `lead`, `image?` | Top of every inner page | ✅ |
+| `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
+| `PageHeader` | `breadcrumbs`, `title`, `lead`, `image?` | Top of every inner page | ✅ |
 | `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
 | `CheckList` | `items` | Short trust points, such as those under the hero | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
@@ -63,7 +62,7 @@ Blocks take content through props, so they're reusable across pages.
 | `LedgerStrip` | Four true facts as large numerals: team size, practice areas, sectors, registration number | Home | ✅ |
 | `IntroStatement` | One large two-tone statement and a wide photograph | Home | ✅ |
 | `ServiceShowcase` | The four practice areas as large-type rows with a photo that swaps on hover or focus (wide screens) | Home | ✅ |
-| `HomeHero` | Dateline eyebrow, display `h1` with a blue second sentence, lead, two buttons, and a photo that bleeds to the right edge | Home | ✅ |
+| `HomeHero` | Display `h1` with a blue second sentence, lead, two buttons, and a photo that bleeds to the right edge | Home | ✅ |
 | `MediaNetworkStrip` | "Placements across" plus media-house names or logos | Home, Media Relations | ✅ |
 | `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | Home, About | ✅ |
 | `ServiceDirectory` | The 4 pillars as full-width rows: title, summary, 3 key services, ArrowLink. Directory style, not cards. | Home, Services | ✅ |

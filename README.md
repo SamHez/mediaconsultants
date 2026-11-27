@@ -6,7 +6,7 @@ The website for [Media Consultants Limited](https://mediaconsultants.co.ug), a m
 
 ## Stack
 
-React Router v8 (static prerendering), React 19, Vite, TypeScript, Tailwind CSS v4, shadcn/ui, Remix Icon, Host Grotesk. Details are in [docs/02_tech-stack/01_stack.md](docs/02_tech-stack/01_stack.md).
+React Router v8 (static prerendering), React 19, Vite, TypeScript, Tailwind CSS v4, shadcn/ui, Remix Icon, DM Sans and Host Grotesk. Details are in [docs/02_tech-stack/01_stack.md](docs/02_tech-stack/01_stack.md).
 
 ## Docs
 

@@ -1,29 +1,25 @@
 /**
  * Photographs used on the site. Files are generated from assets-src/photos by
- * `pnpm images` and live in public/images. Sources and licences are in
- * assets-src/photos/CREDITS.md.
+ * `pnpm images` and live in public/images, one WebP (1440 px wide) each.
+ * Sources are in assets-src/photos/CREDITS.md.
  *
- * These are stock photographs until MCL supplies its own (open question Q9),
- * so alt text describes what is pictured and never claims it is MCL's team.
+ * Alt text describes what is pictured and never claims it is MCL's team
+ * (open question Q9).
  */
 
-const widths = [640, 960, 1440] as const
-
 function photo(name: string) {
-  return {
-    src: `/images/${name}-960.webp`,
-    srcSet: widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", "),
-  }
+  return { src: `/images/${name}.webp` }
 }
 
 export const photos = {
-  pressBriefing: photo("press-briefing"),
-  teamMeeting: photo("team-meeting"),
-  teamSession: photo("team-session"),
-  newspapers: photo("newspapers"),
-  researchCharts: photo("research-charts"),
-  designLaptop: photo("design-laptop"),
-  cameraCrew: photo("camera-crew"),
+  pressConference: photo("press-conference"),
+  strategySession: photo("strategy-session"),
+  kampalaStreet: photo("kampala-street"),
+  conferenceStage: photo("conference-stage"),
+  mediaMonitoring: photo("media-monitoring"),
+  researchTeam: photo("research-team"),
+  designer: photo("designer"),
+  filmCrew: photo("film-crew"),
 } as const
 
 export type PhotoKey = keyof typeof photos
@@ -37,19 +33,19 @@ export const pillarPhotos: Record<
   { photo: PhotoKey; alt: string }
 > = {
   "media-relations": {
-    photo: "newspapers",
-    alt: "A stack of folded newspapers on a table",
+    photo: "mediaMonitoring",
+    alt: "A person highlighting a newspaper beside a stack of papers, a cup of tea and a handwritten media monitoring sheet",
   },
   "research-reputation": {
-    photo: "researchCharts",
-    alt: "Colleagues around a table pointing at printed charts and graphs",
+    photo: "researchTeam",
+    alt: "Three colleagues around a table with printed charts and a laptop, in an office overlooking a hillside neighbourhood",
   },
   "digital-branding": {
-    photo: "designLaptop",
-    alt: "A woman working on a laptop that shows a design moodboard",
+    photo: "designer",
+    alt: "A woman using a drawing tablet at a desk, with a brand design on the monitor and colour swatches beside it",
   },
   "production-events": {
-    photo: "cameraCrew",
-    alt: "A camera operator and a sound technician filming an outdoor interview with a microphone",
+    photo: "filmCrew",
+    alt: "A camera operator and a sound technician filming a seated man in a suit outdoors, in front of a school",
   },
 }

@@ -4,7 +4,6 @@ import { cn } from "~/lib/utils"
 
 type IntroSplitProps = {
   id: string
-  eyebrow: string
   title: string
   /** Paragraphs and any link. */
   children: React.ReactNode
@@ -17,7 +16,6 @@ type IntroSplitProps = {
 /** Text on one side, an image on the other. */
 export function IntroSplit({
   id,
-  eyebrow,
   title,
   children,
   media,
@@ -33,7 +31,7 @@ export function IntroSplit({
             reverse && "lg:order-2"
           )}
         >
-          <SectionHeading id={id} eyebrow={eyebrow} title={title} />
+          <SectionHeading id={id} title={title} />
           <div className="flex max-w-prose flex-col gap-4 text-muted-foreground">
             {children}
           </div>

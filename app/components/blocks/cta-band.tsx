@@ -2,7 +2,6 @@ import { RiPhoneLine, RiWhatsappLine } from "@remixicon/react"
 
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
-import { Eyebrow } from "~/components/shared/eyebrow"
 import { SectionHeading } from "~/components/shared/section-heading"
 import { site } from "~/content/site"
 
@@ -47,7 +46,6 @@ export function CtaBand({
     return (
       <Section tone="brand" aria-labelledby={id}>
         <div className="flex flex-col gap-12 lg:py-8">
-          <Eyebrow>Work with us</Eyebrow>
           <h2 id={id} className="max-w-5xl text-display">
             {title}
           </h2>
@@ -57,7 +55,7 @@ export function CtaBand({
               {actions}
               <a
                 href={`tel:${site.phone.tel}`}
-                className="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-base font-medium underline-offset-4 hover:underline"
               >
                 <RiPhoneLine className="size-5" aria-hidden="true" />
                 {site.phone.display}
@@ -73,12 +71,7 @@ export function CtaBand({
     <Section tone="brand" aria-labelledby={id}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-12">
         <div className="lg:col-span-7">
-          <SectionHeading
-            id={id}
-            eyebrow="Work with us"
-            title={title}
-            lead={lead}
-          />
+          <SectionHeading id={id} title={title} lead={lead} />
         </div>
         <div className="lg:col-span-5 lg:flex lg:justify-end">{actions}</div>
       </div>

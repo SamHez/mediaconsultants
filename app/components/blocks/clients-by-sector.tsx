@@ -41,13 +41,7 @@ export function ClientsBySector({
   return (
     <Section tone={tone} aria-labelledby={id}>
       <div className="flex flex-col gap-14">
-        <SectionHeading
-          id={id}
-          eyebrow="Our clients"
-          title={title}
-          lead={lead}
-          align="split"
-        />
+        <SectionHeading id={id} title={title} lead={lead} align="split" />
         <dl className="border-b border-current/20">
           {clientSectors.map((entry) => (
             <div

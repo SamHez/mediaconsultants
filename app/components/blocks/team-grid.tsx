@@ -23,7 +23,6 @@ export function TeamGrid({ id }: TeamGridProps) {
       <div className="flex flex-col gap-12">
         <SectionHeading
           id={id}
-          eyebrow="Leadership"
           title="The people accountable for your work"
           lead={`A management team with media, ICT and financial expertise, supported by ${site.registration.teamSize} specialists across our Kampala office and field operations.`}
           align="split"
@@ -32,7 +31,7 @@ export function TeamGrid({ id }: TeamGridProps) {
           {team.map((person) => (
             <li key={person.name} className="flex flex-col gap-4">
               <div
-                className="grid aspect-square place-items-center rounded-lg bg-surface-tint text-h1 font-semibold text-primary"
+                className="grid aspect-square place-items-center rounded-lg bg-surface-tint text-h1 text-primary"
                 aria-hidden="true"
               >
                 {initials(person.name)}

@@ -2,7 +2,6 @@ import { RiArrowRightLine } from "@remixicon/react"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
-import { Eyebrow } from "~/components/shared/eyebrow"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { photos } from "~/content/images"
 import { site } from "~/content/site"
@@ -20,7 +19,6 @@ export function HomeHero() {
     >
       <Container>
         <div className="flex flex-col gap-8 py-14 sm:py-20 lg:w-7/12 lg:py-20 lg:pr-10">
-          <Eyebrow dateline>Media · PR · Digital</Eyebrow>
           <h1 id="hero-title" className="text-display">
             Strategic communication.{" "}
             <span className="text-primary">Measurable impact.</span>
@@ -45,11 +43,11 @@ export function HomeHero() {
       {/* Stacked under the text on small screens, bleeding off the right edge on wide ones. */}
       <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-5/12">
         <ResponsiveImage
-          {...photos.pressBriefing}
-          alt="A reporter holding a microphone at a press event, with two people in conversation beside him"
+          {...photos.pressConference}
+          alt="A speaker at a wooden podium with a cluster of microphones, facing journalists and camera operators at a press conference"
           ratio="fill"
           square
-          focus="third"
+          focus="right"
           priority
           sizes="(min-width: 1024px) 70vw, 100vw"
           className="aspect-4/3 lg:aspect-auto"

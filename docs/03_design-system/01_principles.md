@@ -19,16 +19,14 @@ We borrow principles from these sites, never layouts, copy or assets.
 2. **Type carries the hierarchy.** Size, weight and space do the work before colour, borders or boxes.
 3. **Borders over shadows.** Use hairline borders to separate. Shadows are reserved for floating layers (menus, sheets).
 4. **Cards only when items are separate objects** (case studies, team members). Lists of services are rows, not a grid of identical boxes.
-5. **Small, consistent radii.** 6px on controls, 8px on cards and images. Nothing pill-shaped except badges.
+5. **Small, consistent radii.** 6px on controls, 8px on cards and images. Nothing pill-shaped except badges and the island header (D21).
 6. **A real grid.** Everything aligns to the container and a 12-column grid. Left-aligned text, never centred paragraphs.
 7. **Numbers only when they mean order.** The 4-step process is numbered because it's a sequence. Service pillars aren't numbered.
 8. **Little motion.** Hover and focus states, the services photo swap, and nothing else. The hero does not animate in, because the headline is the largest paint and must appear immediately. Content is fully visible without animation.
 
-## The MCL signature
+## Signature detail
 
-One detail no other company's site would have: **dateline eyebrows**. A label set like a press-release dateline, in small caps: `KAMPALA — MEDIA · PR · DIGITAL`. It is a nod to the newsroom.
-
-It is **reserved for the home hero and the top of each inner page** (`<Eyebrow dateline>`). Every other section uses a plain eyebrow or none. Repeated on every section it turns into wallpaper, which is what the first build did.
+Eyebrow labels (the small uppercase tags above headings, including the "KAMPALA — …" dateline) were removed on 2026-11-27 (D24). Headings stand on their own.
 
 The PC-and-mouse concept belongs to the logo (Phase 2). The interface doesn't repeat it with cursor gimmicks.
 

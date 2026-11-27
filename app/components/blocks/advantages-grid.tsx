@@ -12,7 +12,6 @@ export function AdvantagesGrid({ id }: AdvantagesGridProps) {
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <SectionHeading
             id={id}
-            eyebrow="Why MCL"
             title="Media practice and technology, with research behind every plan"
           />
         </div>

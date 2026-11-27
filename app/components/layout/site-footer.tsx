@@ -19,7 +19,7 @@ export function SiteFooter() {
           <Link to="/" className="w-fit rounded-md">
             <Logo tone="inverse" />
           </Link>
-          <p className="text-lg font-medium">{site.tagline}</p>
+          <p className="text-lg">{site.tagline}</p>
           <p className="max-w-xs text-sm text-surface-inverse-foreground/80">
             {site.description}
           </p>

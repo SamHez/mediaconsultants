@@ -27,7 +27,6 @@ export function ServiceShowcase({ id, pillars }: ServiceShowcaseProps) {
       <div className="flex flex-col gap-14">
         <SectionHeading
           id={id}
-          eyebrow="What we do"
           title="Four practice areas, one accountable team"
           lead="From the first research question to the final media placement, the work stays with one team."
           align="split"

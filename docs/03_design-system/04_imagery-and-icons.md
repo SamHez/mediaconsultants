@@ -67,6 +67,6 @@ Avoid handshakes, people in headsets, laptop-on-a-desk flat-lays, mostly non-Afr
 
 ## Logos
 
-- **MCL logo:** a placeholder wordmark until Phase 2. The final logo keeps the PC-and-mouse concept and is supplied as SVG (Q12).
+- **MCL logo:** `public/images/logo/logo.webp` (navy and magenta) and `logo-inverse.webp` (white) for dark bands. Rendered by `Logo`. An SVG is still wanted (Q12).
 - **Client and media-house logos:** only with permission (Q4). Until then, show names in text.
 - Logos shown on the site appear in a single neutral colour, all at the same visual height.

@@ -2,7 +2,7 @@
 
 Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` partly done (see the note beside it).
 
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-26
 
 ## Design pass (page by page)
 
@@ -12,6 +12,10 @@ A second pass after the first build was judged too generic. Each page is critiqu
 - [x] Home: hero, ledger, statement with wide photo, services directory, process, clients, advantages, closing call to action
 - [x] Footer: four-column grid fixed
 - [x] `cn()` fixed so custom type sizes survive colour classes (`app/lib/utils.ts`)
+- [x] Body font switched to DM Sans; Host Grotesk kept for headings (D20)
+- [x] Home refactor, section by section: island navbar (D21)
+- [x] Type scale reduced and headings lightened to 500, site-wide (D22)
+- [ ] Home refactor: remaining sections
 - [ ] About
 - [ ] Services index and the four pillar pages
 - [ ] Our Work
@@ -39,7 +43,7 @@ A second pass after the first build was judged too generic. Each page is critiqu
 - [x] TypeScript strict and path alias `~/`
 - [x] Tailwind v4
 - [x] `shadcn init` on Base UI, with `components.json` aliases matching `~/` and Remix Icon as the icon library
-- [x] `@remixicon/react` and `@fontsource-variable/host-grotesk` installed
+- [x] `@remixicon/react`, `@fontsource-variable/host-grotesk` and `@fontsource-variable/dm-sans` installed
 - [x] ESLint (with jsx-a11y and react-hooks) and Prettier (with the Tailwind plugin)
 - [x] `pnpm check` script (typecheck, lint, format check, build)
 - [x] `.env.example` and `.gitignore`
@@ -54,8 +58,8 @@ A second pass after the first build was judged too generic. Each page is critiqu
 - [x] shadcn primitives added, converted to Remix Icon by the CLI, and tuned to the tokens
 - [x] Button `inverse` and `inverse-outline` variants, Alert `success` variant
 - [x] Layout components: Container, Section, SkipLink, Breadcrumbs, SiteHeader, MobileNav, SiteFooter
-- [x] Shared components: Logo, Eyebrow, SectionHeading, PageHeader, ArrowLink, ButtonLink, CheckList, ResponsiveImage, Prose, ContactMethod
-- [x] Image pipeline: `pnpm images` converts `assets-src/photos` to WebP at three widths (D18)
+- [x] Shared components: Logo, SectionHeading, PageHeader, ArrowLink, ButtonLink, CheckList, ResponsiveImage, Prose, ContactMethod
+- [x] Image pipeline: `pnpm images` converts `assets-src/photos` to one 1440 px WebP each (D18, D25)
 - [ ] A component preview route to review every component in one place. Skipped for launch.
 
 ## Phase 3: Content and layout shell
@@ -63,7 +67,7 @@ A second pass after the first build was judged too generic. Each page is critiqu
 - [x] `app/content/site.ts`: contacts, hours, registration, navigation
 - [x] `services.ts`, `company.ts` (process, advantages, purpose, values, team, clients, media houses)
 - [x] `lib/seo.ts` `buildMeta()`, `lib/schema.ts` builders, `lib/site-routes.ts`
-- [x] Stock photos chosen, processed and logged in `assets-src/photos/CREDITS.md` (D19)
+- [x] Client images processed and logged in `assets-src/photos/CREDITS.md` (D25)
 
 ## Phase 4: Pages (launch)
 
@@ -117,7 +121,7 @@ A second pass after the first build was judged too generic. Each page is critiqu
 
 ## Phase 8: After launch
 
-- [ ] Final logo (PC-and-mouse concept) swapped in (Q12)
+- [x] Final logo swapped in as WebP (D23). Still to do: SVG file and a matching favicon (Q12)
 - [ ] Case study pages (Q7)
 - [ ] Testimonials (Q8)
 - [ ] Real photography to replace the stock photos (Q9)

@@ -29,7 +29,6 @@ export default function Privacy() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        eyebrow="Privacy policy"
         title="How we handle your information"
         lead="Last updated 25 November 2026."
       />

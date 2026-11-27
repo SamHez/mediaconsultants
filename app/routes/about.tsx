@@ -31,19 +31,18 @@ export default function About() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        eyebrow="About MCL"
         title="A strategic extension of your communications team"
         lead="Media Consultants Limited is a full-service media consultancy and strategic communications firm in Kampala, built on journalism and modern information and communication technology."
       />
       <IntroSplit
         id="overview-title"
-        eyebrow="Overview"
         title="Every campaign starts with evidence"
         media={
           <ResponsiveImage
-            {...photos.teamSession}
-            alt="A group of colleagues in a bright meeting room discussing their work, one holding a tablet"
+            {...photos.researchTeam}
+            alt="Three colleagues going through printed charts and a laptop at a meeting table"
             ratio="4/5"
+            focus="left"
           />
         }
       >

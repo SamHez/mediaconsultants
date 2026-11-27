@@ -25,10 +25,16 @@ const buttonVariants = cva(
         icon: "size-11",
         "icon-sm": "size-9",
       },
+      shape: {
+        default: "",
+        // Only inside the island header, where it echoes the bar's shape.
+        pill: "rounded-full",
+      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      shape: "default",
     },
   }
 )
@@ -37,12 +43,13 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  shape = "default",
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size, shape }), className)}
       {...props}
     />
   )

@@ -14,7 +14,6 @@ export function ProcessSteps({ id }: ProcessStepsProps) {
       <div className="flex flex-col gap-16">
         <SectionHeading
           id={id}
-          eyebrow="How we work"
           title="Four steps from first brief to measured result"
           align="split"
         />

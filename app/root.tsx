@@ -10,19 +10,20 @@ import {
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 
+import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url"
 import hostGroteskLatin from "@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url"
 
 import type { Route } from "./+types/root"
 import "./app.css"
 
 export const links: Route.LinksFunction = () => [
-  {
+  ...[dmSansLatin, hostGroteskLatin].map((href) => ({
     rel: "preload",
-    href: hostGroteskLatin,
+    href,
     as: "font",
     type: "font/woff2",
-    crossOrigin: "anonymous",
-  },
+    crossOrigin: "anonymous" as const,
+  })),
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ]
 

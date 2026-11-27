@@ -11,7 +11,6 @@ export function ValuesList({ id }: ValuesListProps) {
       <div className="flex flex-col gap-12">
         <SectionHeading
           id={id}
-          eyebrow="Our values"
           title="How we behave with clients and audiences"
           align="split"
         />

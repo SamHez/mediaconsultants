@@ -27,7 +27,6 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
         <div className="lg:col-span-5">
           <SectionHeading
             id={id}
-            eyebrow="Credentials"
             title="Registered and ready for procurement"
             lead="The details tender committees and corporate clients usually ask for."
           />

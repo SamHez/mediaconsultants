@@ -13,7 +13,7 @@ export function ServiceList({ id, title, services }: ServiceListProps) {
   return (
     <Section tone="subtle" aria-labelledby={id}>
       <div className="flex flex-col gap-12">
-        <SectionHeading id={id} eyebrow="What we do" title={title} />
+        <SectionHeading id={id} title={title} />
         <dl className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {services.map((service) => (
             <div

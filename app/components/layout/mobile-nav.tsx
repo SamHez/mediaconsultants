@@ -21,7 +21,7 @@ import { pillars } from "~/content/services"
 import { primaryNav, site } from "~/content/site"
 
 const linkClass =
-  "flex min-h-11 items-center rounded-md px-3 text-lg font-medium hover:bg-muted aria-[current=page]:text-primary"
+  "flex min-h-11 items-center rounded-md px-3 text-base font-medium hover:bg-muted aria-[current=page]:text-primary"
 
 /** Full-screen-height side panel navigation for phones and tablets. */
 export function MobileNav() {
@@ -35,7 +35,14 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={<Button variant="ghost" size="icon" className="lg:hidden" />}
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            shape="pill"
+            className="lg:hidden"
+          />
+        }
         aria-label="Open menu"
       >
         <RiMenuLine className="size-6" aria-hidden="true" />

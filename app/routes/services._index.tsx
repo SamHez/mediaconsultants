@@ -26,7 +26,6 @@ export default function Services() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        eyebrow="Services"
         title="Communication services, from research to results"
         lead="End-to-end communication solutions organised across four integrated practice areas, so the work moves smoothly from the first question to the final media placement."
       />

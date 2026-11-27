@@ -25,7 +25,6 @@ export default function Work() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        eyebrow="Our work"
         title="Work for institutions and brands across Uganda"
         lead="We partner with respected organisations in government, defence, education, real estate and consumer manufacturing."
       />

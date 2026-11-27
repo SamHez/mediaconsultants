@@ -14,11 +14,7 @@ export function PurposeStatements({ id }: PurposeStatementsProps) {
   return (
     <Section tone="subtle" aria-labelledby={id}>
       <div className="flex flex-col gap-12">
-        <SectionHeading
-          id={id}
-          eyebrow="What we stand for"
-          title="Purpose, vision and mission"
-        />
+        <SectionHeading id={id} title="Purpose, vision and mission" />
         <dl className="grid gap-10 lg:grid-cols-3 lg:gap-8">
           {items.map((item) => (
             <div

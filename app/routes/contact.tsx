@@ -34,7 +34,6 @@ export default function Contact() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        eyebrow="Contact"
         title="Tell us about your project"
         lead="Send a brief and we will come back to you. You can also call, WhatsApp or visit our Kampala office."
       />

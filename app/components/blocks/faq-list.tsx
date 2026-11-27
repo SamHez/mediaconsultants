@@ -18,11 +18,7 @@ export function FaqList({ id, faqs }: FaqListProps) {
     <Section aria-labelledby={id}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-12">
         <div className="lg:col-span-4">
-          <SectionHeading
-            id={id}
-            eyebrow="Questions"
-            title="Common questions"
-          />
+          <SectionHeading id={id} title="Common questions" />
         </div>
         <Accordion className="lg:col-span-8">
           {faqs.map((faq) => (

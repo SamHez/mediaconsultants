@@ -1,6 +1,5 @@
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
-import { Eyebrow } from "~/components/shared/eyebrow"
 import { site } from "~/content/site"
 import { buildMeta } from "~/lib/seo"
 
@@ -18,7 +17,6 @@ export default function NotFound() {
   return (
     <Section aria-labelledby="not-found-title">
       <div className="flex max-w-xl flex-col items-start gap-6 py-8">
-        <Eyebrow>Page not found</Eyebrow>
         <h1 id="not-found-title" className="text-h1">
           We couldn&rsquo;t find that page
         </h1>

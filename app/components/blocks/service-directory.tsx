@@ -20,7 +20,6 @@ const icons: Record<PillarIcon, typeof RiNewspaperLine> = {
 type ServiceDirectoryProps = {
   id: string
   pillars: ServicePillar[]
-  eyebrow?: string
   title: string
   lead?: string
   /** Hide the service names for a shorter list (for example "other services"). */
@@ -32,7 +31,6 @@ type ServiceDirectoryProps = {
 export function ServiceDirectory({
   id,
   pillars,
-  eyebrow,
   title,
   lead,
   compact,
@@ -41,13 +39,7 @@ export function ServiceDirectory({
   return (
     <Section tone={tone} aria-labelledby={id}>
       <div className="flex flex-col gap-12">
-        <SectionHeading
-          id={id}
-          eyebrow={eyebrow}
-          title={title}
-          lead={lead}
-          align="split"
-        />
+        <SectionHeading id={id} title={title} lead={lead} align="split" />
         <ul className="border-b">
           {pillars.map((pillar) => {
             const Icon = icons[pillar.icon]
