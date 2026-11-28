@@ -1,5 +1,6 @@
 import { Outlet } from "react-router"
 
+import { ScrollReveal } from "~/components/layout/scroll-reveal"
 import { SiteFooter } from "~/components/layout/site-footer"
 import { SiteHeader } from "~/components/layout/site-header"
 import { SkipLink } from "~/components/layout/skip-link"
@@ -13,6 +14,7 @@ export default function SiteLayout() {
   return (
     <>
       <SkipLink />
+      <ScrollReveal />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />

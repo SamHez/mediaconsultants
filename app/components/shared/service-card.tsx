@@ -36,6 +36,7 @@ export function ServiceCard({
         alt={alt}
         ratio="16/9"
         square
+        className="[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover/card:[&_img]:scale-105"
         sizes="(min-width: 768px) 400px, 100vw"
       />
       <div className="flex flex-1 flex-col gap-5 p-6 lg:p-7">

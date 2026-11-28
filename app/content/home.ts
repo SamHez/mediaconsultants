@@ -4,7 +4,6 @@
  * figure that isn't true.
  */
 
-import { clientSectors } from "~/content/company"
 import { site } from "~/content/site"
 
 export const homeHero = {
@@ -34,44 +33,31 @@ export const homeClients = {
 } as const
 
 export const homeServices = {
+  eyebrow: "Our services",
   title: "Media, research, digital and production",
   lead: "Use one practice area or combine several. Each starts from a single brief.",
   cardLink: "Explore",
 } as const
 
 export const homeProcess = {
+  eyebrow: "How we work",
   lead: "A clear sequence, so you always know what happens next and what you will receive.",
   photoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
 } as const
 
 export const homeWhy = {
+  eyebrow: "Why MCL",
   title: "Why organisations work with us",
   lead: "One firm that writes, researches, designs, films and buys media.",
 } as const
-
-/** True figures only: team size, practice areas, sectors served. */
-export const homeStats = [
-  {
-    value: String(site.registration.teamSize),
-    label: "Specialists across media, research, creative and ICT",
-  },
-  {
-    value: "Kampala",
-    label: "Office at Yiga Chambers, Old Kampala Road",
-  },
-  {
-    value: String(clientSectors.length),
-    label:
-      "Sectors served: public service, education, property and consumer goods",
-  },
-] as const
 
 /**
  * General questions for the home page. DRAFT answers written from the company
  * profile; the client must approve them before launch (CHECKLIST, Phase 4).
  */
 export const homeFaq = {
+  eyebrow: "FAQs",
   title: "Questions clients ask",
   lead: "Can't find what you need? Call us or send a brief.",
   link: { label: "Contact us", href: "/contact" },

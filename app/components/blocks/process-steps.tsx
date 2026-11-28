@@ -1,10 +1,13 @@
 import { Section } from "~/components/layout/section"
+import { Eyebrow } from "~/components/shared/eyebrow"
+import { IconBox } from "~/components/shared/icon-box"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { process } from "~/content/company"
 import { photos } from "~/content/images"
 
 type ProcessStepsProps = {
   id: string
+  eyebrow?: string
   title: string
   lead?: string
   photo?: { src: string; srcSet?: string; alt: string }
@@ -23,6 +26,7 @@ const defaultPhoto = {
  */
 export function ProcessSteps({
   id,
+  eyebrow,
   title,
   lead,
   photo = defaultPhoto,
@@ -32,7 +36,8 @@ export function ProcessSteps({
     <Section tone={tone} aria-labelledby={id}>
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div className="flex flex-col gap-10">
-          <div className="flex flex-col gap-4">
+          <div className="flex reveal flex-col items-start gap-4">
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             <h2 id={id} className="max-w-heading text-h2">
               {title}
             </h2>
@@ -42,13 +47,10 @@ export function ProcessSteps({
           </div>
           <ol className="flex flex-col gap-7">
             {process.map((step, index) => (
-              <li key={step.title} className="flex gap-5">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-lg border bg-card font-heading font-medium tabular-nums"
-                >
+              <li key={step.title} className="flex reveal gap-5">
+                <IconBox className="font-heading font-medium tabular-nums">
                   {index + 1}
-                </span>
+                </IconBox>
                 <div className="flex flex-col gap-1 pt-1">
                   <h3 className="text-h4">
                     <span className="sr-only">Step {index + 1}: </span>
@@ -66,7 +68,7 @@ export function ProcessSteps({
           alt={photo.alt}
           ratio="4/5"
           focus="left"
-          className="rounded-2xl"
+          className="reveal-2 rounded-2xl"
         />
       </div>
     </Section>

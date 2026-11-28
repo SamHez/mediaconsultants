@@ -1,4 +1,6 @@
 import { Section } from "~/components/layout/section"
+import { cn } from "~/lib/utils"
+import { revealStagger } from "~/lib/reveal"
 
 type TeamGridProps = {
   id: string
@@ -26,10 +28,13 @@ export function TeamGrid({ id, title, lead, people }: TeamGridProps) {
           ) : null}
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
-          {people.map((person) => (
+          {people.map((person, index) => (
             <li
               key={person.name}
-              className="flex min-h-44 flex-col justify-between gap-10 rounded-2xl bg-card p-6 shadow-card lg:p-7"
+              className={cn(
+                "flex min-h-44 flex-col justify-between gap-10 rounded-2xl bg-card p-6 shadow-card lg:p-7",
+                revealStagger(index, 2)
+              )}
             >
               <span
                 aria-hidden="true"

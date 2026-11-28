@@ -1,6 +1,7 @@
 import { Section } from "~/components/layout/section"
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { ContentIcon } from "~/components/shared/content-icon"
+import { Eyebrow } from "~/components/shared/eyebrow"
 import { IconBox } from "~/components/shared/icon-box"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { SectionHeading } from "~/components/shared/section-heading"
@@ -14,9 +15,9 @@ import { photos } from "~/content/images"
  */
 export function HomeAbout() {
   return (
-    <Section aria-labelledby="about-title">
+    <Section tone="subtle" aria-labelledby="about-title">
       <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-x-16">
-        <div className="relative pb-5 pl-5 lg:col-span-6">
+        <div className="relative reveal pb-5 pl-5 lg:col-span-6">
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-0 h-3/4 w-3/4 rounded-2xl bg-surface-inverse"
@@ -33,11 +34,9 @@ export function HomeAbout() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-8 lg:col-span-6">
+        <div className="flex reveal-2 flex-col gap-8 lg:col-span-6">
           <div className="flex flex-col gap-5">
-            <p className="text-sm font-medium tracking-wide text-brand-accent-strong uppercase">
-              {homeAbout.eyebrow}
-            </p>
+            <Eyebrow>{homeAbout.eyebrow}</Eyebrow>
             <SectionHeading id="about-title" title={homeAbout.title} />
             <p className="max-w-prose text-lead text-muted-foreground">
               {homeAbout.body}

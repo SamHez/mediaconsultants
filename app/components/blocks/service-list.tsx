@@ -4,6 +4,8 @@ import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 import type { Service } from "~/content/services"
+import { cn } from "~/lib/utils"
+import { revealStagger } from "~/lib/reveal"
 
 type ServiceListProps = {
   id: string
@@ -44,10 +46,13 @@ export function ServiceList({
           ) : null}
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8 lg:gap-6">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <li
               key={service.name}
-              className="flex flex-col gap-3 rounded-2xl bg-card p-6 shadow-card lg:p-7"
+              className={cn(
+                "flex flex-col gap-3 rounded-2xl bg-card p-6 shadow-card lg:p-7",
+                revealStagger(index, 2)
+              )}
             >
               <h3 className="text-h4">{service.name}</h3>
               <p className="text-muted-foreground">{service.description}</p>

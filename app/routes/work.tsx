@@ -35,7 +35,6 @@ export default function Work() {
         id="clients-title"
         title={workPage.clients.title}
         lead={workPage.clients.lead}
-        tone="default"
         showMediaNetwork
       />
       <FooterCta

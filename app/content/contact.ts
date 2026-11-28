@@ -10,6 +10,11 @@ export const contactPage = {
     lead: "Call, message or visit during office hours.",
     directions: "Get directions",
   },
+  map: {
+    title: "Find our office",
+    lead: "Plot 20, Old Kampala Road, in Yiga Chambers, Kampala.",
+    link: "Open in Google Maps",
+  },
   form: {
     title: "Send an enquiry",
     lead: "Tell us what you want to achieve. A short brief is enough to start.",

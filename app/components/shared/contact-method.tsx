@@ -11,7 +11,7 @@ type ContactMethodProps = {
 }
 
 const rowClass =
-  "flex items-center gap-4 rounded-2xl bg-card p-4 shadow-card lg:p-5"
+  "reveal flex items-center gap-4 rounded-2xl bg-card p-4 shadow-card lg:p-5"
 
 /**
  * One way to reach the company as a `rounded-2xl` row: a tinted icon box, a

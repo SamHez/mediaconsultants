@@ -24,14 +24,14 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
   return (
     <Section tone={tone} aria-labelledby={id}>
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-16">
-        <div className="lg:col-span-5">
+        <div className="reveal lg:col-span-5">
           <SectionHeading
             id={id}
             title="Registered and ready for procurement"
             lead="The details tender committees and corporate clients usually ask for."
           />
         </div>
-        <dl className="divide-y rounded-2xl bg-card px-6 shadow-card lg:col-span-7 lg:px-8">
+        <dl className="reveal-2 divide-y rounded-2xl bg-card px-6 shadow-card lg:col-span-7 lg:px-8">
           {rows.map((row) => (
             <div
               key={row.label}

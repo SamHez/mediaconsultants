@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router"
 
 import { ContactDetails } from "~/components/blocks/contact-details"
 import { ContactForm } from "~/components/blocks/contact-form"
-import { CredentialsPanel } from "~/components/blocks/credentials-panel"
+import { LocationMap } from "~/components/blocks/location-map"
 import { Section } from "~/components/layout/section"
 import { PageHeader } from "~/components/shared/page-header"
 import { contactPage } from "~/content/contact"
@@ -43,7 +43,7 @@ export default function Contact() {
       />
       <Section tone="subtle" aria-label="Enquiry form and contact details">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-12">
-          <div className="order-2 rounded-2xl border bg-card p-6 sm:p-8 lg:order-1 lg:col-span-7 lg:p-10">
+          <div className="order-2 rounded-2xl bg-card p-6 shadow-card sm:p-8 lg:order-1 lg:col-span-7 lg:p-10">
             <h2 className="text-h3">{contactPage.form.title}</h2>
             <p className="mt-2 mb-8 text-muted-foreground">
               {contactPage.form.lead}
@@ -55,7 +55,7 @@ export default function Contact() {
           </div>
         </div>
       </Section>
-      <CredentialsPanel id="credentials-title" />
+      <LocationMap id="map-title" />
     </>
   )
 }

@@ -4,21 +4,24 @@ import { Tick02Icon } from "@hugeicons/core-free-icons"
 import { Section } from "~/components/layout/section"
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { ButtonLink } from "~/components/shared/button-link"
+import { Eyebrow } from "~/components/shared/eyebrow"
 import { IconBox } from "~/components/shared/icon-box"
 import { PillarIcon } from "~/components/shared/pillar-icon"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { photos, pillarPhotos } from "~/content/images"
 import type { ServicePillar } from "~/content/services"
+import { revealStagger } from "~/lib/reveal"
 import { cn } from "~/lib/utils"
 
 type ServiceBentoProps = {
   id: string
+  eyebrow?: string
   title: string
   lead?: string
   pillars: ServicePillar[]
   linkLabel: string
   /**
-   * "bento" (Home): wide, half, half, wide, with three example services.
+   * "bento" (Home): one wide card, then the other practice areas in a row.
    * "stack" (Services): every card wide, photo side alternating, with the
    * full service list in two columns.
    */
@@ -27,12 +30,14 @@ type ServiceBentoProps = {
 
 /**
  * The practice areas as a card grid (layout after Flux, D35): centred heading,
- * then a wide card, two half cards and a second wide card. Wide cards put the
- * copy beside a photo; half cards put the photo under the copy. The "stack"
- * layout makes every card wide for the Services page.
+ * then a wide card and a row of three cards. The wide card puts the copy beside
+ * a photo; each row card has its photo across the top, the icon beside the title
+ * and summary, and the link at the foot. The "stack" layout makes every card
+ * wide for the Services page.
  */
 export function ServiceBento({
   id,
+  eyebrow,
   title,
   lead,
   pillars,
@@ -42,7 +47,8 @@ export function ServiceBento({
   const stack = layout === "stack"
   return (
     <Section tone="subtle" aria-labelledby={id}>
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      <div className="mx-auto flex max-w-2xl reveal flex-col items-center gap-4 text-center">
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h2 id={id} className="text-h2">
           {title}
         </h2>
@@ -51,92 +57,118 @@ export function ServiceBento({
         ) : null}
       </div>
 
-      <ul className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-2 lg:gap-6">
+      <ul
+        className={cn(
+          "mt-12 grid gap-4 lg:mt-16 lg:gap-6",
+          stack ? "lg:grid-cols-2" : "lg:grid-cols-3"
+        )}
+      >
         {pillars.map((pillar, index) => {
-          const wide = stack || index === 0 || index === pillars.length - 1
-          const reversed = stack ? index % 2 === 1 : wide && index !== 0
+          const wide = stack || index === 0
+          const reversed = stack && index % 2 === 1
           const { photo, alt } = pillarPhotos[pillar.slug]
           const href = `/services/${pillar.slug}`
+          const zoom =
+            "[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover/card:[&_img]:scale-105"
 
           return (
-            <li key={pillar.slug} className={cn(wide && "lg:col-span-2")}>
-              <article
-                className={cn(
-                  "flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card",
-                  wide && "lg:grid lg:grid-cols-2"
-                )}
-              >
-                <div
-                  className={cn(
-                    "flex flex-col items-start gap-5 p-7 sm:p-8",
-                    wide && "lg:justify-center lg:p-14",
-                    reversed && "lg:order-2"
-                  )}
-                >
-                  <IconBox>
-                    <PillarIcon name={pillar.icon} />
-                  </IconBox>
-                  <h3 className={wide ? "text-h2" : "text-h3"}>
-                    {pillar.title}
-                  </h3>
-                  <p className="max-w-md text-muted-foreground">
-                    {pillar.summary}
-                  </p>
-                  {wide ? (
-                    <>
-                      <ul
-                        className={cn(
-                          "flex flex-col gap-2.5 text-sm",
-                          stack && "sm:grid sm:grid-cols-2 sm:gap-x-6"
-                        )}
-                      >
-                        {(stack
-                          ? pillar.services
-                          : pillar.services.slice(0, 3)
-                        ).map((service) => (
-                          <li
-                            key={service.name}
-                            className="flex items-start gap-2.5"
-                          >
-                            <HugeiconsIcon
-                              icon={Tick02Icon}
-                              className="mt-0.5 size-4 shrink-0 text-brand-accent"
-                              aria-hidden="true"
-                            />
-                            {service.name}
-                          </li>
-                        ))}
-                      </ul>
-                      <ButtonLink href={href} className="mt-3">
-                        {linkLabel}
-                        <span className="sr-only"> {pillar.short}</span>
-                      </ButtonLink>
-                    </>
-                  ) : (
-                    <ArrowLink href={href}>
+            <li
+              key={pillar.slug}
+              className={cn(
+                wide ? (stack ? "lg:col-span-2" : "lg:col-span-3") : null,
+                wide ? "reveal" : revealStagger(index - 1)
+              )}
+            >
+              {wide ? (
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid lg:grid-cols-2">
+                  <div
+                    className={cn(
+                      "flex flex-col items-start gap-5 p-7 sm:p-8 lg:justify-center lg:p-14",
+                      reversed && "lg:order-2"
+                    )}
+                  >
+                    <IconBox>
+                      <PillarIcon name={pillar.icon} />
+                    </IconBox>
+                    <h3 className="text-h2">{pillar.title}</h3>
+                    <p className="max-w-md text-muted-foreground">
+                      {pillar.summary}
+                    </p>
+                    <ul
+                      className={cn(
+                        "flex flex-col gap-2.5 text-sm",
+                        stack && "sm:grid sm:grid-cols-2 sm:gap-x-6"
+                      )}
+                    >
+                      {(stack
+                        ? pillar.services
+                        : pillar.services.slice(0, 3)
+                      ).map((service) => (
+                        <li
+                          key={service.name}
+                          className="flex items-start gap-2.5"
+                        >
+                          <HugeiconsIcon
+                            icon={Tick02Icon}
+                            className="mt-0.5 size-4 shrink-0 text-brand-accent"
+                            aria-hidden="true"
+                          />
+                          {service.name}
+                        </li>
+                      ))}
+                    </ul>
+                    <ButtonLink href={href} className="mt-3">
                       {linkLabel}
                       <span className="sr-only"> {pillar.short}</span>
-                    </ArrowLink>
-                  )}
-                </div>
-                <div
-                  className={cn(
-                    wide
-                      ? "aspect-16/9 lg:aspect-auto lg:min-h-96"
-                      : "mt-auto px-7 pb-7 sm:px-8 sm:pb-8",
-                    reversed && "lg:order-1"
-                  )}
-                >
+                    </ButtonLink>
+                  </div>
+                  <div
+                    className={cn(
+                      "aspect-16/9 lg:aspect-auto lg:min-h-96",
+                      reversed && "lg:order-1"
+                    )}
+                  >
+                    <ResponsiveImage
+                      {...photos[photo]}
+                      alt={alt}
+                      ratio="fill"
+                      square
+                      className={zoom}
+                      sizes="(min-width: 1024px) 700px, 100vw"
+                    />
+                  </div>
+                </article>
+              ) : (
+                // Photo across the top, then the icon beside the title and
+                // summary, with the link at the foot.
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover">
                   <ResponsiveImage
                     {...photos[photo]}
                     alt={alt}
-                    ratio={wide ? "fill" : "16/9"}
-                    square={wide}
-                    className={wide ? undefined : "rounded-xl"}
-                    sizes="(min-width: 1024px) 700px, 100vw"
+                    ratio="16/9"
+                    square
+                    className={zoom}
+                    sizes="(min-width: 1024px) 480px, 100vw"
                   />
-                </div>
-              </article>
+                  <div className="flex flex-1 flex-col gap-6 p-6 lg:p-7">
+                    <div className="flex items-start gap-4">
+                      <IconBox>
+                        <PillarIcon name={pillar.icon} />
+                      </IconBox>
+                      <div className="flex flex-col gap-2">
+                        <h3 className="text-h4">{pillar.title}</h3>
+                        <p className="text-muted-foreground">
+                          {pillar.summary}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowLink href={href} className="mt-auto">
+                      {linkLabel}
+                      <span className="sr-only"> {pillar.short}</span>
+                    </ArrowLink>
+                  </div>
+                </article>
+              )}
             </li>
           )
         })}

@@ -27,7 +27,7 @@ export function IntroSplit({
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-16">
         <div
           className={cn(
-            "flex flex-col gap-6 lg:col-span-6",
+            "flex reveal flex-col gap-6 lg:col-span-6",
             reverse && "lg:order-2"
           )}
         >
@@ -38,7 +38,7 @@ export function IntroSplit({
         </div>
         <div
           className={cn(
-            "lg:col-span-5",
+            "reveal-2 lg:col-span-5",
             reverse ? "lg:order-1" : "lg:col-start-8"
           )}
         >

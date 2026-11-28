@@ -36,8 +36,10 @@ export function PageHeader({
 }: PageHeaderProps) {
   const content = (
     <div className="flex flex-col gap-8">
-      <Breadcrumbs items={breadcrumbs} />
-      <div className="flex flex-col gap-8">
+      <div className="animate-rise">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
+      <div className="flex animate-rise flex-col gap-8 anim-delay-100">
         <SectionHeading as="h1" id="page-title" title={title} lead={lead} />
         {actions ? <div className="flex flex-wrap gap-3">{actions}</div> : null}
       </div>

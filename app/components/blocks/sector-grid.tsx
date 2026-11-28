@@ -6,6 +6,8 @@ import { Section } from "~/components/layout/section"
 import { ContentIcon } from "~/components/shared/content-icon"
 import { IconBox } from "~/components/shared/icon-box"
 import { clientSectors, splitClient } from "~/content/company"
+import { cn } from "~/lib/utils"
+import { revealStagger } from "~/lib/reveal"
 
 type SectorGridProps = {
   id: string
@@ -30,7 +32,7 @@ export function SectorGrid({
 }: SectorGridProps) {
   return (
     <Section tone={tone} aria-labelledby={id}>
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      <div className="mx-auto flex max-w-2xl reveal flex-col items-center gap-4 text-center">
         <h2 id={id} className="text-h2">
           {title}
         </h2>
@@ -40,12 +42,15 @@ export function SectorGrid({
       </div>
 
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6">
-        {clientSectors.map((sector) => (
+        {clientSectors.map((sector, index) => (
           <li
             key={sector.sector}
-            className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-card"
+            className={cn(
+              "flex flex-col rounded-2xl bg-surface-tint shadow-card",
+              revealStagger(index, 2)
+            )}
           >
-            <div className="flex flex-1 flex-col gap-6 p-6 lg:p-7">
+            <div className="flex flex-1 flex-col gap-6 rounded-2xl bg-card p-6 lg:p-7">
               <div className="flex items-center gap-4">
                 <IconBox>
                   <ContentIcon name={sector.icon} />
@@ -77,7 +82,7 @@ export function SectorGrid({
                 })}
               </ul>
             </div>
-            <p className="border-t bg-surface-subtle px-6 py-4 text-sm text-muted-foreground lg:px-7">
+            <p className="px-6 py-4 text-sm text-muted-foreground lg:px-7">
               {sector.scope}
             </p>
           </li>

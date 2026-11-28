@@ -2,6 +2,7 @@ import { ContentIcon } from "~/components/shared/content-icon"
 import { IconBox } from "~/components/shared/icon-box"
 import type { IconName } from "~/content/icons"
 import { cn } from "~/lib/utils"
+import { revealStagger } from "~/lib/reveal"
 
 type FeatureGridProps = {
   items: readonly { title: string; icon: IconName; description: string }[]
@@ -37,11 +38,12 @@ export function FeatureGrid({
         className
       )}
     >
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li
           key={item.title}
           className={cn(
             "flex flex-col gap-4",
+            revealStagger(index, columns === 2 ? 2 : 3),
             cards &&
               "rounded-2xl bg-card p-7 shadow-card group-data-[tone=inverse]/section:bg-surface-inverse-raised group-data-[tone=inverse]/section:shadow-none lg:p-8"
           )}

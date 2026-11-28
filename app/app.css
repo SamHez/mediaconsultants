@@ -258,6 +258,62 @@
   );
 }
 
+/* Scroll reveal: a block rises and fades in the first time it scrolls into
+   view. The ScrollReveal component adds "reveal-ready" to the page and
+   "in-view" to each block as it arrives. Until then nothing is hidden, so
+   without JavaScript, or with reduced motion, every block is simply visible.
+   reveal-2 and reveal-3 wait a little longer, so the blocks in one row
+   arrive one after another. */
+@utility reveal {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out),
+    box-shadow 150ms;
+
+  .reveal-ready &:not(.in-view) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+@utility reveal-2 {
+  transition:
+    opacity 700ms var(--ease-out) 120ms,
+    transform 700ms var(--ease-out) 120ms,
+    box-shadow 150ms;
+
+  .reveal-ready &:not(.in-view) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+@utility reveal-3 {
+  transition:
+    opacity 700ms var(--ease-out) 240ms,
+    transform 700ms var(--ease-out) 240ms,
+    box-shadow 150ms;
+
+  .reveal-ready &:not(.in-view) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+/* The hand-drawn arrow: a PNG used as a mask and filled with the text colour.
+   Inside a "reveal-draw" block that ScrollReveal has not yet marked in-view it
+   is clipped away, then wiped in from the left. */
+@utility hand-arrow {
+  background-color: currentColor;
+  mask: url("/images/hand-arrow.png") center / contain no-repeat;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1400ms var(--ease-out) 300ms;
+
+  .reveal-ready .reveal-draw:not(.in-view) & {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
 /* Start delay in milliseconds for an entrance animation: `anim-delay-300`. */
 @utility anim-delay-* {
   animation-delay: calc(--value(integer) * 1ms);

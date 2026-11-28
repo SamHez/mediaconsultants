@@ -43,6 +43,7 @@ export default function Home() {
       />
       <ServiceBento
         id="services-title"
+        eyebrow={homeServices.eyebrow}
         title={homeServices.title}
         lead={homeServices.lead}
         pillars={pillars}
@@ -50,6 +51,7 @@ export default function Home() {
       />
       <ProcessSteps
         id="process-title"
+        eyebrow={homeProcess.eyebrow}
         title={processTitle}
         lead={homeProcess.lead}
         photo={{ ...photos.strategySession, alt: homeProcess.photoAlt }}
@@ -58,6 +60,7 @@ export default function Home() {
       <FaqList
         id="faq-title"
         faqs={homeFaq.items}
+        eyebrow={homeFaq.eyebrow}
         title={homeFaq.title}
         lead={homeFaq.lead}
         link={homeFaq.link}

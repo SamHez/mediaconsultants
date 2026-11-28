@@ -1,9 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  ArrowRight02Icon,
-  Call02Icon,
-  WhatsappIcon,
-} from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon, WhatsappIcon } from "@hugeicons/core-free-icons"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
@@ -20,7 +16,7 @@ type FooterCtaProps = {
 /**
  * The closing call to action (layout after Flux, D35): a rounded navy panel
  * inside the content width, just above the light footer. Heading and a line
- * on the left; the main button, WhatsApp and the phone number on the right.
+ * on the left; the main button and WhatsApp on the right.
  * Every page ends with it except Contact.
  */
 export function FooterCta({
@@ -34,7 +30,7 @@ export function FooterCta({
       <Container>
         <div
           data-tone="inverse"
-          className="group/section grid gap-10 rounded-3xl bg-surface-inverse px-6 py-12 text-surface-inverse-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16"
+          className="group/section grid reveal gap-10 rounded-3xl bg-surface-inverse px-6 py-12 text-surface-inverse-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16"
         >
           <div className="flex flex-col gap-4 lg:col-span-6">
             <h2 id={id} className="max-w-heading text-h2">
@@ -62,17 +58,6 @@ export function FooterCta({
                 {contactPrompts.whatsapp}
               </ButtonLink>
             </div>
-            <a
-              href={`tel:${site.phone.tel}`}
-              className="inline-flex items-center gap-2 rounded-sm text-sm text-surface-inverse-foreground/75 hover:text-surface-inverse-foreground"
-            >
-              <HugeiconsIcon
-                icon={Call02Icon}
-                className="size-4 text-brand-accent"
-                aria-hidden="true"
-              />
-              {contactPrompts.call} {site.phone.display}
-            </a>
           </div>
         </div>
       </Container>
