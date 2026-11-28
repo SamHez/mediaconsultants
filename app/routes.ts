@@ -5,6 +5,9 @@ import {
   route,
 } from "@react-router/dev/routes"
 
+// Relative import on purpose: this file is loaded before the "~/" alias exists.
+import { pillars } from "./content/services"
+
 // The style guide exists only in `pnpm dev`. Production builds leave the route
 // out entirely, so it can't be reached through the SPA fallback either.
 const devOnly =
@@ -18,12 +21,22 @@ export default [
     index("routes/home.tsx"),
     route("about", "routes/about.tsx"),
     route("services", "routes/services._index.tsx"),
-    route("services/:slug", "routes/services.$slug.tsx"),
+    // One exact route per practice area, not "services/:slug". Any other
+    // /services/... address then falls to the catch-all 404 below, the route the
+    // host's 404 page was prerendered from; a param route would hydrate that
+    // HTML as a different page and render it twice.
+    ...pillars.map((pillar) =>
+      route(`services/${pillar.slug}`, "routes/services.$slug.tsx", {
+        id: `service-${pillar.slug}`,
+      })
+    ),
     route("work", "routes/work.tsx"),
     route("contact", "routes/contact.tsx"),
     route("privacy", "routes/privacy.tsx"),
-    // "/404" is prerendered so the host can serve it with a real 404 status.
-    route("404", "routes/not-found.tsx", { id: "not-found-page" }),
-    route("*", "routes/not-found.tsx", { id: "not-found-catch-all" }),
+    // One catch-all route serves every missing URL. "/404" is prerendered
+    // through it so the host can serve that HTML with a real 404 status. It
+    // must be the same route id everywhere, or hydration at another URL
+    // renders the page twice.
+    route("*", "routes/not-found.tsx"),
   ]),
 ] satisfies RouteConfig

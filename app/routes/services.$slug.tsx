@@ -1,7 +1,8 @@
-import { data } from "react-router"
+import { useLocation } from "react-router"
 
 import { FaqList } from "~/components/blocks/faq-list"
 import { FooterCta } from "~/components/blocks/footer-cta"
+import { NotFound } from "~/components/blocks/not-found"
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { ServiceCardGrid } from "~/components/blocks/service-card-grid"
 import { ServiceList } from "~/components/blocks/service-list"
@@ -15,8 +16,13 @@ import { buildMeta } from "~/lib/seo"
 
 import type { Route } from "./+types/services.$slug"
 
-export function meta({ params }: Route.MetaArgs) {
-  const pillar = getPillar(params.slug)
+/** The practice area for an address like /services/media-relations. */
+function slugFrom(pathname: string) {
+  return pathname.split("/").filter(Boolean).pop() ?? ""
+}
+
+export function meta({ location }: Route.MetaArgs) {
+  const pillar = getPillar(slugFrom(location.pathname))
   if (!pillar) return [{ title: "Page not found | Media Consultants Limited" }]
   const path = `/services/${pillar.slug}`
   return buildMeta({
@@ -36,9 +42,10 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 /** One practice area (layout after Flux, D35). Content from content/services.ts. */
-export default function ServicePillarPage({ params }: Route.ComponentProps) {
-  const pillar = getPillar(params.slug)
-  if (!pillar) throw data("Page not found", { status: 404 })
+export default function ServicePillarPage() {
+  const pillar = getPillar(slugFrom(useLocation().pathname))
+  // Only the four real addresses are routed here, so this is a type guard.
+  if (!pillar) return <NotFound />
 
   const others = pillars.filter((p) => p.slug !== pillar.slug)
   const consultHref = `/contact?service=${serviceByPillar[pillar.slug]}`
