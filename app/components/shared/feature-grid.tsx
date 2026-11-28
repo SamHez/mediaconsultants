@@ -43,7 +43,7 @@ export function FeatureGrid({
           className={cn(
             "flex flex-col gap-4",
             cards &&
-              "rounded-2xl border bg-card p-7 group-data-[tone=inverse]/section:border-transparent group-data-[tone=inverse]/section:bg-surface-inverse-raised lg:p-8"
+              "rounded-2xl bg-card p-7 shadow-card group-data-[tone=inverse]/section:bg-surface-inverse-raised group-data-[tone=inverse]/section:shadow-none lg:p-8"
           )}
         >
           <IconBox>

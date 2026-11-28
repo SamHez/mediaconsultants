@@ -40,7 +40,7 @@ export function SiteHeader() {
     // The strip around the island lets clicks through; only the bar catches them.
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-3 lg:pt-4">
       <Container>
-        <div className="pointer-events-auto flex h-16 items-center justify-between gap-6 rounded-xl border bg-background pr-2 pl-4 shadow-overlay lg:h-18 lg:pr-3 lg:pl-6">
+        <div className="pointer-events-auto flex h-16 items-center justify-between gap-6 rounded-xl bg-background pr-2 pl-4 shadow-overlay lg:h-18 lg:pr-3 lg:pl-6">
           <Link to="/" className="shrink-0 rounded-md">
             <Logo className="h-8 lg:h-9" />
           </Link>

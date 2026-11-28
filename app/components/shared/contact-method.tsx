@@ -10,7 +10,8 @@ type ContactMethodProps = {
   external?: boolean
 }
 
-const rowClass = "flex items-center gap-4 rounded-2xl border bg-card p-4 lg:p-5"
+const rowClass =
+  "flex items-center gap-4 rounded-2xl bg-card p-4 shadow-card lg:p-5"
 
 /**
  * One way to reach the company as a `rounded-2xl` row: a tinted icon box, a
@@ -41,7 +42,7 @@ export function ContactMethod({
           href={href}
           className={cn(
             rowClass,
-            "transition-colors duration-150 hover:border-primary/30"
+            "transition-shadow duration-150 hover:shadow-card-hover"
           )}
           {...(external
             ? { target: "_blank", rel: "noopener noreferrer" }

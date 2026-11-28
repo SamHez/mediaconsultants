@@ -42,7 +42,7 @@ export function SectorGrid({
         {clientSectors.map((sector) => (
           <li
             key={sector.sector}
-            className="flex flex-col overflow-hidden rounded-2xl border bg-card"
+            className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-card"
           >
             <div className="flex flex-1 flex-col gap-6 p-6 lg:p-7">
               <div className="flex items-center gap-4">

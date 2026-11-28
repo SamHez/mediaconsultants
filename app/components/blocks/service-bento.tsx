@@ -61,7 +61,7 @@ export function ServiceBento({
             <li key={pillar.slug} className={cn(wide && "lg:col-span-2")}>
               <article
                 className={cn(
-                  "flex h-full flex-col overflow-hidden rounded-2xl border bg-card",
+                  "flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card",
                   wide && "lg:grid lg:grid-cols-2"
                 )}
               >

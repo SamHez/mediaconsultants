@@ -65,12 +65,18 @@
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
 
-  --container-site: 76rem;
+  --container-site: 84rem;
   --container-narrow: 46rem;
   --container-heading: 22ch;
   --container-menu: 46rem;
 
   --shadow-overlay: 0 8px 24px oklch(0.229 0.081 260.5 / 0.12);
+  --shadow-card:
+    0 1px 2px oklch(0.229 0.081 260.5 / 0.04),
+    0 4px 16px oklch(0.229 0.081 260.5 / 0.06);
+  --shadow-card-hover:
+    0 2px 4px oklch(0.229 0.081 260.5 / 0.05),
+    0 12px 32px oklch(0.229 0.081 260.5 / 0.1);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-marquee: marquee 48s linear infinite;

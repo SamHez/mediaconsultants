@@ -46,7 +46,7 @@ export function ServiceList({
           {services.map((service) => (
             <li
               key={service.name}
-              className="flex flex-col gap-3 rounded-2xl border bg-card p-6 lg:p-7"
+              className="flex flex-col gap-3 rounded-2xl bg-card p-6 shadow-card lg:p-7"
             >
               <h3 className="text-h4">{service.name}</h3>
               <p className="text-muted-foreground">{service.description}</p>

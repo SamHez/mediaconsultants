@@ -31,7 +31,7 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
             lead="The details tender committees and corporate clients usually ask for."
           />
         </div>
-        <dl className="divide-y rounded-2xl border bg-card px-6 lg:col-span-7 lg:px-8">
+        <dl className="divide-y rounded-2xl bg-card px-6 shadow-card lg:col-span-7 lg:px-8">
           {rows.map((row) => (
             <div
               key={row.label}

@@ -46,8 +46,8 @@ function NameList({
  */
 export function ClientMarquee({ id, title, names }: ClientMarqueeProps) {
   return (
-    <section aria-labelledby={id} className="border-b bg-background">
-      <Container className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-12 lg:py-10">
+    <section aria-labelledby={id} className="bg-background">
+      <Container className="flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:gap-12 lg:py-20">
         <h2
           id={id}
           className="max-w-xs shrink-0 text-sm font-medium text-muted-foreground lg:max-w-48"
