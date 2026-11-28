@@ -22,7 +22,8 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Phase 4 review approved by the client
 - [x] Phase 5, About and Our work (Flux layout, D35): About with `FeatureSection` for purpose and values, `TeamGrid` cards without photo boxes (D31), the credentials card and the shared steps; Our work with `SectorGrid` cards; page copy in `content/about.ts`; `FeatureGrid` gains `cards` and is reused by `WhyMcl`; `ClientsBySector`, `PurposeStatements` and `ValuesList` deleted
 - [x] Phase 5 review approved by the client
-- [ ] Phase 6, Contact, Privacy and 404
+- [x] Phase 6, Contact, Privacy and 404: Contact form in a card beside `ContactMethod` rows; plain `PageHeader` band for privacy with its title lined up; 404 as a centred card; `Section spacing="top"`; `clearHeader` handle removed (D36); copy in `content/contact.ts` and `content/utility.ts`
+- [x] Phase 6 review approved by the client
 - [ ] Phase 7, clean-up and QA: retired components deleted; Host Grotesk package removed and the OG image redone; contrast, keyboard, reduced motion; Lighthouse; checks at 360, 390, 768, 1024 and 1440 px
 
 ## Design pass v1 (superseded by v2)

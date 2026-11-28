@@ -2,11 +2,8 @@ import { Section } from "~/components/layout/section"
 import { PageHeader } from "~/components/shared/page-header"
 import { Prose } from "~/components/shared/prose"
 import { site } from "~/content/site"
-import type { RouteHandle } from "~/lib/route-handle"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
-
-export const handle: RouteHandle = { clearHeader: true }
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -32,6 +29,7 @@ export default function Privacy() {
     <>
       <PageHeader
         breadcrumbs={crumbs}
+        narrow
         title="How we handle your information"
         lead="Last updated 25 November 2026."
       />

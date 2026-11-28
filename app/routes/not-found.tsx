@@ -1,10 +1,9 @@
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
-import { site } from "~/content/site"
-import type { RouteHandle } from "~/lib/route-handle"
+import { ContentIcon } from "~/components/shared/content-icon"
+import { IconBox } from "~/components/shared/icon-box"
+import { notFoundPage } from "~/content/utility"
 import { buildMeta } from "~/lib/seo"
-
-export const handle: RouteHandle = { clearHeader: true }
 
 export function meta() {
   return buildMeta({
@@ -18,22 +17,27 @@ export function meta() {
 
 export default function NotFound() {
   return (
-    <Section aria-labelledby="not-found-title">
-      <div className="flex max-w-xl flex-col items-start gap-6 py-8">
+    <Section
+      tone="subtle"
+      spacing="top"
+      containerSize="narrow"
+      aria-labelledby="not-found-title"
+    >
+      <div className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-8 lg:p-12">
+        <IconBox tinted>
+          <ContentIcon name="compass" />
+        </IconBox>
         <h1 id="not-found-title" className="text-h1">
-          We couldn&rsquo;t find that page
+          {notFoundPage.title}
         </h1>
-        <p className="text-lead text-muted-foreground">
-          The link may be out of date, or the page may have moved. Try one of
-          these instead, or call us on {site.phone.display}.
-        </p>
+        <p className="text-lead text-muted-foreground">{notFoundPage.lead}</p>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/">Go to the home page</ButtonLink>
+          <ButtonLink href="/">{notFoundPage.actions.home}</ButtonLink>
           <ButtonLink href="/services" variant="outline">
-            Our services
+            {notFoundPage.actions.services}
           </ButtonLink>
           <ButtonLink href="/contact" variant="outline">
-            Contact us
+            {notFoundPage.actions.contact}
           </ButtonLink>
         </div>
       </div>

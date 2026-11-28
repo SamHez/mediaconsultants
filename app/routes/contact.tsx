@@ -5,11 +5,12 @@ import { ContactForm } from "~/components/blocks/contact-form"
 import { CredentialsPanel } from "~/components/blocks/credentials-panel"
 import { Section } from "~/components/layout/section"
 import { PageHeader } from "~/components/shared/page-header"
+import { contactPage } from "~/content/contact"
+import { headerPhoto } from "~/content/images"
+import { site } from "~/content/site"
 import { serviceOptions } from "~/lib/contact-schema"
 import { breadcrumbSchema, localBusinessSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
-import { headerPhoto } from "~/content/images"
-import { site } from "~/content/site"
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -25,6 +26,7 @@ export function meta() {
   })
 }
 
+/** Contact: the form in a card beside the contact details (D35). */
 export default function Contact() {
   const [params] = useSearchParams()
   const requested = params.get("service")
@@ -36,13 +38,16 @@ export default function Contact() {
       <PageHeader
         breadcrumbs={crumbs}
         photo={headerPhoto("contact")}
-        title="Tell us about your project"
-        lead="Send a brief and we will come back to you. You can also call, WhatsApp or visit our Kampala office."
+        title={contactPage.header.title}
+        lead={contactPage.header.lead}
       />
-      <Section spacing="compact" aria-label="Enquiry form and contact details">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-16">
-          <div className="order-2 lg:order-1 lg:col-span-7">
-            <h2 className="mb-6 text-h3">Send an enquiry</h2>
+      <Section tone="subtle" aria-label="Enquiry form and contact details">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-12">
+          <div className="order-2 rounded-2xl border bg-card p-6 sm:p-8 lg:order-1 lg:col-span-7 lg:p-10">
+            <h2 className="text-h3">{contactPage.form.title}</h2>
+            <p className="mt-2 mb-8 text-muted-foreground">
+              {contactPage.form.lead}
+            </p>
             <ContactForm key={defaultService} defaultService={defaultService} />
           </div>
           <div className="order-1 lg:order-2 lg:col-span-5">
@@ -50,7 +55,7 @@ export default function Contact() {
           </div>
         </div>
       </Section>
-      <CredentialsPanel id="credentials-title" tone="subtle" />
+      <CredentialsPanel id="credentials-title" />
     </>
   )
 }

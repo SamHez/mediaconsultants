@@ -30,7 +30,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | Component | Props | Purpose | Status |
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
-| `Section` | `tone: "default" \| "subtle" \| "inverse" \| "brand"` (`brand` is navy-800, kept until phase 2; `tint` removed, D28), `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
+| `Section` | `tone: "default" \| "subtle" \| "inverse"`, `spacing: "default" \| "compact" \| "top" \| "none"`, plus `id` and `aria-labelledby`. `top` clears the fixed island header for a section that opens the page (404). The v1 `tint` and `brand` tones were removed. | Vertical rhythm and background for every page section | ✅ |
 | `SiteHeader` | — | The island (D34): a white `rounded-xl` bar with a border and `shadow-overlay`, inset from the window and aligned to the container, fixed over the photo header. Logo, 14px links with a magenta bar under the current page, the Services menu (pillar icons, blurb, "All services") dropping 10px below the bar, phone number from `xl`, and the navy main button. | ✅ |
 | `MobileNav` | — | Sheet with nav links, the main button, call and WhatsApp. Its trigger sits inside the island. | ✅ |
 | `SiteFooter` | — | Light (D35). Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
@@ -43,7 +43,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
 | `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
-| `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?` | Top of every inner page. With `photo` it is a full-bleed banner (384px, 448px on `lg`) under the transparent header, with a navy wash and white text bottom-aligned (D26). Without it, a plain header (privacy). | ✅ |
+| `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?`, `narrow?` | Top of every inner page. With `photo` it is a full-bleed banner (384px, 448px on `lg`) under the island header, with a navy wash and white text bottom-aligned (D26). Without it (privacy) it is a light `surface-subtle` band that also starts behind the island; `narrow` lines it up with a prose column. | ✅ |
 | `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
@@ -54,7 +54,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4`, `cards?` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. `cards` puts each on a `rounded-2xl` card (raised navy inside inverse sections). | ✅ |
 | `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 16:9 photo, pillar icon, title (the whole card links through it), summary, optional example services with magenta checks, link label. `rounded-2xl`. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
-| `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | Phone, email, WhatsApp, address and hours | ✅ |
+| `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | One way to reach MCL as a `rounded-2xl` row: tinted `IconBox`, small label, value. With `href` the whole row is the link (tel:, mailto:, WhatsApp). Rendered inside a `<ul>`. | ✅ |
 
 ## Layer 4: `components/blocks/` (page sections)
 
@@ -79,7 +79,7 @@ Blocks take content through props, so they're reusable across pages.
 | `FaqList` | `id`, `faqs`, `title?`, `lead?`, `link?`. Heading, line and link on the left; the accordion on the right. | Home, service pillar pages | ✅ |
 | `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
-| `ContactDetails` | A ContactMethod list and a link to Google Maps | Contact | ✅ |
+| `ContactDetails` | — | Heading and line, then phone, WhatsApp, email, head office and opening hours as `ContactMethod` rows, and a "Get directions" link to Google Maps. Copy in `content/contact.ts`. | Contact | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |
 | `InsightsGrid` | Phase 2 | Home, Insights | ⬜ |
 

@@ -15,11 +15,13 @@
 
 Two columns on desktop: the form takes 7 columns and the contact details 5. On mobile, the details come first (short) and the form follows.
 
+Cards after the Flux layout (D35). Copy in `app/content/contact.ts`.
+
 | # | Section | Block | Content |
 |---|---|---|---|
-| 1 | Page header | `PageHeader` | Lead: "Send a brief and we'll reply within one working day." The client must confirm this promise. |
-| 2 | Form and details | `ContactForm` + `ContactDetails` | Below |
-| 3 | Credentials | `CredentialsPanel` (compact) | For procurement officers |
+| 1 | Page header | `PageHeader` | Photo header. Lead: send a brief and we will come back to you; call, WhatsApp or visit. |
+| 2 | Form and details | `ContactForm` in a `rounded-2xl` card (7 columns) + `ContactDetails` (5 columns) on `surface-subtle` | Below |
+| 3 | Credentials | `CredentialsPanel` | For procurement officers, in a card. No closing panel: it would repeat this page. |
 
 ## Form fields
 

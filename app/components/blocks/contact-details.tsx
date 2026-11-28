@@ -6,16 +6,20 @@ import {
   RiWhatsappLine,
 } from "@remixicon/react"
 
-import { ContactMethod } from "~/components/shared/contact-method"
 import { ArrowLink } from "~/components/shared/arrow-link"
+import { ContactMethod } from "~/components/shared/contact-method"
+import { contactPage } from "~/content/contact"
 import { site } from "~/content/site"
 
-/** Phone, WhatsApp, email, address and opening hours. */
+/** Phone, WhatsApp, email, address and opening hours, one card row each. */
 export function ContactDetails() {
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-h3">Contact details</h2>
-      <dl className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-h3">{contactPage.details.title}</h2>
+        <p className="text-muted-foreground">{contactPage.details.lead}</p>
+      </div>
+      <ul className="flex flex-col gap-3">
         <ContactMethod
           icon={<RiPhoneLine />}
           label="Phone"
@@ -53,9 +57,9 @@ export function ContactDetails() {
             </span>
           }
         />
-      </dl>
+      </ul>
       <ArrowLink href={site.address.mapsUrl} external>
-        Get directions
+        {contactPage.details.directions}
       </ArrowLink>
     </div>
   )

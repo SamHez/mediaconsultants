@@ -1,6 +1,5 @@
 import { Breadcrumbs } from "~/components/layout/breadcrumbs"
 import { Container } from "~/components/layout/container"
-import { Section } from "~/components/layout/section"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { SectionHeading } from "~/components/shared/section-heading"
 import type { Crumb } from "~/lib/schema"
@@ -12,11 +11,14 @@ type PageHeaderProps = {
   /**
    * A background photograph. The header then runs full width behind the
    * floating header, under a surface-inverse overlay with white text (D26).
-   * Leave it out for plain pages such as the privacy policy.
+   * Leave it out for plain pages such as the privacy policy: the header is
+   * then a light band that also starts behind the floating header.
    */
   photo?: { src: string; focus?: "center" | "top" | "left" | "right" }
   /** Buttons or links under the lead. */
   actions?: React.ReactNode
+  /** Narrow container, to line up with a prose page below. Plain headers only. */
+  narrow?: boolean
 }
 
 /** Top of every inner page. Renders the page's only h1. */
@@ -26,6 +28,7 @@ export function PageHeader({
   lead,
   photo,
   actions,
+  narrow = false,
 }: PageHeaderProps) {
   const content = (
     <div className="flex flex-col gap-8">
@@ -39,9 +42,17 @@ export function PageHeader({
 
   if (!photo) {
     return (
-      <Section spacing="compact" aria-labelledby="page-title">
-        {content}
-      </Section>
+      <section
+        aria-labelledby="page-title"
+        className="border-b bg-surface-subtle"
+      >
+        <Container
+          size={narrow ? "narrow" : "site"}
+          className="pt-28 pb-10 lg:pt-36 lg:pb-14"
+        >
+          {content}
+        </Container>
+      </section>
     )
   }
 

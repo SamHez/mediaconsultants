@@ -1,16 +1,21 @@
+import { IconBox } from "~/components/shared/icon-box"
+import { cn } from "~/lib/utils"
+
 type ContactMethodProps = {
   icon: React.ReactNode
   label: string
   value: React.ReactNode
-  /** Makes the value a link (tel:, mailto:, WhatsApp, Maps). */
+  /** Makes the whole row a link (tel:, mailto:, WhatsApp, Maps). */
   href?: string
   external?: boolean
 }
 
+const rowClass = "flex items-center gap-4 rounded-2xl border bg-card p-4 lg:p-5"
+
 /**
- * One way to reach the company: phone, WhatsApp, email, address or hours.
- * Render inside a <dl>. The icon sits inside the <dt> so the <dt> and <dd>
- * stay direct children of the wrapper, as a definition list requires.
+ * One way to reach the company as a `rounded-2xl` row: a tinted icon box, a
+ * small label and the value. With `href` the whole row is the link. Render
+ * inside a <ul>.
  */
 export function ContactMethod({
   icon,
@@ -19,29 +24,37 @@ export function ContactMethod({
   href,
   external,
 }: ContactMethodProps) {
+  const body = (
+    <>
+      <IconBox tinted>{icon}</IconBox>
+      <span className="flex min-w-0 flex-col">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        <span className="font-medium break-words">{value}</span>
+      </span>
+    </>
+  )
+
   return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <dt className="flex items-center gap-3 text-sm text-muted-foreground">
-        <span className="text-primary [&_svg]:size-5" aria-hidden="true">
-          {icon}
-        </span>
-        {label}
-      </dt>
-      <dd className="pl-8 font-medium break-words">
-        {href ? (
-          <a
-            href={href}
-            className="rounded-sm underline-offset-4 hover:text-primary hover:underline"
-            {...(external
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-          >
-            {value}
-          </a>
-        ) : (
-          value
-        )}
-      </dd>
-    </div>
+    <li>
+      {href ? (
+        <a
+          href={href}
+          className={cn(
+            rowClass,
+            "transition-colors duration-150 hover:border-primary/30"
+          )}
+          {...(external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+        >
+          {body}
+          {external ? (
+            <span className="sr-only"> (opens in a new tab)</span>
+          ) : null}
+        </a>
+      ) : (
+        <div className={rowClass}>{body}</div>
+      )}
+    </li>
   )
 }

@@ -12,6 +12,8 @@ const sectionVariants = cva("group/section", {
     spacing: {
       default: "py-(--section-y)",
       compact: "py-(--section-y-compact)",
+      // For a section that opens the page, under the fixed island header.
+      top: "pt-32 pb-(--section-y) lg:pt-44",
       none: "",
     },
   },
