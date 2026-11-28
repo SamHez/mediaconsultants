@@ -1,0 +1,1 @@
+import{n as e}from"./container-DfNp0MaE.js";import{t}from"./jsx-runtime-yw6KVMdT.js";var n=t();function r({children:t,className:r}){return(0,n.jsx)(`p`,{className:e(`text-sm font-medium tracking-wide text-brand-accent-strong uppercase`,`group-data-[tone=inverse]/section:text-brand-accent`,r),children:t})}export{r as t};

@@ -1,0 +1,1 @@
+import{i as e}from"./container-DfNp0MaE.js";import{t}from"./button-D-iRA08U.js";import{t as n}from"./jsx-runtime-yw6KVMdT.js";var r=n();function i({href:n,external:i,...a}){let o=n.startsWith(`/`)&&!i;return(0,r.jsx)(t,{nativeButton:!1,render:o?(0,r.jsx)(e,{to:n}):(0,r.jsx)(`a`,{href:n,...i?{target:`_blank`,rel:`noopener noreferrer`}:{}}),...a})}export{i as t};
