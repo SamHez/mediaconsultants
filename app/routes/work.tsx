@@ -1,7 +1,9 @@
+import { CaseStudyGrid } from "~/components/blocks/case-study-grid"
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { SectorGrid } from "~/components/blocks/sector-grid"
 import { PageHeader } from "~/components/shared/page-header"
 import { workPage } from "~/content/about"
+import { caseStudies, caseStudyCopy } from "~/content/case-studies"
 import { headerPhoto } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -30,6 +32,13 @@ export default function Work() {
         photo={headerPhoto("work")}
         title={workPage.header.title}
         lead={workPage.header.lead}
+      />
+      <CaseStudyGrid
+        id="case-studies-title"
+        title={caseStudyCopy.gridTitle}
+        lead={caseStudyCopy.gridLead}
+        studies={caseStudies}
+        linkLabel={caseStudyCopy.cardLink}
       />
       <SectorGrid
         id="clients-title"

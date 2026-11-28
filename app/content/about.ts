@@ -36,6 +36,8 @@ export const aboutPage = {
   },
   processLead:
     "Every engagement follows the same four steps, whichever practice areas it uses.",
+  processPhotoAlt:
+    "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
   cta: {
     title: "Talk to our team in Kampala",
     lead: "Tell us what you want to achieve and we will recommend where to start.",

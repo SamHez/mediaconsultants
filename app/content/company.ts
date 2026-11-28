@@ -47,16 +47,16 @@ export const advantages: readonly {
       "Every plan starts with a situation assessment and audience insight, not a guess.",
   },
   {
-    title: "Experience across sectors",
+    title: "Public and private sector experience",
     icon: "briefcase",
     description:
-      "Defence missions, multi-campus schools, consumer brands and property firms.",
+      "From national defence missions and multi-campus schools to consumer brands and property firms.",
   },
   {
-    title: "Content and placement together",
+    title: "Everything under one roof",
     icon: "team",
     description:
-      "We write the release, produce the film and buy the media space, so you deal with one team.",
+      "We write the release, design the label, film the documentary and buy the media space, so you deal with one accountable team.",
   },
 ] as const
 
@@ -105,7 +105,8 @@ export const team = [
 
 /**
  * Clients by sector. Names come from the profiles. Publishing the Ministry of
- * Defence by name and showing any logos are still open (questions Q3 and Q4).
+ * Defence is named but its logo is never shown (D42). Other logos still depend
+ * on Q4.
  */
 export const clientSectors = [
   {
@@ -151,15 +152,11 @@ export function splitClient(client: string): { name: string; detail?: string } {
 }
 
 /**
- * Client logos for the Home strip, one per client named above. Files are made
- * from assets-src/partners by `pnpm images`. Showing them still depends on the
- * client's permission (open question Q4).
+ * Client logos for the Home strip. Files are made from assets-src/partners by
+ * `pnpm images`. The Ministry of Defence is never shown here: the client
+ * wants it named but without its logo (D42). Its file is in assets-src/partners-withheld.
  */
 export const partnerLogos: readonly { name: string; logo: string }[] = [
-  {
-    name: "Ministry of Defence",
-    logo: "/images/partners/ministry-of-defence.webp",
-  },
   { name: "Samona Products", logo: "/images/partners/samona-products.webp" },
   {
     name: "Jomayi Property Consultants",
@@ -175,6 +172,8 @@ export const partnerLogos: readonly { name: string; logo: string }[] = [
     logo: "/images/partners/progressive-secondary-school.webp",
   },
 ]
+
+export const mediaNetworkTitle = "Placements across Uganda’s leading media"
 
 export const mediaHouses = [
   "New Vision",
@@ -201,7 +200,13 @@ export const facts: readonly {
   },
   {
     icon: "map-pin",
-    value: "Kampala office",
+    value: "Kampala head office",
     label: "Yiga Chambers, Old Kampala Road",
   },
 ]
+
+/** Heading for the registration details card (About). */
+export const credentialsCopy = {
+  title: "Registered and ready for procurement",
+  lead: "The details tender committees and corporate clients usually ask for.",
+} as const

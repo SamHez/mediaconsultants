@@ -11,7 +11,7 @@ Added with `pnpm dlx shadcn@latest add <name>`. Swap any lucide icon imports for
 | Component | Variants and notes | Used by | Status |
 |---|---|---|---|
 | `button` | variant: `default` (primary), `secondary`, `outline`, `ghost`, `link`, `inverse` (white, on navy grounds and photo headers), `inverse-outline`. size: `sm`, `default`, `lg`, `icon`. Links styled as buttons use the Base UI `render` prop: `<Button render={<Link to="/contact" />}>`. | everywhere | ✅ |
-| `badge` | `default`, `secondary`, `outline` | case study tags, sector labels | ✅ |
+| `badge` | `default`, `secondary`, `outline`, `muted`, `inverse` (on navy and photo headers) | case study tags, sector labels, Insights pillar labels | ✅ |
 | `input` | 44px tall on mobile | contact form | ✅ |
 | `textarea` | | contact form | ✅ |
 | `label` | | contact form | ✅ |
@@ -52,7 +52,9 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `IconBox` | `children`, `tinted?` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. `tinted` fills it with the light section tint (sector cards). Never a tinted circle. | ✅ |
 | `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4`, `cards?` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. `cards` puts each on a `rounded-2xl` card (raised navy inside inverse sections). | ✅ |
 | `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 16:9 photo, pillar icon, title (the whole card links through it), summary, optional example services with magenta checks, link label. `rounded-2xl`. | ✅ |
-| `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
+| `ButtonLink` | `href`, `external?`, `download?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:`, outside URLs and `download` files such as the capability statement PDF). Use it for every link that looks like a button. | ✅ |
+| `CaseStudyCard` | `study`, `linkLabel`, `headingLevel?` | One case study as a `rounded-2xl` card: sector `IconBox` and badge, client name (the whole card links through it), one-line summary, link label. No photo until project photography arrives (Q9). | ✅ |
+| `InsightCard` | `post`, `linkLabel`, `feature?`, `headingLevel?` | One Insights post: 16:9 cover, practice-area badge and date, title (whole card links), description, link label. `feature` lays the photo beside the text on wide screens. | ✅ |
 | `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | One way to reach MCL as a `rounded-2xl` row: tinted `IconBox`, small label, value. With `href` the whole row is the link (tel:, mailto:, WhatsApp). Rendered inside a `<ul>`. | ✅ |
 
 ## Layer 4: `components/blocks/` (page sections)
@@ -62,7 +64,7 @@ Blocks take content through props, so they're reusable across pages.
 | Block | Contents | Pages | Status |
 |---|---|---|---|
 | `HomeHero` | Flux layout (D35): a navy band under the island with the two-line display `h1`, one line and two buttons, then three `rounded-2xl` cards across the band's lower edge: the press photo (LCP) with a caption chip, the practice areas on raised navy, and the media we place with on `surface-accent`. Copy in `content/home.ts`. | Home | ✅ |
-| `ClientMarquee` | `id`, `title`, `names`. A white strip under the home hero: a small label, then client names in the heading face with magenta dots, scrolling slowly. The list renders twice for a seamless loop (the copy is `aria-hidden`), pauses on hover, and stops and wraps under reduced motion. Text only until logos are cleared (Q3, Q4). | Home | ✅ |
+| `ClientMarquee` | `id`, `title`, `names`. A white strip under the home hero: a small label, then client names in the heading face with magenta dots, scrolling slowly. The list renders twice for a seamless loop (the copy is `aria-hidden`), pauses on hover, and stops and wraps under reduced motion. Text only until logos are cleared (Q4). The Ministry of Defence logo is never shown (D42). | Home | ✅ |
 | `ServiceBento` | `id`, `title`, `lead?`, `pillars`, `linkLabel`, `layout?: "bento" \| "stack"`. Centred heading, then the practice areas as `rounded-2xl` cards. `bento` (Home): wide, half, half, wide, three example services. `stack` (Services): every card wide, photo side alternating, the full service list in two columns. | Home, Services | ✅ |
 | `WhyMcl` | Navy proof section (D35): centred heading and lead, the four advantages as raised cards (2×2), then three true figures (13 specialists, Kampala office, 4 sectors) with a photo behind the middle card. No testimonials. | Home | ✅ |
 | `FeatureSection` | `id`, `title`, `lead?`, `items`, `columns?`, `tone?`. A centred heading over a `FeatureGrid` of cards. Used for purpose, vision and mission (3 columns, subtle) and the core values (4 columns, navy). | About | ✅ |
@@ -72,16 +74,18 @@ Blocks take content through props, so they're reusable across pages.
 | `ServiceList` | `id`, `title`, `lead?`, `services`, `action?`. Heading, line and button on the left (sticky on wide screens); every service as a `rounded-2xl` card with a name and a description on the right, two columns. | Service pillar pages | ✅ |
 | `ServiceCardGrid` | `id`, `title`, `pillars`, `linkLabel`. A heading and compact `ServiceCard`s (no example list), three across from `md`, on `surface-subtle`. | Service pillar pages ("Other practice areas") | ✅ |
 | `ProcessSteps` | `id`, `title`, `lead?`, `photo?`, `tone?`. Heading, lead and the four steps as a numbered list (number in a small bordered square) beside a tall `rounded-2xl` photo (D35). | Home, Services, About | ✅ |
-| `CaseStudyCard` / `CaseStudyGrid` | Image, sector badge, client, one-line outcome | Home, Our Work, pillar pages (Phase 2) | ⬜ |
+| `CaseStudyGrid` | `id`, `title`, `lead?`, `studies`, `linkLabel`, `tone?`. Centred heading, then `CaseStudyCard`s three across. Renders nothing when there are no studies. | Our Work | ✅ |
+| `CaseStudyBody` | `study`. A facts card (client, sector, linked services) held in view on the left; on the right the brief, approach, what we delivered (cards with magenta ticks) and results. Parts not yet supplied are left out (Q7). | Case study | ✅ |
 | `TeamGrid` | `id`, `title`, `lead?`, `people` | Heading and line on the left (sticky on wide screens); each person as a `rounded-2xl` card with a magenta rule, name and title on the right. No photo boxes until headshots arrive (D31). | About | ✅ |
-| `CredentialsPanel` | `id`, `tone?` | Heading on the left; legal name, registration number, TIN, classification, team size and head office as label and value rows inside a `rounded-2xl` card. Capability statement link in Phase 2. | About, Contact | ✅ |
+| `CredentialsPanel` | `id`, `tone?` | Heading, line and a "Download capability statement" button on the left (D41); legal name, registration number, TIN, classification, team size and head office as label and value rows inside a `rounded-2xl` card. Copy in `credentialsCopy` and `content/capability.ts`. | About | ✅ |
 | `FaqList` | `id`, `faqs`, `title?`, `lead?`, `link?`. Heading, line and link on the left; the accordion on the right. | Home, service pillar pages | ✅ |
 | `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | — | Heading and line, then phone, WhatsApp, email, head office and opening hours as `ContactMethod` rows, and a "Get directions" link to Google Maps. Copy in `content/contact.ts`. | Contact | ✅ |
 | `NotFound` | — | The 404 page: a `subtle` `Section spacing="top"` with one centred `rounded-2xl` card (compass `IconBox`, H1, a line with the phone number, three buttons). Used by the catch-all route (and so by the prerendered `/404`). Copy in `content/utility.ts`. | 404 | ✅ |
-| `TestimonialGrid` | Phase 2 | Home | ⬜ |
-| `InsightsGrid` | Phase 2 | Home, Insights | ⬜ |
+| `TestimonialGrid` | `id`, `title`, `lead?`, `items`, `tone?`. Approved client quotes as `rounded-2xl` figure cards (quote, magenta rule, name, title and organisation), two or three across. A grid, not a carousel. Renders nothing while `content/testimonials.ts` is empty (Q8). | Home | ✅ |
+| `InsightsGrid` | `id`, `title`, `posts`, `linkLabel`, `featureFirst?`, `tone?`. `InsightCard`s three across (two when there are two); `featureFirst` runs the newest post wide above them. | Insights, Insights post ("More insights") | ✅ |
+| `InsightArticle` | `post`. The body blocks in `Prose` at lead size with generous spacing, in one centred reading column, then a link to the related practice area. Cover, byline and date live in the photo `PageHeader`. | Insights post | ✅ |
 
 ## Icons
 

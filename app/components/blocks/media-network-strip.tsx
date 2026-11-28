@@ -1,5 +1,5 @@
 import { Section } from "~/components/layout/section"
-import { mediaHouses } from "~/content/company"
+import { mediaHouses, mediaNetworkTitle } from "~/content/company"
 
 type MediaNetworkStripProps = {
   /** Renders without its own section, for use inside another block. */
@@ -14,7 +14,7 @@ export function MediaNetworkStrip({ bare = false }: MediaNetworkStripProps) {
         id="media-network-title"
         className="text-sm font-medium text-muted-foreground lg:max-w-56"
       >
-        Placements across Uganda&rsquo;s leading media
+        {mediaNetworkTitle}
       </h2>
       <ul className="flex flex-wrap gap-x-10 gap-y-3 text-h4">
         {mediaHouses.map((name) => (

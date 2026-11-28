@@ -128,7 +128,7 @@ A second pass after the first build was judged too generic. Kept for history.
 - [ ] Screen reader spot-check (NVDA or VoiceOver) on Home and Contact
 - [ ] Real devices: an Android phone on mobile data, plus desktop Chrome, Safari and Firefox
 - [x] Form tested in a real browser against the real PHP endpoint (2026-11-25): validation errors, focus on first error, preselected service, success message, and a correctly formed email written to the outbox. The failure state is still to test on the host.
-- [ ] Copy proofread against the source profiles. No invented facts.
+- [x] Copy proofread against the source profiles. No invented facts (2026-11-28). Every service, value, client, process step, credential and contact detail in MCL Profile-2026 is on the site. The home hero, who-we-are and closing panel now carry the profile's positioning (ICT plus media practice, who MCL serves, "extension of your team"); the two weaker advantages were restored to the profile's points; the FAQ's lower-case day names were fixed; "General inquiry" became "General enquiry". Profile copy that uses banned words ("elevate", "seamless") was rewritten, not copied.
 - [ ] AI-slop review against [principles](03_design-system/01_principles.md#banned-ai-slop-checklist)
 
 ## Phase 7: Launch
@@ -146,11 +146,11 @@ A second pass after the first build was judged too generic. Kept for history.
 ## Phase 8: After launch
 
 - [x] Final logo swapped in as WebP (D23). Still to do: SVG file and a matching favicon (Q12)
-- [ ] Case study pages (Q7)
-- [ ] Testimonials (Q8)
+- [~] Case study pages (Q7): `/work/<slug>` pages and `CaseStudyGrid` on Our work are live for Samona Products, Naalya Schools and Jomayi Property Consultants, showing what we delivered from the profiles (D43). Still to add from the client: the brief, approach, verified results and photos for each
+- [~] Testimonials (Q8): `TestimonialGrid` on Home, rendering nothing until real approved quotes are added to `app/content/testimonials.ts` (D40)
 - [ ] Real photography to replace the stock photos (Q9)
 - [ ] Social links (Q10)
-- [ ] Insights blog with the first 3 posts (Q11)
-- [ ] Capability statement PDF
+- [x] Insights blog with the first 3 posts: index and post pages, Article schema, and three published posts (press releases, crisis communication, opinion polls), linked from the header and footer (D43). Who writes the next posts is still open (Q11)
+- [x] Capability statement PDF: two A4 pages built by `pnpm capability` from the content files, downloadable from the About credentials card (D41)
 - [ ] Per-page Open Graph images, `.ico` favicon and manifest
 - [ ] Playwright, axe and Lighthouse CI added to the pipeline

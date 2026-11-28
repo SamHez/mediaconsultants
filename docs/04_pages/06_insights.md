@@ -4,20 +4,22 @@
 
 ## Rules
 
-- Publish no sooner than 3 approved posts exist. Until then, the nav link and Home section stay hidden.
-- Posts are MDX files in `app/content/insights/` with this frontmatter: `title`, `description`, `date`, `author`, `cover`, `coverAlt`, `pillar`.
+- Live with three posts (D43). Insights is in the header and footer.
+- Posts are entries in `app/content/insights.ts` (D40) with `title`, `description`, `date`, `author`, `cover`, `coverAlt`, `pillar`, and a `body` of paragraph, heading and list blocks.
 - Each post is 600–1200 words, with one clear takeaway and an author byline.
 - Schema: `Article`, `BreadcrumbList`.
 
 ## Index page
 
-`PageHeader`, then the newest post as a large feature, then `InsightsGrid` (3 columns on desktop) sorted by date, then `CtaBand`. No pagination until there are more than 12 posts.
+`PageHeader`, then the newest post as a large feature, then `InsightsGrid` (3 columns on desktop) sorted by date, then `FooterCta`. No pagination until there are more than 12 posts.
 
 ## Post page
 
-`PageHeader` (breadcrumbs, pillar badge, title, date, author), cover image, `Prose` (narrow container), related service link, "More insights" (3 posts), `CtaBand`.
+Photo `PageHeader` with the cover behind the navy wash (breadcrumbs, title, description, pillar badge, byline and date), then `InsightArticle` (`Prose` at lead size in one centred column, related service link), "More insights" (`InsightsGrid`, up to 3 posts), `FooterCta`.
 
 ## Starter topics (the client chooses 3)
+
+Topics 1, 2 and 3 are published (D43). Topics 4 and 5 are free for the next posts.
 
 1. How to get a press release published in Uganda's national papers
 2. Crisis communication: the first 24 hours for an institution

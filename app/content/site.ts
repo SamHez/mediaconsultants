@@ -46,11 +46,11 @@ export const site = {
 
 export type NavLink = { label: string; href: string }
 
-/** Primary navigation. Insights is added in Phase 2 once posts exist. */
 export const primaryNav: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Our work", href: "/work" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ]
 
@@ -58,6 +58,7 @@ export const footerCompanyLinks: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Our work", href: "/work" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ]
 

@@ -12,6 +12,9 @@ const badgeVariants = cva(
         secondary: "bg-secondary text-secondary-foreground",
         outline: "border-border text-foreground",
         muted: "bg-muted text-muted-foreground",
+        // On navy grounds and photo headers.
+        inverse:
+          "border-surface-inverse-foreground/30 text-surface-inverse-foreground",
       },
     },
     defaultVariants: {

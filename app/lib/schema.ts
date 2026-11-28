@@ -104,3 +104,30 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
     })),
   }
 }
+
+/** An Insights post. */
+export function articleSchema(post: {
+  slug: string
+  title: string
+  description: string
+  date: string
+  author: string
+  image: string
+}) {
+  return {
+    "@context": context,
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    image: absoluteUrl(post.image),
+    url: absoluteUrl(`/insights/${post.slug}`),
+    author:
+      post.author === site.name
+        ? { "@id": `${site.url}/#organization` }
+        : { "@type": "Person", name: post.author },
+    publisher: { "@id": `${site.url}/#organization` },
+    mainEntityOfPage: absoluteUrl(`/insights/${post.slug}`),
+  }
+}

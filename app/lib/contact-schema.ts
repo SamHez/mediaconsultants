@@ -10,7 +10,7 @@ export const serviceOptions = [
   { value: "website-digital", label: "Website and digital" },
   { value: "branding-design", label: "Branding and design" },
   { value: "video-events", label: "Video and events" },
-  { value: "general", label: "General inquiry" },
+  { value: "general", label: "General enquiry" },
 ] as const
 
 /** Maps a pillar page to the matching form option (used for ?service=). */

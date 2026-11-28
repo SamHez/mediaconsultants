@@ -63,7 +63,12 @@ export const pillarPhotos: Record<
 type Focus = "center" | "top" | "left" | "right"
 
 type HeaderPage =
-  "about" | "services" | "work" | "contact" | keyof typeof pillarPhotos
+  | "about"
+  | "services"
+  | "work"
+  | "contact"
+  | "insights"
+  | keyof typeof pillarPhotos
 
 /**
  * The photo behind each page header, with the part of the picture that stays
@@ -75,6 +80,7 @@ const headerPhotos: Record<HeaderPage, { photo: PhotoKey; focus?: Focus }> = {
   services: { photo: "pressConference", focus: "right" },
   work: { photo: "filmCrew" },
   contact: { photo: "kampalaStreet" },
+  insights: { photo: "mediaMonitoring" },
   "media-relations": { photo: "mediaMonitoring" },
   "research-reputation": { photo: "researchTeam" },
   "digital-branding": { photo: "designer" },

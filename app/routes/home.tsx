@@ -5,6 +5,7 @@ import { HomeHero } from "~/components/blocks/home-hero"
 import { HomeAbout } from "~/components/blocks/home-about"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceBento } from "~/components/blocks/service-bento"
+import { TestimonialGrid } from "~/components/blocks/testimonial-grid"
 import { WhyMcl } from "~/components/blocks/why-mcl"
 import { partnerLogos, processTitle } from "~/content/company"
 import {
@@ -15,6 +16,7 @@ import {
   homeServices,
 } from "~/content/home"
 import { photos } from "~/content/images"
+import { testimonials, testimonialsCopy } from "~/content/testimonials"
 import { pillars } from "~/content/services"
 import { faqSchema, localBusinessSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -57,6 +59,12 @@ export default function Home() {
         photo={{ ...photos.strategySession, alt: homeProcess.photoAlt }}
       />
       <WhyMcl id="why-title" />
+      <TestimonialGrid
+        id="testimonials-title"
+        title={testimonialsCopy.title}
+        lead={testimonialsCopy.lead}
+        items={testimonials}
+      />
       <FaqList
         id="faq-title"
         faqs={homeFaq.items}

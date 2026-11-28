@@ -24,7 +24,7 @@ Layout after Flux (D35). Copy in `app/content/about.ts`; lists in `content/compa
 | 4 | Values | `FeatureSection` | navy | Four raised cards: Respect, Creativity, Integrity, Excellence (one line each). |
 | 5 | Leadership | `TeamGrid` | white | See below |
 | 6 | How we work | `ProcessSteps` | subtle | Same four steps as Home, beside a photo. |
-| 7 | Credentials | `CredentialsPanel` | white | Legal name, registration number, TIN, classification, team capacity, head office, in a card. The capability statement download is added in Phase 2. |
+| 7 | Credentials | `CredentialsPanel` | white | Legal name, registration number, TIN, classification, team capacity, head office, in a card. A "Download capability statement" button links to the PDF (D41). |
 | 8 | Call to action | `FooterCta` | rounded navy panel | "Work with a team that answers for results." |
 
 ## Leadership

@@ -8,7 +8,7 @@ import { site } from "~/content/site"
 
 export const homeHero = {
   titleLines: ["Strategic communication.", "Measurable impact."],
-  lead: "Public relations, media and digital work for institutions and brands across Uganda.",
+  lead: "We combine media practice with modern ICT to help government institutions, companies and growing brands across Uganda shape public perception and stay visible.",
   primary: { label: "Start a project", href: "/contact" },
   secondary: { label: "Our services", href: "/services" },
 } as const
@@ -21,7 +21,7 @@ export const homeHero = {
 export const homeAbout = {
   eyebrow: "Who we are",
   title: "About Media Consultants",
-  body: "We are a media consultancy and communications firm built on journalism and modern ICT. Our four practice areas cover media relations, research and reputation, digital and branding, and production and events, for institutions and brands across Uganda.",
+  body: "We are a full-service media consultancy and communications firm in Kampala, built on journalism and modern ICT. We work as an extension of our clients’ teams across four practice areas: media relations, research and reputation, digital and branding, and production and events.",
   photoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
   link: { label: "More about us", href: "/about" },
@@ -84,12 +84,12 @@ export const homeFaq = {
     },
     {
       question: "Where are you based?",
-      answer: `Our office is at ${site.address.full}. We are open ${site.hours[0].days.toLowerCase()}, ${site.hours[0].time}, and on Saturdays by appointment.`,
+      answer: `Our office is at ${site.address.full}. We are open ${site.hours[0].days}, ${site.hours[0].time}, and on Saturdays by appointment.`,
     },
   ],
 }
 
 export const homeCta = {
   title: "Start with a short brief",
-  lead: "Tell us what you want to achieve and we will recommend where to start.",
+  lead: "Public relations, media campaigns, research and digital work, planned around your organisation. Tell us what you want to achieve.",
 } as const

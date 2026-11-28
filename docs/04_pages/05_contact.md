@@ -31,7 +31,7 @@ Cards after the Flux layout (D35). Copy in `app/content/contact.ts`.
 | Organisation / company | `Input` | Optional |
 | Email address | `Input type="email"` | Required, valid email |
 | Phone number | `Input type="tel"` | Optional. Hint: "Include country code, e.g. +256…" |
-| Service of interest | `NativeSelect` | Media placement & PR · Research & opinion polls · Website & digital · Branding & design · Video & events · General inquiry. Preselected from `?service=`. |
+| Service of interest | `NativeSelect` | Media placement & PR · Research & opinion polls · Website & digital · Branding & design · Video & events · General enquiry. Preselected from `?service=`. |
 | Project brief / message | `Textarea` | Required, 20–2000 characters |
 | (hidden) | honeypot | Must be empty |
 

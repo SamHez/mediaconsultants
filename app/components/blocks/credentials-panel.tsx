@@ -1,5 +1,11 @@
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Download04Icon } from "@hugeicons/core-free-icons"
+
 import { Section } from "~/components/layout/section"
+import { ButtonLink } from "~/components/shared/button-link"
 import { SectionHeading } from "~/components/shared/section-heading"
+import { capabilityStatement } from "~/content/capability"
+import { credentialsCopy } from "~/content/company"
 import { site } from "~/content/site"
 
 type CredentialsPanelProps = {
@@ -7,7 +13,10 @@ type CredentialsPanelProps = {
   tone?: "default" | "subtle"
 }
 
-/** Registration details for tenders and procurement checks, in a card. */
+/**
+ * Registration details for tenders and procurement checks, in a card, with a
+ * download of the capability statement PDF (D41).
+ */
 export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
   const { registration } = site
   const rows = [
@@ -27,8 +36,21 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
         <div className="reveal lg:col-span-5">
           <SectionHeading
             id={id}
-            title="Registered and ready for procurement"
-            lead="The details tender committees and corporate clients usually ask for."
+            title={credentialsCopy.title}
+            lead={credentialsCopy.lead}
+            action={
+              <ButtonLink
+                href={capabilityStatement.href}
+                download
+                variant="outline"
+              >
+                <HugeiconsIcon icon={Download04Icon} aria-hidden="true" />
+                {capabilityStatement.downloadLabel}
+                <span className="text-muted-foreground">
+                  ({capabilityStatement.fileNote})
+                </span>
+              </ButtonLink>
+            }
           />
         </div>
         <dl className="reveal-2 divide-y rounded-2xl bg-card px-6 shadow-card lg:col-span-7 lg:px-8">

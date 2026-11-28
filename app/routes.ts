@@ -6,6 +6,8 @@ import {
 } from "@react-router/dev/routes"
 
 // Relative import on purpose: this file is loaded before the "~/" alias exists.
+import { caseStudies } from "./content/case-studies"
+import { postsByDate } from "./content/insights"
 import { pillars } from "./content/services"
 
 // The style guide exists only in `pnpm dev`. Production builds leave the route
@@ -31,6 +33,18 @@ export default [
       })
     ),
     route("work", "routes/work.tsx"),
+    // Case studies and Insights posts follow the same exact-route pattern.
+    ...caseStudies.map((study) =>
+      route(`work/${study.slug}`, "routes/work.$slug.tsx", {
+        id: `case-study-${study.slug}`,
+      })
+    ),
+    route("insights", "routes/insights._index.tsx"),
+    ...postsByDate.map((post) =>
+      route(`insights/${post.slug}`, "routes/insights.$slug.tsx", {
+        id: `insight-${post.slug}`,
+      })
+    ),
     route("contact", "routes/contact.tsx"),
     route("privacy", "routes/privacy.tsx"),
     // One catch-all route serves every missing URL. "/404" is prerendered

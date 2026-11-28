@@ -21,7 +21,7 @@ type SectorGridProps = {
 /**
  * Clients grouped by sector (layout after Flux, D35): a centred heading, then
  * `rounded-2xl` cards, two across. Each card: a tinted icon box beside the sector title, the clients as a chevron list (name, then a lighter detail
- * line), and what we did in a tinted strip at the foot. Names only until logos are cleared (Q3, Q4).
+ * line), and what we did in a tinted strip at the foot. Names only: no logos here (Q4; the Ministry of Defence logo is never shown, D42).
  */
 export function SectorGrid({
   id,

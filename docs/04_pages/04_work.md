@@ -11,7 +11,7 @@
 | H1 | Work for institutions and brands across Uganda |
 | Schema | BreadcrumbList |
 
-If Q3 says the Ministry of Defence can't be named, remove it from the description and use the sector only.
+The Ministry of Defence is named, but its logo is never shown (D42).
 
 ## Sections (launch)
 
@@ -32,8 +32,8 @@ Layout after Flux (D35). Copy in `workPage` in `app/content/about.ts`.
 
 ## Case study page (Phase 2)
 
-`/work/:slug`. 3–4 studies, from candidates Samona Products, Naalya Schools, Jomayi Property Consultants and (if Q3 allows) the Ministry of Defence.
+`/work/:slug`. 3–4 studies, from candidates Samona Products, Naalya Schools, Jomayi Property Consultants and the Ministry of Defence (named, no logo, D42).
 
 Structure: `PageHeader` (client, sector, services as badges) → **Challenge** → **Strategy** → **Execution** (with an image gallery) → **Impact** (only verified results) → related services → `CtaBand`.
 
-Once the studies exist, add a `CaseStudyGrid` section to this page under the page header.
+Built (D40, D43): `app/routes/work.$slug.tsx` with `CaseStudyBody`, and `CaseStudyGrid` under the page header on Our work. The header shows the sector and services as `inverse` badges. Samona Products, Naalya Schools and Jomayi Property Consultants are live and list what we delivered (from the profiles); the brief, approach and results appear once the client supplies them in `app/content/case-studies.ts`.

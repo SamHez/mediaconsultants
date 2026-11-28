@@ -41,7 +41,9 @@ export function PageHeader({
       </div>
       <div className="flex animate-rise flex-col gap-8 anim-delay-100">
         <SectionHeading as="h1" id="page-title" title={title} lead={lead} />
-        {actions ? <div className="flex flex-wrap gap-3">{actions}</div> : null}
+        {actions ? (
+          <div className="flex flex-wrap items-center gap-3">{actions}</div>
+        ) : null}
       </div>
     </div>
   )

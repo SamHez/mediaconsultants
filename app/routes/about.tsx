@@ -79,7 +79,7 @@ export default function About() {
         lead={aboutPage.processLead}
         photo={{
           ...photos.strategySession,
-          alt: "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
+          alt: aboutPage.processPhotoAlt,
         }}
         tone="subtle"
       />
