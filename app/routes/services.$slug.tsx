@@ -1,13 +1,14 @@
 import { data } from "react-router"
 
-import { FooterCta } from "~/components/blocks/footer-cta"
 import { FaqList } from "~/components/blocks/faq-list"
+import { FooterCta } from "~/components/blocks/footer-cta"
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
-import { ServiceDirectory } from "~/components/blocks/service-directory"
+import { ServiceCardGrid } from "~/components/blocks/service-card-grid"
 import { ServiceList } from "~/components/blocks/service-list"
 import { PageHeader } from "~/components/shared/page-header"
 import { headerPhoto } from "~/content/images"
-import { getPillar, pillars } from "~/content/services"
+import { getPillar, pillarPage, pillars } from "~/content/services"
+import { primaryCta } from "~/content/site"
 import { serviceByPillar } from "~/lib/contact-schema"
 import { breadcrumbSchema, faqSchema, serviceSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -34,11 +35,13 @@ export function meta({ params }: Route.MetaArgs) {
   })
 }
 
+/** One practice area (layout after Flux, D35). Content from content/services.ts. */
 export default function ServicePillarPage({ params }: Route.ComponentProps) {
   const pillar = getPillar(params.slug)
   if (!pillar) throw data("Page not found", { status: 404 })
 
   const others = pillars.filter((p) => p.slug !== pillar.slug)
+  const consultHref = `/contact?service=${serviceByPillar[pillar.slug]}`
 
   return (
     <>
@@ -53,24 +56,31 @@ export default function ServicePillarPage({ params }: Route.ComponentProps) {
         photo={headerPhoto(pillar.slug)}
       />
       <ServiceList
-        id="what-we-do-title"
-        title={`What ${pillar.short.toLowerCase()} covers`}
+        id="included-title"
+        title={pillarPage.includedTitle}
+        lead={pillar.summary}
         services={pillar.services}
+        action={{ label: primaryCta.label, href: consultHref }}
       />
       {pillar.slug === "media-relations" ? <MediaNetworkStrip /> : null}
-      <FaqList id="faq-title" faqs={pillar.faqs} />
-      <ServiceDirectory
+      <FaqList
+        id="faq-title"
+        faqs={pillar.faqs}
+        title={pillarPage.faqTitle(pillar.short)}
+        lead={pillarPage.faqLead}
+        link={pillarPage.faqLink}
+      />
+      <ServiceCardGrid
         id="other-services-title"
-        title="Other practice areas"
+        title={pillarPage.othersTitle}
         pillars={others}
-        compact
-        tone="subtle"
+        linkLabel={pillarPage.othersLinkLabel}
       />
       <FooterCta
         id="cta-title"
-        title={`Talk to us about ${pillar.short.toLowerCase()}`}
-        lead="Tell us what you want to achieve and we will recommend where to start."
-        briefHref={`/contact?service=${serviceByPillar[pillar.slug]}`}
+        title={pillarPage.ctaTitle(pillar.short)}
+        lead={pillarPage.ctaLead}
+        briefHref={consultHref}
       />
     </>
   )

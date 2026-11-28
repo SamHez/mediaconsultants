@@ -29,15 +29,15 @@ export function ServiceCard({
   const { photo, alt } = pillarPhotos[pillar.slug]
 
   return (
-    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors duration-150 hover:border-primary/30">
+    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors duration-150 hover:border-primary/30">
       <ResponsiveImage
         {...photos[photo]}
         alt={alt}
-        ratio="21/9"
+        ratio="16/9"
         square
-        sizes="(min-width: 1024px) 600px, 100vw"
+        sizes="(min-width: 768px) 400px, 100vw"
       />
-      <div className="flex flex-1 flex-col gap-5 p-6 lg:p-8">
+      <div className="flex flex-1 flex-col gap-5 p-6 lg:p-7">
         <div className="flex items-start gap-4">
           <IconBox>
             <PillarIcon name={pillar.icon} />

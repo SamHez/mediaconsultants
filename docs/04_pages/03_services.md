@@ -11,26 +11,30 @@
 | H1 | Communication services, from research to results |
 | Schema | BreadcrumbList |
 
+Layout after Flux (D35). Copy in `servicesPage` in `app/content/services.ts`.
+
 | # | Section | Block | Content |
 |---|---|---|---|
-| 1 | Page header | `PageHeader` | Eyebrow `KAMPALA — SERVICES`. Lead: end-to-end communication organised across four integrated practice areas. |
-| 2 | Pillars | `ServiceDirectory` | All 4 pillars, each listing every service by name |
-| 3 | Process | `ProcessSteps` | The shared 4 steps |
-| 4 | Call to action | `CtaBand` | "Not sure where to start?" Book a discovery call. |
+| 1 | Page header | `PageHeader` | Photo header; H1 and a one-line lead. |
+| 2 | Practice areas | `ServiceBento` `layout="stack"` | Centred "Choose a practice area", then all four pillars as wide cards with a photo, every service by name, and "Explore". |
+| 3 | Process | `ProcessSteps` | The shared four steps beside a photo. |
+| 4 | Call to action | `FooterCta` | "Not sure where to start?" Book a discovery call. |
 
 ## Pillar page template
 
 All four pillar pages use the same structure. Only the content changes, and it comes from `app/content/services.ts`.
 
+Layout after Flux (D35). Shared copy in `pillarPage` in `app/content/services.ts`.
+
 | # | Section | Block | Content |
 |---|---|---|---|
-| 1 | Page header | `PageHeader` | Breadcrumbs (Home › Services › Pillar), eyebrow, H1 = pillar title, lead = pillar tagline, image |
-| 2 | What we do | `ServiceList` | Every service in the pillar with its description |
+| 1 | Page header | `PageHeader` | Breadcrumbs (Home › Services › Pillar), H1 = pillar title, lead = pillar tagline, photo |
+| 2 | What's included | `ServiceList` | Heading, pillar summary and "Request a consultation" (to `/contact?service=<slug>`) on the left; every service as a card on the right |
 | 3 | Media network | `MediaNetworkStrip` | Media Relations page only |
 | 4 | Related work | `CaseStudyGrid` | Phase 2, once case studies exist. Left out until then. |
-| 5 | FAQ | `FaqList` | 3–5 questions per pillar. Draft them, and the client approves them. |
-| 6 | Other services | `ServiceDirectory` (compact) | The other 3 pillars |
-| 7 | Call to action | `CtaBand` | "Request a consultation" links to `/contact?service=<slug>`, which preselects the form dropdown |
+| 5 | FAQ | `FaqList` | "Questions about <pillar>", a line and "Contact us"; 3–5 questions per pillar (drafts, client approval needed) |
+| 6 | Other practice areas | `ServiceCardGrid` | The other three pillars as compact photo cards |
+| 7 | Call to action | `FooterCta` | "Talk to us about <pillar>"; the main button links to `/contact?service=<slug>`, which preselects the form dropdown |
 
 Schema: `Service` (name, description, provider = MCL, areaServed = Uganda) and `BreadcrumbList`.
 

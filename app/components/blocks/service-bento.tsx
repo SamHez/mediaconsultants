@@ -16,12 +16,19 @@ type ServiceBentoProps = {
   lead?: string
   pillars: ServicePillar[]
   linkLabel: string
+  /**
+   * "bento" (Home): wide, half, half, wide, with three example services.
+   * "stack" (Services): every card wide, photo side alternating, with the
+   * full service list in two columns.
+   */
+  layout?: "bento" | "stack"
 }
 
 /**
  * The practice areas as a card grid (layout after Flux, D35): centred heading,
  * then a wide card, two half cards and a second wide card. Wide cards put the
- * copy beside a photo; half cards put the photo under the copy.
+ * copy beside a photo; half cards put the photo under the copy. The "stack"
+ * layout makes every card wide for the Services page.
  */
 export function ServiceBento({
   id,
@@ -29,7 +36,9 @@ export function ServiceBento({
   lead,
   pillars,
   linkLabel,
+  layout = "bento",
 }: ServiceBentoProps) {
+  const stack = layout === "stack"
   return (
     <Section tone="subtle" aria-labelledby={id}>
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
@@ -43,8 +52,8 @@ export function ServiceBento({
 
       <ul className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-2 lg:gap-6">
         {pillars.map((pillar, index) => {
-          const wide = index === 0 || index === pillars.length - 1
-          const reversed = wide && index !== 0
+          const wide = stack || index === 0 || index === pillars.length - 1
+          const reversed = stack ? index % 2 === 1 : wide && index !== 0
           const { photo, alt } = pillarPhotos[pillar.slug]
           const href = `/services/${pillar.slug}`
 
@@ -74,8 +83,16 @@ export function ServiceBento({
                   </p>
                   {wide ? (
                     <>
-                      <ul className="flex flex-col gap-2.5 text-sm">
-                        {pillar.services.slice(0, 3).map((service) => (
+                      <ul
+                        className={cn(
+                          "flex flex-col gap-2.5 text-sm",
+                          stack && "sm:grid sm:grid-cols-2 sm:gap-x-6"
+                        )}
+                      >
+                        {(stack
+                          ? pillar.services
+                          : pillar.services.slice(0, 3)
+                        ).map((service) => (
                           <li
                             key={service.name}
                             className="flex items-start gap-2.5"

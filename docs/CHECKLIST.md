@@ -17,8 +17,9 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Phase 3 revision after review (D34): island header; ~600px hero with headline, one line and two buttons; practice-area bar removed; `ClientMarquee` under the hero; sector cards moved off Home
 - [x] Home rebuilt on the Flux layout (D35): navy hero with three cards, marquee, `ServiceBento`, steps beside a photo, navy proof section, FAQ, rounded CTA panel, light footer
 - [ ] Client approves the five home FAQ answers (drafts in `content/home.ts`)
-- [ ] Phase 3 review approved by the client
-- [ ] Phase 4, services: index and the pillar template
+- [x] Phase 3 review approved by the client
+- [x] Phase 4, services (Flux layout, D35): Services index with `ServiceBento` `layout="stack"`; pillar template with `ServiceList` cards, FAQ split and `ServiceCardGrid`; page copy moved to `content/services.ts`; `ServiceDirectory` deleted
+- [x] Phase 4 review approved by the client
 - [ ] Phase 5, About and Our work
 - [ ] Phase 6, Contact, Privacy and 404
 - [ ] Phase 7, clean-up and QA: retired components deleted; Host Grotesk package removed and the OG image redone; contrast, keyboard, reduced motion; Lighthouse; checks at 360, 390, 768, 1024 and 1440 px

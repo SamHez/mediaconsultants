@@ -1,12 +1,12 @@
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { ProcessSteps } from "~/components/blocks/process-steps"
-import { ServiceDirectory } from "~/components/blocks/service-directory"
+import { ServiceBento } from "~/components/blocks/service-bento"
 import { PageHeader } from "~/components/shared/page-header"
+import { processTitle } from "~/content/company"
 import { headerPhoto } from "~/content/images"
-import { pillars } from "~/content/services"
+import { pillars, servicesPage } from "~/content/services"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
-import { processTitle } from "~/content/company"
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -29,19 +29,26 @@ export default function Services() {
       <PageHeader
         breadcrumbs={crumbs}
         photo={headerPhoto("services")}
-        title="Communication services, from research to results"
-        lead="End-to-end communication solutions organised across four integrated practice areas, so the work moves smoothly from the first question to the final media placement."
+        title={servicesPage.header.title}
+        lead={servicesPage.header.lead}
       />
-      <ServiceDirectory
+      <ServiceBento
         id="services-title"
-        title="Choose a practice area"
+        title={servicesPage.list.title}
+        lead={servicesPage.list.lead}
         pillars={pillars}
+        linkLabel={servicesPage.list.linkLabel}
+        layout="stack"
       />
-      <ProcessSteps id="process-title" title={processTitle} />
+      <ProcessSteps
+        id="process-title"
+        title={processTitle}
+        lead={servicesPage.processLead}
+      />
       <FooterCta
         id="cta-title"
-        title="Not sure where to start?"
-        lead="Book a discovery call and we will help you decide which services fit your goals."
+        title={servicesPage.cta.title}
+        lead={servicesPage.cta.lead}
       />
     </>
   )

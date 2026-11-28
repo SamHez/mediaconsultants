@@ -272,3 +272,35 @@ export const pillars: ServicePillar[] = [
 export function getPillar(slug: string): ServicePillar | undefined {
   return pillars.find((p) => p.slug === slug)
 }
+
+/** Copy for the services index page (layout after Flux, D35). */
+export const servicesPage = {
+  header: {
+    title: "Communication services, from research to results",
+    lead: "Four integrated practice areas, from the first question to the final media placement.",
+  },
+  list: {
+    title: "Choose a practice area",
+    lead: "All four work from the same brief, with one team accountable for the result.",
+    linkLabel: "Explore",
+  },
+  processLead:
+    "However many practice areas a project uses, it follows the same four steps.",
+  cta: {
+    title: "Not sure where to start?",
+    lead: "Book a discovery call and we will help you decide which services fit your goals.",
+  },
+} as const
+
+/** Copy shared by the four practice-area pages. */
+export const pillarPage = {
+  includedTitle: "What's included",
+  faqTitle: (short: string) => `Questions about ${short.toLowerCase()}`,
+  faqLead: "Can't find your question? Ask us directly.",
+  faqLink: { label: "Contact us", href: "/contact" },
+  othersTitle: "Other practice areas",
+  othersLinkLabel: "Explore",
+  ctaTitle: (short: string) => `Talk to us about ${short.toLowerCase()}`,
+  ctaLead:
+    "Tell us what you want to achieve and we will recommend where to start.",
+} as const
