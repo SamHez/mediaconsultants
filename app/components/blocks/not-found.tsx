@@ -18,7 +18,7 @@ export function NotFound() {
       aria-labelledby="not-found-title"
     >
       <div className="flex flex-col items-start gap-6 rounded-2xl bg-card p-8 shadow-card lg:p-12">
-        <IconBox tinted>
+        <IconBox>
           <ContentIcon name="compass" />
         </IconBox>
         <h1 id="not-found-title" className="text-h1">

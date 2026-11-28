@@ -24,7 +24,15 @@ export const links: Route.LinksFunction = () => [
     type: "font/woff2",
     crossOrigin: "anonymous" as const,
   })),
-  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+  {
+    rel: "icon",
+    href: "/favicon-192.png",
+    type: "image/png",
+    sizes: "192x192",
+  },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {

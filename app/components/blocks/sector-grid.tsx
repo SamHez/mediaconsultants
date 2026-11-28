@@ -47,7 +47,7 @@ export function SectorGrid({
           >
             <div className="flex flex-1 flex-col gap-6 p-6 lg:p-7">
               <div className="flex items-center gap-4">
-                <IconBox tinted>
+                <IconBox>
                   <ContentIcon name={sector.icon} />
                 </IconBox>
                 <h3 className="text-sm font-medium tracking-wider uppercase">

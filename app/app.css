@@ -81,12 +81,49 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-marquee: marquee 48s linear infinite;
 
+  /* Page-load entrances. `backwards` holds the first frame during a delay and
+     leaves no transform behind afterwards, so hover styles still work. */
+  --animate-rise: rise 700ms var(--ease-out) backwards;
+  --animate-settle: settle 1400ms var(--ease-out) backwards;
+  --animate-grow-x: grow-x 600ms var(--ease-out) backwards;
+
   @keyframes marquee {
     from {
       transform: translateX(0);
     }
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 }
@@ -149,6 +186,8 @@
   --input: var(--neutral-450);
   --ring: var(--navy-500);
   --surface-subtle: var(--navy-50);
+  /* A step stronger than subtle: the fill behind icons. */
+  --surface-tint: var(--navy-100);
   --surface-inverse: var(--navy-900);
   --surface-inverse-raised: var(--navy-800);
   /* Pale magenta: the one accent card on Home (D35). */
@@ -191,6 +230,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-surface-subtle: var(--surface-subtle);
+  --color-surface-tint: var(--surface-tint);
   --color-surface-inverse: var(--surface-inverse);
   --color-surface-inverse-raised: var(--surface-inverse-raised);
   --color-surface-accent: var(--surface-accent);
@@ -216,6 +256,11 @@
     black 92%,
     transparent
   );
+}
+
+/* Start delay in milliseconds for an entrance animation: `anim-delay-300`. */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
 }
 
 /* Lets a reader stop a scrolling strip by pointing at it. */
@@ -281,6 +326,7 @@
     *,
     *::before,
     *::after {
+      animation-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;

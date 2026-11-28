@@ -37,10 +37,9 @@ export const pillars: ServicePillar[] = [
     title: "Media Relations & Strategic Content",
     short: "Media relations",
     icon: "newspaper",
-    summary:
-      "Visibility through strong storytelling and carefully placed media.",
+    summary: "Press releases, features, media buying and coverage monitoring.",
     tagline:
-      "Building authoritative visibility through compelling storytelling and strategic media placement.",
+      "We write the story and place it in print, radio, television and digital media.",
     services: [
       {
         name: "Media placement and media buying",
@@ -82,7 +81,7 @@ export const pillars: ServicePillar[] = [
       {
         question: "Can you handle both the writing and the placement?",
         answer:
-          "Yes. We write the release, advert or feature, agree it with you, and then negotiate and book the placement, so one team is accountable from draft to publication.",
+          "Yes. We write the release, advert or feature, agree it with you, and then negotiate and book the placement, so the same team handles it from draft to publication.",
       },
       {
         question: "How do you report on coverage?",
@@ -101,9 +100,10 @@ export const pillars: ServicePillar[] = [
     title: "Research, Public Opinion & Reputation Management",
     short: "Research and reputation",
     icon: "survey",
-    summary: "Audience research that informs decisions and protects trust.",
+    summary:
+      "Opinion polls, audience surveys, reporting and crisis communication.",
     tagline:
-      "Data-driven audience intelligence to inform policy, protect trust and guide stakeholder engagement.",
+      "We research what audiences and stakeholders think, then report it in a form you can act on.",
     services: [
       {
         name: "Opinion polls and public perception research",
@@ -160,9 +160,9 @@ export const pillars: ServicePillar[] = [
     title: "Digital, Web & Creative Branding",
     short: "Digital and branding",
     icon: "computer",
-    summary: "Websites, social media and visual identities that stand out.",
+    summary: "Websites, social media, packaging and brand identity.",
     tagline:
-      "Modern digital infrastructure and distinctive visual identities that stand out in competitive markets.",
+      "We build and maintain websites, run social media and design brand identities and packaging.",
     services: [
       {
         name: "Website design and development",
@@ -213,10 +213,9 @@ export const pillars: ServicePillar[] = [
     title: "Production, Events & Stakeholder Engagement",
     short: "Production and events",
     icon: "movie",
-    summary:
-      "Film, photography and events that connect organisations with people.",
+    summary: "Documentaries, photography, events and brand activations.",
     tagline:
-      "High-definition visual storytelling and seamless event execution that connect organisations with people.",
+      "We film, photograph and run events, then report on the coverage afterwards.",
     services: [
       {
         name: "Corporate documentaries and video and audio production",
@@ -276,12 +275,12 @@ export function getPillar(slug: string): ServicePillar | undefined {
 /** Copy for the services index page (layout after Flux, D35). */
 export const servicesPage = {
   header: {
-    title: "Communication services, from research to results",
-    lead: "Four integrated practice areas, from the first question to the final media placement.",
+    title: "Media, research, digital and production services",
+    lead: "Four practice areas that work on their own or together, from a single brief.",
   },
   list: {
     title: "Choose a practice area",
-    lead: "All four work from the same brief, with one team accountable for the result.",
+    lead: "Each page lists what is included and answers the questions clients ask most.",
     linkLabel: "Explore",
   },
   processLead:

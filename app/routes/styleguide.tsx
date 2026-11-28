@@ -74,7 +74,7 @@ const typeScale = [
   {
     token: "text-h2",
     size: "26 → 36px",
-    sample: "Four practice areas, one accountable team",
+    sample: "Media, research, digital and production",
   },
   {
     token: "text-h3",
@@ -96,8 +96,8 @@ const features = [
   },
   {
     icon: UserGroupIcon,
-    title: "One accountable team",
-    text: "Writing, design, film and media buying under one roof.",
+    title: "Content and placement together",
+    text: "We write the release, produce the film and buy the media space.",
   },
   {
     icon: Briefcase01Icon,

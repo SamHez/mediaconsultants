@@ -27,7 +27,7 @@ export function ContactMethod({
 }: ContactMethodProps) {
   const body = (
     <>
-      <IconBox tinted>{icon}</IconBox>
+      <IconBox>{icon}</IconBox>
       <span className="flex min-w-0 flex-col">
         <span className="text-sm text-muted-foreground">{label}</span>
         <span className="font-medium break-words">{value}</span>

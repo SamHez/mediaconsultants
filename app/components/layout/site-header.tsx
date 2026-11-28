@@ -1,5 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight02Icon, Call02Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
+import type { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
+import { useEffect, useRef, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router"
 
 import { Container } from "~/components/layout/container"
@@ -16,38 +18,80 @@ import {
   NavigationMenuTrigger,
 } from "~/components/ui/navigation-menu"
 import { pillars } from "~/content/services"
-import { primaryCta, primaryNav, servicesMenu, site } from "~/content/site"
+import { primaryCta, primaryNav, servicesMenu } from "~/content/site"
 import { cn } from "~/lib/utils"
 
-// Quiet navy links; the current page gets full ink and a short magenta bar
-// under the label.
+// Quiet navy links that fill with a soft background on hover; the current page
+// gets full ink and a short magenta bar under the label.
 const navLink = cn(
-  "relative inline-flex h-18 items-center px-3.5 text-sm font-medium text-foreground/70 transition-colors duration-150 hover:text-foreground",
-  "after:absolute after:inset-x-3.5 after:bottom-5 after:h-0.5 after:bg-brand-accent after:opacity-0",
+  "relative inline-flex h-10 items-center rounded-lg px-3.5 text-sm font-medium text-foreground/70 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+  "after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0",
   "aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100",
   "data-current:text-foreground data-current:after:opacity-100"
 )
+
+/** True once the page has scrolled a little from the top. */
+function useScrolled(threshold = 24) {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > threshold)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [threshold])
+
+  return scrolled
+}
 
 /**
  * The island header (D34): a white bar with rounded corners, inset from the
  * window edges and aligned to the content container, floating over the photo
  * header and pinned while the page scrolls. Logo, main navigation with the
- * Services menu, phone number and the main action.
+ * Services menu and the main action.
  */
 export function SiteHeader() {
   const { pathname } = useLocation()
+  const scrolled = useScrolled()
+  const menuActions = useRef<NavigationMenuPrimitive.Root.Actions>(null)
+
+  // Whatever way a visitor reaches another page, an open Services menu closes.
+  useEffect(() => {
+    menuActions.current?.close()
+  }, [pathname])
 
   return (
     // The strip around the island lets clicks through; only the bar catches them.
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-3 lg:pt-4">
+    // At the top of the page the bar sits lower and larger; once the page
+    // scrolls it settles to its compact size and position.
+    <header
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-0 z-40 transition-[padding] duration-300 ease-out",
+        scrolled ? "pt-3 lg:pt-4" : "pt-5 lg:pt-8"
+      )}
+    >
       <Container>
-        <div className="pointer-events-auto flex h-16 items-center justify-between gap-6 rounded-xl bg-background pr-2 pl-4 shadow-overlay lg:h-18 lg:pr-3 lg:pl-6">
+        <div
+          className={cn(
+            "pointer-events-auto flex items-center justify-between gap-6 rounded-xl bg-background pr-3 pl-5 shadow-overlay transition-[height,padding] duration-300 ease-out",
+            scrolled ? "h-16 lg:h-18 lg:pr-3 lg:pl-6" : "h-18 lg:h-22 lg:px-10"
+          )}
+        >
           <Link to="/" className="shrink-0 rounded-md">
-            <Logo className="h-8 lg:h-9" />
+            <Logo
+              className={cn(
+                "transition-[height] duration-300 ease-out",
+                scrolled ? "h-6 lg:h-7" : "h-7 lg:h-8"
+              )}
+            />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <NavigationMenu align="center" sideOffset={10}>
+            <NavigationMenu
+              align="center"
+              sideOffset={scrolled ? 26 : 38}
+              actionsRef={menuActions}
+            >
               <NavigationMenuList>
                 {primaryNav.map((link) =>
                   link.href === "/services" ? (
@@ -58,7 +102,7 @@ export function SiteHeader() {
                         }
                         className={cn(
                           navLink,
-                          "rounded-none bg-transparent hover:bg-transparent focus-visible:ring-0 data-popup-open:bg-transparent data-popup-open:text-foreground data-open:bg-transparent"
+                          "data-popup-open:bg-muted data-popup-open:text-foreground"
                         )}
                       >
                         {link.label}
@@ -74,7 +118,7 @@ export function SiteHeader() {
                                   }
                                   className="h-full items-start gap-4 p-4 hover:bg-secondary focus:bg-secondary"
                                 >
-                                  <span className="grid size-10 shrink-0 place-items-center rounded-md border bg-background text-primary">
+                                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-tint text-primary">
                                     <PillarIcon
                                       name={pillar.icon}
                                       className="size-5"
@@ -113,9 +157,13 @@ export function SiteHeader() {
                     </NavigationMenuItem>
                   ) : (
                     <NavigationMenuItem key={link.href}>
-                      <NavLink to={link.href} className={navLink}>
+                      {/* A menu link, so pointing at it closes an open Services menu. */}
+                      <NavigationMenuLink
+                        render={<NavLink to={link.href} />}
+                        className={navLink}
+                      >
                         {link.label}
-                      </NavLink>
+                      </NavigationMenuLink>
                     </NavigationMenuItem>
                   )
                 )}
@@ -124,17 +172,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={`tel:${site.phone.tel}`}
-              className="hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground xl:inline-flex"
-            >
-              <HugeiconsIcon
-                icon={Call02Icon}
-                className="size-4"
-                aria-hidden="true"
-              />
-              {site.phone.display}
-            </a>
             <ButtonLink
               href={primaryCta.href}
               className="hidden sm:inline-flex"

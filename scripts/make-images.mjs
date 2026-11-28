@@ -55,3 +55,33 @@ for (const file of files) {
     // already gone
   }
 }
+
+// Client and partner logos: assets-src/partners -> public/images/partners/<name>.webp,
+// fitted inside a 360 x 240 box (twice the size they are shown at) and never
+// upscaled. Names are the file names; app/content/company.ts lists them.
+const partnersIn = fileURLToPath(
+  new URL("../assets-src/partners", import.meta.url)
+)
+const partnersOut = fileURLToPath(
+  new URL("../public/images/partners", import.meta.url)
+)
+mkdirSync(partnersOut, { recursive: true })
+
+for (const file of readdirSync(partnersIn)) {
+  if (![".jpg", ".jpeg", ".png", ".webp"].includes(extname(file).toLowerCase()))
+    continue
+  const name = basename(file, extname(file))
+  const info = await sharp(readFileSync(`${partnersIn}/${file}`))
+    .rotate()
+    .resize({
+      width: 360,
+      height: 240,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({ quality: 88, effort: 5 })
+    .toFile(`${partnersOut}/${name}.webp`)
+  console.log(
+    `partners/${name}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`
+  )
+}

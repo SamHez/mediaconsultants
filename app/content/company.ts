@@ -4,7 +4,7 @@ import type { IconName } from "~/content/icons"
 import { site } from "~/content/site"
 
 /** Heading for the process section, shared by Home, Services and About. */
-export const processTitle = "Four steps from first brief to measured result"
+export const processTitle = "How a project runs, in four steps"
 
 export const process = [
   {
@@ -35,7 +35,7 @@ export const advantages: readonly {
   description: string
 }[] = [
   {
-    title: "Media and ICT under one roof",
+    title: "Media practice and ICT together",
     icon: "stack",
     description:
       "Journalism and media practice combined with modern ICT, so campaigns work across print, broadcast and web.",
@@ -53,10 +53,10 @@ export const advantages: readonly {
       "Defence missions, multi-campus schools, consumer brands and property firms.",
   },
   {
-    title: "One accountable team",
+    title: "Content and placement together",
     icon: "team",
     description:
-      "From the press release to the documentary and the media buy, you deal with one team.",
+      "We write the release, produce the film and buy the media space, so you deal with one team.",
   },
 ] as const
 
@@ -150,10 +150,31 @@ export function splitClient(client: string): { name: string; detail?: string } {
   return match ? { name: match[1], detail: match[2] } : { name: client }
 }
 
-/** Every client name, without the detail in brackets. */
-export const clientNames: string[] = clientSectors.flatMap((sector) =>
-  sector.clients.map((client) => splitClient(client).name)
-)
+/**
+ * Client logos for the Home strip, one per client named above. Files are made
+ * from assets-src/partners by `pnpm images`. Showing them still depends on the
+ * client's permission (open question Q4).
+ */
+export const partnerLogos: readonly { name: string; logo: string }[] = [
+  {
+    name: "Ministry of Defence",
+    logo: "/images/partners/ministry-of-defence.webp",
+  },
+  { name: "Samona Products", logo: "/images/partners/samona-products.webp" },
+  {
+    name: "Jomayi Property Consultants",
+    logo: "/images/partners/jomayi-property-consultants.webp",
+  },
+  { name: "Naalya Schools", logo: "/images/partners/naalya-schools.webp" },
+  {
+    name: "Namirembe Parents Primary School",
+    logo: "/images/partners/namirembe-parents-primary-school.webp",
+  },
+  {
+    name: "Progressive Secondary School Kitintale",
+    logo: "/images/partners/progressive-secondary-school.webp",
+  },
+]
 
 export const mediaHouses = [
   "New Vision",
@@ -182,10 +203,5 @@ export const facts: readonly {
     icon: "map-pin",
     value: "Kampala office",
     label: "Yiga Chambers, Old Kampala Road",
-  },
-  {
-    icon: "shield-check",
-    value: "Registered company",
-    label: `Reg. No. ${site.registration.companyNumber} · TIN ${site.registration.tin}`,
   },
 ]

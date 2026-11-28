@@ -2,10 +2,11 @@ import { ClientMarquee } from "~/components/blocks/client-marquee"
 import { FaqList } from "~/components/blocks/faq-list"
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { HomeHero } from "~/components/blocks/home-hero"
+import { HomeAbout } from "~/components/blocks/home-about"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceBento } from "~/components/blocks/service-bento"
 import { WhyMcl } from "~/components/blocks/why-mcl"
-import { clientNames, processTitle } from "~/content/company"
+import { partnerLogos, processTitle } from "~/content/company"
 import {
   homeClients,
   homeCta,
@@ -33,10 +34,12 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <HomeAbout />
       <ClientMarquee
         id="clients-title"
+        eyebrow={homeClients.eyebrow}
         title={homeClients.title}
-        names={clientNames}
+        partners={partnerLogos}
       />
       <ServiceBento
         id="services-title"

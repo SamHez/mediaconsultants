@@ -69,7 +69,7 @@ export const primaryCta: NavLink = {
 
 /** Copy for the header's Services menu. */
 export const servicesMenu = {
-  blurb: "Four practice areas, one accountable team.",
+  blurb: "Media, research, digital and production work.",
   allLabel: "All services",
 } as const
 

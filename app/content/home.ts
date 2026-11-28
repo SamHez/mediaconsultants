@@ -5,7 +5,6 @@
  */
 
 import { clientSectors } from "~/content/company"
-import { pillars } from "~/content/services"
 import { site } from "~/content/site"
 
 export const homeHero = {
@@ -15,31 +14,28 @@ export const homeHero = {
   secondary: { label: "Our services", href: "/services" },
 } as const
 
-/** The three cards under the hero headline. */
-export const homeHeroCards = {
-  photo: {
-    alt: "A speaker at a podium facing a bank of microphones at a press briefing",
-    caption: "Press briefings",
-  },
-  practice: {
-    value: String(pillars.length),
-    label: "practice areas",
-  },
-  media: {
-    label: "Placements in",
-    names: ["New Vision", "Daily Monitor", "The Observer"],
-    note: "and national radio, television and digital news",
-    link: { label: "Media relations", href: "/services/media-relations" },
-  },
+/**
+ * The "who we are" section under the hero. Copy is drawn from the company
+ * profile; the facts beside it come from `facts` in company.ts. The photo is
+ * a strategy session and its alt text says only what is pictured.
+ */
+export const homeAbout = {
+  eyebrow: "Who we are",
+  title: "About Media Consultants",
+  body: "We are a media consultancy and communications firm built on journalism and modern ICT. Our four practice areas cover media relations, research and reputation, digital and branding, and production and events, for institutions and brands across Uganda.",
+  photoAlt:
+    "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
+  link: { label: "More about us", href: "/about" },
 } as const
 
 export const homeClients = {
+  eyebrow: "Our clients",
   title: "Trusted by institutions and brands across Uganda",
 } as const
 
 export const homeServices = {
-  title: "Four practice areas, one accountable team",
-  lead: "From the first research question to the final media placement, the work stays with one team.",
+  title: "Media, research, digital and production",
+  lead: "Use one practice area or combine several. Each starts from a single brief.",
   cardLink: "Explore",
 } as const
 
@@ -108,6 +104,6 @@ export const homeFaq = {
 }
 
 export const homeCta = {
-  title: "Ready to make your message count?",
+  title: "Start with a short brief",
   lead: "Tell us what you want to achieve and we will recommend where to start.",
 } as const
