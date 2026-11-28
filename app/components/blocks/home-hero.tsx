@@ -1,4 +1,5 @@
-import { RiArrowRightLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { Link } from "react-router"
 
 import { Container } from "~/components/layout/container"
@@ -22,8 +23,17 @@ export function HomeHero() {
     <section aria-labelledby="hero-title" className="relative">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 bottom-32 bg-surface-inverse lg:bottom-40"
-      />
+        className="absolute inset-x-0 top-0 bottom-32 overflow-hidden bg-surface-inverse lg:bottom-40"
+      >
+        <img
+          src="/images/hero-ribbons.webp"
+          alt=""
+          width={1752}
+          height={897}
+          decoding="async"
+          className="size-full object-cover object-right"
+        />
+      </div>
       <Container className="relative">
         <div
           data-tone="inverse"
@@ -46,7 +56,7 @@ export function HomeHero() {
               variant="inverse"
             >
               {homeHero.primary.label}
-              <RiArrowRightLine aria-hidden="true" />
+              <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
               href={homeHero.secondary.href}
@@ -107,7 +117,8 @@ export function HomeHero() {
                       className="size-4 text-brand-accent"
                     />
                     <span className="flex-1">{pillar.short}</span>
-                    <RiArrowRightLine
+                    <HugeiconsIcon
+                      icon={ArrowRight02Icon}
                       className="size-4 text-surface-inverse-foreground/50 transition-transform duration-150 group-hover/row:translate-x-0.5 group-hover/row:text-surface-inverse-foreground"
                       aria-hidden="true"
                     />
@@ -137,7 +148,8 @@ export function HomeHero() {
               className="group/link inline-flex w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-primary hover:underline"
             >
               {media.link.label}
-              <RiArrowRightLine
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
                 className="size-4 transition-transform duration-150 group-hover/link:translate-x-0.5"
                 aria-hidden="true"
               />

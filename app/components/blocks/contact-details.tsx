@@ -1,10 +1,11 @@
+import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  RiMailLine,
-  RiMapPinLine,
-  RiPhoneLine,
-  RiTimeLine,
-  RiWhatsappLine,
-} from "@remixicon/react"
+  Call02Icon,
+  Clock01Icon,
+  Location01Icon,
+  Mail01Icon,
+  WhatsappIcon,
+} from "@hugeicons/core-free-icons"
 
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { ContactMethod } from "~/components/shared/contact-method"
@@ -21,31 +22,31 @@ export function ContactDetails() {
       </div>
       <ul className="flex flex-col gap-3">
         <ContactMethod
-          icon={<RiPhoneLine />}
+          icon={<HugeiconsIcon icon={Call02Icon} />}
           label="Phone"
           value={site.phone.display}
           href={`tel:${site.phone.tel}`}
         />
         <ContactMethod
-          icon={<RiWhatsappLine />}
+          icon={<HugeiconsIcon icon={WhatsappIcon} />}
           label="WhatsApp"
           value={site.phone.display}
           href={site.phone.whatsapp}
           external
         />
         <ContactMethod
-          icon={<RiMailLine />}
+          icon={<HugeiconsIcon icon={Mail01Icon} />}
           label="Email"
           value={site.email}
           href={`mailto:${site.email}`}
         />
         <ContactMethod
-          icon={<RiMapPinLine />}
+          icon={<HugeiconsIcon icon={Location01Icon} />}
           label="Head office"
           value={site.address.full}
         />
         <ContactMethod
-          icon={<RiTimeLine />}
+          icon={<HugeiconsIcon icon={Clock01Icon} />}
           label="Opening hours"
           value={
             <span className="flex flex-col">

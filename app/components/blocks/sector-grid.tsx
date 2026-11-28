@@ -1,4 +1,5 @@
-import { RiArrowRightSLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { Section } from "~/components/layout/section"
@@ -58,7 +59,8 @@ export function SectorGrid({
                   const { name, detail } = splitClient(client)
                   return (
                     <li key={client} className="flex items-start gap-2.5">
-                      <RiArrowRightSLine
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
                         className="mt-0.5 size-4 shrink-0 text-brand-accent"
                         aria-hidden="true"
                       />

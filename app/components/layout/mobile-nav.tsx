@@ -1,9 +1,10 @@
+import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  RiCloseLine,
-  RiMenuLine,
-  RiPhoneLine,
-  RiWhatsappLine,
-} from "@remixicon/react"
+  Call02Icon,
+  Cancel01Icon,
+  Menu01Icon,
+  WhatsappIcon,
+} from "@hugeicons/core-free-icons"
 import { useState } from "react"
 import { Link, NavLink, useLocation } from "react-router"
 
@@ -38,7 +39,11 @@ export function MobileNav() {
         render={<Button variant="ghost" size="icon" className="lg:hidden" />}
         aria-label="Open menu"
       >
-        <RiMenuLine className="size-6" aria-hidden="true" />
+        <HugeiconsIcon
+          icon={Menu01Icon}
+          className="size-6"
+          aria-hidden="true"
+        />
       </SheetTrigger>
       <SheetContent
         side="right"
@@ -55,7 +60,11 @@ export function MobileNav() {
             aria-label="Close menu"
             onClick={() => setOpen(false)}
           >
-            <RiCloseLine className="size-6" aria-hidden="true" />
+            <HugeiconsIcon
+              icon={Cancel01Icon}
+              className="size-6"
+              aria-hidden="true"
+            />
           </Button>
         </div>
         <SheetTitle className="sr-only">Menu</SheetTitle>
@@ -100,11 +109,11 @@ export function MobileNav() {
           </ButtonLink>
           <div className="grid grid-cols-2 gap-3">
             <ButtonLink href={`tel:${site.phone.tel}`} variant="outline">
-              <RiPhoneLine aria-hidden="true" />
+              <HugeiconsIcon icon={Call02Icon} aria-hidden="true" />
               Call
             </ButtonLink>
             <ButtonLink href={site.phone.whatsapp} external variant="outline">
-              <RiWhatsappLine aria-hidden="true" />
+              <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
               WhatsApp
             </ButtonLink>
           </div>

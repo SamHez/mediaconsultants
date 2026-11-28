@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "~/lib/utils"
-import { RiArrowDownSLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default"
@@ -26,7 +27,8 @@ function NativeSelect({
         className="h-11 w-full min-w-0 appearance-none rounded-md border border-input bg-background py-2 pr-10 pl-3 text-base transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[size=sm]:h-9"
         {...props}
       />
-      <RiArrowDownSLine
+      <HugeiconsIcon
+        icon={ArrowDown01Icon}
         className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground select-none"
         aria-hidden="true"
         data-slot="native-select-icon"

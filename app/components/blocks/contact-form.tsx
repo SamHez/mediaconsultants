@@ -1,8 +1,9 @@
+import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  RiCheckboxCircleLine,
-  RiErrorWarningLine,
-  RiLoader4Line,
-} from "@remixicon/react"
+  Alert02Icon,
+  CheckmarkCircle02Icon,
+  Loading03Icon,
+} from "@hugeicons/core-free-icons"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
@@ -229,7 +230,7 @@ export function ContactForm({ defaultService = "general" }: ContactFormProps) {
       <div id="contact-status" aria-live="polite">
         {status.state === "sent" ? (
           <Alert variant="success">
-            <RiCheckboxCircleLine aria-hidden="true" />
+            <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden="true" />
             <AlertTitle>Thanks, your enquiry has been sent.</AlertTitle>
             <AlertDescription>
               We will reply to {status.email} as soon as we can.
@@ -238,7 +239,7 @@ export function ContactForm({ defaultService = "general" }: ContactFormProps) {
         ) : null}
         {status.state === "error" ? (
           <Alert variant="destructive">
-            <RiErrorWarningLine aria-hidden="true" />
+            <HugeiconsIcon icon={Alert02Icon} aria-hidden="true" />
             <AlertTitle>Your enquiry could not be sent.</AlertTitle>
             <AlertDescription>
               Check your connection and try again, or WhatsApp us on{" "}
@@ -252,7 +253,11 @@ export function ContactForm({ defaultService = "general" }: ContactFormProps) {
         <Button type="submit" size="lg" disabled={sending}>
           {sending ? (
             <>
-              <RiLoader4Line className="animate-spin" aria-hidden="true" />
+              <HugeiconsIcon
+                icon={Loading03Icon}
+                className="animate-spin"
+                aria-hidden="true"
+              />
               Sending…
             </>
           ) : (

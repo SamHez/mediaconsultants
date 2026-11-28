@@ -1,4 +1,5 @@
-import { RiArrowRightSLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import { Link } from "react-router"
 
 import type { Crumb } from "~/lib/schema"
@@ -29,7 +30,11 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   >
                     {item.name}
                   </Link>
-                  <RiArrowRightSLine className="size-4" aria-hidden="true" />
+                  <HugeiconsIcon
+                    icon={ArrowRight01Icon}
+                    className="size-4"
+                    aria-hidden="true"
+                  />
                 </>
               )}
             </li>

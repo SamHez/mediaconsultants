@@ -1,4 +1,8 @@
-import { RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react"
+import {
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { Link } from "react-router"
 
 import { cn } from "~/lib/utils"
@@ -22,9 +26,9 @@ export function ArrowLink({
     "group/arrow-link inline-flex items-center gap-1.5 rounded-sm font-medium text-primary underline-offset-4 hover:underline",
     className
   )
-  const Icon = external ? RiArrowRightUpLine : RiArrowRightLine
   const icon = (
-    <Icon
+    <HugeiconsIcon
+      icon={external ? ArrowUpRight01Icon : ArrowRight02Icon}
       className="size-4 transition-transform duration-150 group-hover/arrow-link:translate-x-0.5"
       aria-hidden="true"
     />

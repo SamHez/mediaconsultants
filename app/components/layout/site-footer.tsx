@@ -1,9 +1,10 @@
+import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  RiMailLine,
-  RiMapPinLine,
-  RiPhoneLine,
-  RiTimeLine,
-} from "@remixicon/react"
+  Call02Icon,
+  Clock01Icon,
+  Location01Icon,
+  Mail01Icon,
+} from "@hugeicons/core-free-icons"
 import { Link } from "react-router"
 
 import { Container } from "~/components/layout/container"
@@ -68,7 +69,8 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className={`${linkClass} flex gap-3`}
             >
-              <RiMapPinLine
+              <HugeiconsIcon
+                icon={Location01Icon}
                 className="mt-0.5 size-4 shrink-0 text-brand-accent"
                 aria-hidden="true"
               />
@@ -81,7 +83,8 @@ export function SiteFooter() {
               href={`tel:${site.phone.tel}`}
               className={`${linkClass} flex items-center gap-3`}
             >
-              <RiPhoneLine
+              <HugeiconsIcon
+                icon={Call02Icon}
                 className="size-4 shrink-0 text-brand-accent"
                 aria-hidden="true"
               />
@@ -91,14 +94,16 @@ export function SiteFooter() {
               href={`mailto:${site.email}`}
               className={`${linkClass} flex items-center gap-3 break-all`}
             >
-              <RiMailLine
+              <HugeiconsIcon
+                icon={Mail01Icon}
                 className="size-4 shrink-0 text-brand-accent"
                 aria-hidden="true"
               />
               {site.email}
             </a>
             <span className="flex gap-3 text-muted-foreground">
-              <RiTimeLine
+              <HugeiconsIcon
+                icon={Clock01Icon}
                 className="mt-0.5 size-4 shrink-0 text-brand-accent"
                 aria-hidden="true"
               />

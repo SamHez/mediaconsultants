@@ -1,17 +1,18 @@
 import {
-  RiComputerLine,
-  RiMovie2Line,
-  RiNewspaperLine,
-  RiSurveyLine,
-} from "@remixicon/react"
+  Analytics01Icon,
+  ComputerIcon,
+  NewspaperIcon,
+  Video01Icon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import type { PillarIcon as PillarIconName } from "~/content/services"
 
 const icons = {
-  newspaper: RiNewspaperLine,
-  survey: RiSurveyLine,
-  computer: RiComputerLine,
-  movie: RiMovie2Line,
+  newspaper: NewspaperIcon,
+  survey: Analytics01Icon,
+  computer: ComputerIcon,
+  movie: Video01Icon,
 } as const
 
 type PillarIconProps = {
@@ -21,6 +22,11 @@ type PillarIconProps = {
 
 /** The icon for one of the four practice areas. Decorative. */
 export function PillarIcon({ name, className }: PillarIconProps) {
-  const Icon = icons[name]
-  return <Icon className={className} aria-hidden="true" />
+  return (
+    <HugeiconsIcon
+      icon={icons[name]}
+      className={className}
+      aria-hidden="true"
+    />
+  )
 }

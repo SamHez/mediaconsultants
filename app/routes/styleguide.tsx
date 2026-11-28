@@ -1,9 +1,10 @@
 import {
-  RiArrowRightLine,
-  RiBriefcase4Line,
-  RiSearchEyeLine,
-  RiTeamLine,
-} from "@remixicon/react"
+  ArrowRight02Icon,
+  Briefcase01Icon,
+  SearchVisualIcon,
+  UserGroupIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { Section } from "~/components/layout/section"
@@ -89,17 +90,17 @@ const typeScale = [
 
 const features = [
   {
-    icon: RiSearchEyeLine,
+    icon: SearchVisualIcon,
     title: "Strategy backed by research",
     text: "Every plan starts with a situation assessment and audience insight.",
   },
   {
-    icon: RiTeamLine,
+    icon: UserGroupIcon,
     title: "One accountable team",
     text: "Writing, design, film and media buying under one roof.",
   },
   {
-    icon: RiBriefcase4Line,
+    icon: Briefcase01Icon,
     title: "Experience across sectors",
     text: "Defence, education, consumer goods and property.",
   },
@@ -189,7 +190,7 @@ export default function Styleguide() {
         <div className="flex flex-wrap items-center gap-3">
           <ButtonLink href="/contact" size="lg">
             Request a consultation
-            <RiArrowRightLine aria-hidden="true" />
+            <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
           </ButtonLink>
           <ButtonLink href="/services" size="lg" variant="outline">
             Explore our services
@@ -200,7 +201,7 @@ export default function Styleguide() {
           </ButtonLink>
           <ButtonLink href="/contact" variant="link">
             Text link
-            <RiArrowRightLine aria-hidden="true" />
+            <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
           </ButtonLink>
         </div>
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -248,7 +249,8 @@ export default function Styleguide() {
           <ul className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
             {features.map((f) => (
               <li key={f.title} className="flex flex-col gap-3">
-                <f.icon
+                <HugeiconsIcon
+                  icon={f.icon}
                   className="size-6 text-brand-accent"
                   aria-hidden="true"
                 />

@@ -1,4 +1,5 @@
-import { RiCheckLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Tick02Icon } from "@hugeicons/core-free-icons"
 
 import { Section } from "~/components/layout/section"
 import { ArrowLink } from "~/components/shared/arrow-link"
@@ -97,7 +98,8 @@ export function ServiceBento({
                             key={service.name}
                             className="flex items-start gap-2.5"
                           >
-                            <RiCheckLine
+                            <HugeiconsIcon
+                              icon={Tick02Icon}
                               className="mt-0.5 size-4 shrink-0 text-brand-accent"
                               aria-hidden="true"
                             />

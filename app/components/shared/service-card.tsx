@@ -1,4 +1,5 @@
-import { RiArrowRightLine, RiCheckLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight02Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { Link } from "react-router"
 
 import { IconBox } from "~/components/shared/icon-box"
@@ -58,7 +59,8 @@ export function ServiceCard({
           <ul className="flex flex-col gap-2.5 border-t pt-5 text-sm">
             {pillar.services.slice(0, examples).map((service) => (
               <li key={service.name} className="flex items-start gap-2.5">
-                <RiCheckLine
+                <HugeiconsIcon
+                  icon={Tick02Icon}
                   className="mt-0.5 size-4 shrink-0 text-brand-accent"
                   aria-hidden="true"
                 />
@@ -72,7 +74,10 @@ export function ServiceCard({
           className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-primary"
         >
           {linkLabel}
-          <RiArrowRightLine className="size-4 transition-transform duration-150 group-hover/card:translate-x-0.5" />
+          <HugeiconsIcon
+            icon={ArrowRight02Icon}
+            className="size-4 transition-transform duration-150 group-hover/card:translate-x-0.5"
+          />
         </span>
       </div>
     </article>

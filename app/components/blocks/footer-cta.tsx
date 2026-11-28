@@ -1,4 +1,9 @@
-import { RiArrowRightLine, RiPhoneLine, RiWhatsappLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import {
+  ArrowRight02Icon,
+  Call02Icon,
+  WhatsappIcon,
+} from "@hugeicons/core-free-icons"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
@@ -45,7 +50,7 @@ export function FooterCta({
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <ButtonLink href={briefHref} size="lg" variant="inverse">
                 {primaryCta.label}
-                <RiArrowRightLine aria-hidden="true" />
+                <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
               </ButtonLink>
               <ButtonLink
                 href={site.phone.whatsapp}
@@ -53,7 +58,7 @@ export function FooterCta({
                 size="lg"
                 variant="inverse-outline"
               >
-                <RiWhatsappLine aria-hidden="true" />
+                <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
                 {contactPrompts.whatsapp}
               </ButtonLink>
             </div>
@@ -61,7 +66,8 @@ export function FooterCta({
               href={`tel:${site.phone.tel}`}
               className="inline-flex items-center gap-2 rounded-sm text-sm text-surface-inverse-foreground/75 hover:text-surface-inverse-foreground"
             >
-              <RiPhoneLine
+              <HugeiconsIcon
+                icon={Call02Icon}
                 className="size-4 text-brand-accent"
                 aria-hidden="true"
               />

@@ -1,4 +1,5 @@
-import { RiArrowRightLine, RiPhoneLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight02Icon, Call02Icon } from "@hugeicons/core-free-icons"
 import { Link, NavLink, useLocation } from "react-router"
 
 import { Container } from "~/components/layout/container"
@@ -100,7 +101,8 @@ export function SiteHeader() {
                               className="gap-1.5 p-0 font-medium text-primary hover:bg-transparent hover:underline focus:bg-transparent"
                             >
                               {servicesMenu.allLabel}
-                              <RiArrowRightLine
+                              <HugeiconsIcon
+                                icon={ArrowRight02Icon}
                                 className="size-4"
                                 aria-hidden="true"
                               />
@@ -126,7 +128,11 @@ export function SiteHeader() {
               href={`tel:${site.phone.tel}`}
               className="hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground xl:inline-flex"
             >
-              <RiPhoneLine className="size-4" aria-hidden="true" />
+              <HugeiconsIcon
+                icon={Call02Icon}
+                className="size-4"
+                aria-hidden="true"
+              />
               {site.phone.display}
             </a>
             <ButtonLink

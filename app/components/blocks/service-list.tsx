@@ -1,4 +1,5 @@
-import { RiArrowRightLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
@@ -38,7 +39,7 @@ export function ServiceList({
           {action ? (
             <ButtonLink href={action.href} className="mt-2">
               {action.label}
-              <RiArrowRightLine aria-hidden="true" />
+              <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
             </ButtonLink>
           ) : null}
         </div>

@@ -1,4 +1,5 @@
-import { RiImageLine } from "@remixicon/react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Image01Icon } from "@hugeicons/core-free-icons"
 
 import { cn } from "~/lib/utils"
 
@@ -69,7 +70,8 @@ export function ResponsiveImage({
   if (!src) {
     return (
       <div className={cn(frame, "grid place-items-center")} aria-hidden="true">
-        <RiImageLine
+        <HugeiconsIcon
+          icon={Image01Icon}
           className="size-8 text-muted-foreground"
           aria-hidden="true"
         />
