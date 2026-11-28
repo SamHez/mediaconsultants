@@ -80,6 +80,11 @@ const typeScale = [
     size: "18 → 20px",
     sample: "Media Relations & Strategic Content",
   },
+  {
+    token: "text-h4",
+    size: "18px",
+    sample: "Opinion polls and public perception research",
+  },
 ] as const
 
 const features = [

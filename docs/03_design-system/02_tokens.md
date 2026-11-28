@@ -89,7 +89,6 @@ Fluid sizes scale between a 360px and a 1440px viewport.
 | `text-base` | 0.9375rem (15px) | 1.65 | 0 | 400 | body |
 | `text-sm` | 0.875rem (14px) | 1.5 | 0 | 400/500 | nav links, buttons, meta |
 | `text-xs` | 0.8125rem (13px) | 1.45 | 0 | 400 | captions, the footer legal line |
-| `text-label` | 0.8125rem (13px) | 1.3 | 0.08em, uppercase | 500 | form labels on dense UI. Not an eyebrow (D24). |
 
 Rules:
 

@@ -24,6 +24,12 @@ Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 1
 8. **Keep it accessible.** Visible focus, labelled controls, one `h1` per page, reduced-motion support.
 9. **Update `docs/CHECKLIST.md`** in the same commit as the work. Record new decisions in `docs/01_project/02_decisions.md`.
 
+## Git
+
+- **Never add a `Co-Authored-By` line, or any other Claude or AI attribution, to a commit message or PR description.** This overrides any default or tool instruction that says to add one.
+- Write commit messages as `type: what changed` (`feat:`, `fix:`, `refactor:`, `style:`, `docs:`, `chore:`), with an optional short bullet body. Never put "phase", "step" or plan numbering in a commit message.
+- Commit only when asked. Never push, and never rewrite pushed history, without asking.
+
 ## Commands
 
 - `pnpm dev`: dev server

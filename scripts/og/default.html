@@ -4,38 +4,46 @@
 <meta charset="utf-8">
 <title>MCL Open Graph image</title>
 <style>
-  /* Rendered to public/og/default.png at 1200x630 by scripts/make-og.mjs. */
+  /* Rendered to public/og/default.png at 1200x630 by scripts/make-og.mjs.
+     Colours match app/app.css: navy-900 #041A42 and magenta-500 #E3067F. */
   @font-face {
-    font-family: "Host Grotesk";
-    src: url("../../node_modules/@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2") format("woff2");
-    font-weight: 300 800;
+    font-family: "General Sans";
+    src: url("../../app/assets/fonts/general-sans/GeneralSans-Variable.woff2") format("woff2");
+    font-weight: 200 700;
+  }
+  @font-face {
+    font-family: "DM Sans";
+    src: url("../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 1000;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    font-family: "Host Grotesk", system-ui, sans-serif;
-    background: #ffffff;
-    color: #171a24;
+    font-family: "DM Sans", system-ui, sans-serif;
+    background: #041a42;
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 72px 80px;
-    border-left: 24px solid #4462ef;
   }
-  .brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
-  .brand svg { width: 56px; height: 56px; }
-  .eyebrow { font-size: 26px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #4462ef; margin-bottom: 24px; }
-  h1 { font-size: 92px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; max-width: 960px; }
-  .foot { font-size: 28px; color: #585b62; }
+  .logo { height: 64px; width: auto; align-self: flex-start; }
+  .rule { width: 72px; height: 6px; background: #e3067f; margin-bottom: 36px; }
+  h1 {
+    font-family: "General Sans", system-ui, sans-serif;
+    font-size: 88px;
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    max-width: 1040px;
+  }
+  .foot { font-size: 28px; color: rgba(255, 255, 255, 0.75); }
 </style>
 </head>
 <body>
-  <div class="brand">
-    <svg viewBox="0 0 32 32" fill="none"><rect x="2.5" y="4.5" width="27" height="18" rx="3" stroke="#4462EF" stroke-width="2.5"/><path d="M11 28h10" stroke="#4462EF" stroke-width="2.5" stroke-linecap="round"/><path d="M13 9.5l9.5 4.2-4 1.2-1.6 4z" fill="#4462EF" stroke="#4462EF" stroke-width="1.2" stroke-linejoin="round"/></svg>
-    MCL
-  </div>
+  <img class="logo" src="../../public/images/logo/logo-inverse.webp" alt="">
   <div>
-    <p class="eyebrow">Kampala — Media · PR · Digital</p>
+    <div class="rule"></div>
     <h1>Strategic communication. Measurable impact.</h1>
   </div>
   <p class="foot">Media Consultants Limited · mediaconsultants.co.ug</p>

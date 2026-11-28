@@ -21,11 +21,6 @@ export type PageSeo = {
 
 export const DEFAULT_OG_IMAGE = "/og/default.png"
 
-/** Builds the title in the standard "Topic | Company" shape. */
-export function titleFor(topic: string): string {
-  return `${topic} | ${site.name}`
-}
-
 /**
  * One place that produces every tag a page needs for search and sharing:
  * title, description, canonical, Open Graph, Twitter card and JSON-LD.

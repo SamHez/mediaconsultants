@@ -50,7 +50,6 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
 | `ContentIcon` | `name: IconName` | Maps icon names used in `app/content/` (`content/icons.ts`) to Remix line icons, so content stays plain data. | ✅ |
 | `IconBox` | `children`, `tinted?` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. `tinted` fills it with the light section tint (sector cards). Never a tinted circle. | ✅ |
-| `FactList` | `items` | Short true facts with an `IconBox` each (team size, office, registration), between hairlines. | ✅ |
 | `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4`, `cards?` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. `cards` puts each on a `rounded-2xl` card (raised navy inside inverse sections). | ✅ |
 | `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 16:9 photo, pillar icon, title (the whole card links through it), summary, optional example services with magenta checks, link label. `rounded-2xl`. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
@@ -80,6 +79,7 @@ Blocks take content through props, so they're reusable across pages.
 | `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | — | Heading and line, then phone, WhatsApp, email, head office and opening hours as `ContactMethod` rows, and a "Get directions" link to Google Maps. Copy in `content/contact.ts`. | Contact | ✅ |
+| `NotFound` | — | The 404 page: a `subtle` `Section spacing="top"` with one centred `rounded-2xl` card (compass `IconBox`, H1, a line with the phone number, three buttons). Used by the catch-all route (and so by the prerendered `/404`). Copy in `content/utility.ts`. | 404 | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |
 | `InsightsGrid` | Phase 2 | Home, Insights | ⬜ |
 
@@ -91,4 +91,4 @@ Structured data is not a component: `buildMeta()` in `app/lib/seo.ts` emits the 
 
 ## Retired in v2
 
-Deleted in phase 5: `ClientsBySector`, `PurposeStatements` and `ValuesList` (replaced by `SectorGrid` and `FeatureSection`). Deleted in phase 4: `ServiceDirectory` (replaced by `ServiceBento` and `ServiceCardGrid`). Deleted in phase 3: `LedgerStrip` (stats row of numbers that didn't matter to visitors), `IntroStatement`, `ServiceShowcase`, `AdvantagesGrid` and the unused `CheckList`. Deleted in phase 2: `UtilityBar`, `CtaBand`.
+Deleted in phase 7: `FactList` (no page uses it). Deleted in phase 5: `ClientsBySector`, `PurposeStatements` and `ValuesList` (replaced by `SectorGrid` and `FeatureSection`). Deleted in phase 4: `ServiceDirectory` (replaced by `ServiceBento` and `ServiceCardGrid`). Deleted in phase 3: `LedgerStrip` (stats row of numbers that didn't matter to visitors), `IntroStatement`, `ServiceShowcase`, `AdvantagesGrid` and the unused `CheckList`. Deleted in phase 2: `UtilityBar`, `CtaBand`.

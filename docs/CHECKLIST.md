@@ -24,7 +24,14 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Phase 5 review approved by the client
 - [x] Phase 6, Contact, Privacy and 404: Contact form in a card beside `ContactMethod` rows; plain `PageHeader` band for privacy with its title lined up; 404 as a centred card; `Section spacing="top"`; `clearHeader` handle removed (D36); copy in `content/contact.ts` and `content/utility.ts`
 - [x] Phase 6 review approved by the client
-- [ ] Phase 7, clean-up and QA: retired components deleted; Host Grotesk package removed and the OG image redone; contrast, keyboard, reduced motion; Lighthouse; checks at 360, 390, 768, 1024 and 1440 px
+- [x] Phase 7, clean-up and QA (2026-11-28):
+  - Removed: `FactList`, the `titleFor` helper, the `animate-rise`, `container-display` and `text-label` tokens, the Host Grotesk package. OG image redone in the new navy, magenta and General Sans.
+  - Fixed: the 404 page rendered twice at any URL other than `/404` (two 404 routes with different ids, and a param route for services). One catch-all route now serves every missing address; each practice area is an exact route (D38).
+  - Fixed: the pale hero card overflowed at 768 px; the cards now grow with their content.
+  - Automated audit over 11 pages at 360, 390, 768, 1024 and 1440 px: one `h1`, no horizontal overflow, alt text on every image, every link and button named, no duplicate ids, no heading-level jumps, text contrast. Clean. Text over the photo headers measured from pixels: worst case 5.2:1.
+  - Keyboard: the skip link is the first stop and every focus stop on Home, Contact and a service page shows a visible ring. Reduced motion stops the marquee.
+  - Lighthouse (mobile, simulated slow 4G): Accessibility, Best Practices and SEO 100 on Home, About, Contact and a service page. Performance 87 to 90 against the 95 target; LCP 3.6 to 4.1 s against 2.0 s. See "Open" below.
+  - Open: performance. Home loads about 208 KB of compressed JavaScript (React, the router and the menu components) plus 73 KB of fonts before the hero can paint on the simulated slow connection. Reaching 95 needs a decision (see the notes in the Phase 7 report): lazy-load the mobile menu, or accept 90 with real-world load times far below the simulation.
 
 ## Design pass v1 (superseded by v2)
 
@@ -74,7 +81,7 @@ A second pass after the first build was judged too generic. Kept for history.
 - [x] Button `inverse` and `inverse-outline` variants, Alert `success` variant
 - [x] Layout components: Container, Section, SkipLink, Breadcrumbs, SiteHeader, MobileNav, SiteFooter
 - [x] Shared components: Logo, SectionHeading, PageHeader, ArrowLink, ButtonLink, CheckList, ResponsiveImage, Prose, ContactMethod
-- [x] Image pipeline: `pnpm images` converts `assets-src/photos` to one 1440 px WebP each (D18, D25)
+- [x] Image pipeline: `pnpm images` converts `assets-src/photos` to WebP at 640, 960 and 1440 px, plus 2400 px for full-bleed (D18, D25, D37)
 - [ ] A component preview route to review every component in one place. Skipped for launch.
 
 ## Phase 3: Content and layout shell
