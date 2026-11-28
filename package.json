@@ -12,7 +12,8 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build",
     "og": "node scripts/make-og.mjs",
     "preview": "node scripts/preview.mjs",
-    "images": "node scripts/make-images.mjs"
+    "images": "node scripts/make-images.mjs",
+    "publish:site": "node scripts/publish-deploy.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
