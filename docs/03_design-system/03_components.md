@@ -31,9 +31,9 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
 | `Section` | `tone: "default" \| "subtle" \| "inverse" \| "brand"` (`brand` is navy-800, kept until phase 2; `tint` removed, D28), `spacing: "default" \| "compact" \| "none"`, plus `id` and `aria-labelledby` | Vertical rhythm and background for every page section | ✅ |
-| `SiteHeader` | `solid?` | One fixed bar (D30). Transparent with white text and the white logo over photo headers; solid white with navy text after 24px of scroll, while the Services menu is open, or from the top when the route sets `handle.solidHeader`. Links are 14px with a magenta underline on the current page. Services menu: four pillars with icons, a blurb and "All services". Phone number from `xl`, and the main button. | ✅ |
-| `MobileNav` | `inverse?` | Sheet with nav links, the main button, call and WhatsApp. `inverse` makes the trigger white over photos. | ✅ |
-| `SiteFooter` | — | Navy. Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
+| `SiteHeader` | — | The island (D34): a white `rounded-xl` bar with a border and `shadow-overlay`, inset from the window and aligned to the container, fixed over the photo header. Logo, 14px links with a magenta bar under the current page, the Services menu (pillar icons, blurb, "All services") dropping 10px below the bar, phone number from `xl`, and the navy main button. | ✅ |
+| `MobileNav` | — | Sheet with nav links, the main button, call and WhatsApp. Its trigger sits inside the island. | ✅ |
+| `SiteFooter` | — | Light (D35). Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
 | `SkipLink` | — | "Skip to content". The first focusable element on every page. | ✅ |
 | `Breadcrumbs` | `items` | Inner pages. Also feeds the BreadcrumbList JSON-LD. | ✅ |
 
@@ -45,10 +45,14 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
 | `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?` | Top of every inner page. With `photo` it is a full-bleed banner (384px, 448px on `lg`) under the transparent header, with a navy wash and white text bottom-aligned (D26). Without it, a plain header (privacy). | ✅ |
 | `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
-| `CheckList` | `items` | Short trust points, such as those under the hero | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
+| `ContentIcon` | `name: IconName` | Maps icon names used in `app/content/` (`content/icons.ts`) to Remix line icons, so content stays plain data. | ✅ |
+| `IconBox` | `children` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. Never a tinted circle. | ✅ |
+| `FactList` | `items` | Short true facts with an `IconBox` each (team size, office, registration), between hairlines. | ✅ |
+| `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. Adapts to inverse sections. | ✅ |
+| `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 21:9 photo, pillar icon, title (the whole card links through it), summary, example services with magenta checks, link label. `examples={0}` for compact cards. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
 | `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | Phone, email, WhatsApp, address and hours | ✅ |
 
@@ -58,24 +62,24 @@ Blocks take content through props, so they're reusable across pages.
 
 | Block | Contents | Pages | Status |
 |---|---|---|---|
-| `LedgerStrip` | Four true facts as large numerals: team size, practice areas, sectors, registration number | Home | ✅ |
-| `IntroStatement` | One large two-tone statement and a wide photograph | Home | ✅ |
-| `ServiceShowcase` | The four practice areas as large-type rows with a photo that swaps on hover or focus (wide screens) | Home | ✅ |
-| `HomeHero` | Full-bleed photo background with a `surface-inverse` overlay, white display `h1`, lead and two buttons. Pulled up behind the floating header. | Home | ✅ |
-| `MediaNetworkStrip` | "Placements across" plus media-house names or logos | Home, Media Relations | ✅ |
-| `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | Home, About | ✅ |
-| `ServiceDirectory` | The 4 pillars as full-width rows: title, summary, 3 key services, ArrowLink. Directory style, not cards. | Home, Services | ✅ |
+| `HomeHero` | Flux layout (D35): a navy band under the island with the two-line display `h1`, one line and two buttons, then three `rounded-2xl` cards across the band's lower edge: the press photo (LCP) with a caption chip, the practice areas on raised navy, and the media we place with on `surface-accent`. Copy in `content/home.ts`. | Home | ✅ |
+| `ClientMarquee` | `id`, `title`, `names`. A white strip under the home hero: a small label, then client names in the heading face with magenta dots, scrolling slowly. The list renders twice for a seamless loop (the copy is `aria-hidden`), pauses on hover, and stops and wraps under reduced motion. Text only until logos are cleared (Q3, Q4). | Home | ✅ |
+| `ServiceBento` | `id`, `title`, `lead?`, `pillars`, `linkLabel`. Centred heading, then the practice areas as `rounded-2xl` cards: wide, half, half, wide. Wide cards put copy (icon, title, summary, three services, button) beside a photo; half cards put the photo under the copy. | Home | ✅ |
+| `WhyMcl` | Navy proof section (D35): centred heading and lead, the four advantages as raised cards (2×2), then three true figures (13 specialists, Kampala office, 4 sectors) with a photo behind the middle card. No testimonials. | Home | ✅ |
+| `SectorGrid` | `id`, `title`, `lead?`, `link?`, `showMediaNetwork?`, `tone?`. Clients by sector as 4 cards: sector icon, sector name, client names ("Name (detail)" split), one-line scope at the bottom. | Our Work (phase 5) | ✅ |
+| `MediaNetworkStrip` | `bare?`. "Placements across Uganda's leading media" plus media-house names (text only, Q4). `bare` drops its own section so it can sit inside `SectorGrid`. | Our Work, Media Relations | ✅ |
+| `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | About | ✅ |
+| `ServiceDirectory` | v1 rows of the 4 pillars. Replaced on Home by `ServiceBento`; still used on Services and pillar pages until phase 4. | Services | 🗑 phase 4 |
 | `ServiceList` | Every service in a pillar, as name and description pairs in two columns | Service pillar pages | ✅ |
-| `ProcessSteps` | The 4 steps with large pale numerals on a line with dot markers (two columns, then one, on small screens) | Home, Services, About | ✅ |
-| `AdvantagesGrid` | Sticky heading on the left, the 4 points as title and description rows on the right | Home, About | ✅ |
-| `ClientsBySector` | Sector label and client names set large. `tone="inverse"` for the navy band. Splits "Name (detail)" into a name and a detail line. | Home, Our Work | ✅ |
+| `ProcessSteps` | `id`, `title`, `lead?`, `photo?`, `tone?`. Heading, lead and the four steps as a numbered list (number in a small bordered square) beside a tall `rounded-2xl` photo (D35). | Home, Services, About | ✅ |
+| `ClientsBySector` | v1 rows of sector and client names. Replaced by `SectorGrid`; still used on Our Work until phase 5. | Our Work | 🗑 phase 5 |
 | `CaseStudyCard` / `CaseStudyGrid` | Image, sector badge, client, one-line outcome | Home, Our Work, pillar pages (Phase 2) | ⬜ |
 | `ValuesList` | The 4 core values with a one-line meaning each | About | ✅ |
 | `PurposeStatements` | Purpose, vision and mission | About | ✅ |
 | `TeamGrid` | Photo (or initials fallback), name, title | About | ✅ |
 | `CredentialsPanel` | Legal name, registration number, TIN, business classification, team size, capability statement link | About, Contact | ✅ |
-| `FaqList` | Accordion of questions and answers | Service pillar pages | ✅ |
-| `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | The closing contact block on raised navy, sitting on the footer: heading and lead, then three tiles (send a brief, call, WhatsApp) with magenta icons. Tiles are rows on phones. Replaces `CtaBand`. | Every page except Contact | ✅ |
+| `FaqList` | `id`, `faqs`, `title?`, `lead?`, `link?`. Heading, line and link on the left; the accordion on the right. | Home, service pillar pages | ✅ |
+| `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | A ContactMethod list and a link to Google Maps | Contact | ✅ |
 | `TestimonialGrid` | Phase 2 | Home | ⬜ |
@@ -87,6 +91,6 @@ Blocks take content through props, so they're reusable across pages.
 
 Structured data is not a component: `buildMeta()` in `app/lib/seo.ts` emits the JSON-LD for every page, so there is no `JsonLd` component.
 
-## Retired from the home page
+## Retired in v2
 
-`MediaNetworkStrip` and `IntroSplit` are no longer used on Home. `MediaNetworkStrip` still appears on Our Work and Media Relations. `ServiceDirectory` is still used on Services and the pillar pages until those pages get their design pass.
+Deleted in phase 3: `LedgerStrip` (stats row of numbers that didn't matter to visitors), `IntroStatement`, `ServiceShowcase`, `AdvantagesGrid` and the unused `CheckList`. Deleted in phase 2: `UtilityBar`, `CtaBand`.

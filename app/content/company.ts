@@ -1,5 +1,11 @@
 /** About-page and home-page content. Source: MCL Profile-2026 and the Standard Profile. */
 
+import type { IconName } from "~/content/icons"
+import { site } from "~/content/site"
+
+/** Heading for the process section, shared by Home, Services and About. */
+export const processTitle = "Four steps from first brief to measured result"
+
 export const process = [
   {
     title: "Discover and assess",
@@ -23,26 +29,34 @@ export const process = [
   },
 ] as const
 
-export const advantages = [
+export const advantages: readonly {
+  title: string
+  icon: IconName
+  description: string
+}[] = [
   {
     title: "Media and ICT under one roof",
+    icon: "stack",
     description:
-      "Most agencies treat PR and technology separately. We combine experienced journalism and media practice with modern ICT, so campaigns work across print, broadcast and web.",
+      "Journalism and media practice combined with modern ICT, so campaigns work across print, broadcast and web.",
   },
   {
     title: "Strategy backed by research",
+    icon: "search-eye",
     description:
-      "Every plan starts with a situation assessment, public perception data and audience insight, so your message reaches the right people through the right channels.",
+      "Every plan starts with a situation assessment and audience insight, not a guess.",
   },
   {
     title: "Experience across sectors",
+    icon: "briefcase",
     description:
-      "We have worked with defence missions, multi-campus schools, consumer goods makers and property companies, and we understand complex stakeholder environments.",
+      "Defence missions, multi-campus schools, consumer brands and property firms.",
   },
   {
     title: "One accountable team",
+    icon: "team",
     description:
-      "From writing the press release and designing the label to filming the documentary and buying national media space, you deal with one team.",
+      "From the press release to the documentary and the media buy, you deal with one team.",
   },
 ] as const
 
@@ -55,21 +69,29 @@ export const purpose = {
     "To deliver results-oriented public relations, advertising and strategic marketing tailored to our clients' goals, serving as a trusted extension of every organisation we represent.",
 } as const
 
-export const values = [
+export const values: readonly {
+  title: string
+  icon: IconName
+  description: string
+}[] = [
   {
     title: "Respect",
+    icon: "hand-heart",
     description: "We treat every client, audience and partner with dignity.",
   },
   {
     title: "Creativity",
+    icon: "lightbulb",
     description: "We grow through bold ideas and innovation.",
   },
   {
     title: "Integrity",
+    icon: "shield-check",
     description: "We uphold honesty and sound business ethics.",
   },
   {
     title: "Excellence",
+    icon: "award",
     description: "We keep our quality uncompromising in everything we deliver.",
   },
 ] as const
@@ -88,6 +110,7 @@ export const team = [
 export const clientSectors = [
   {
     sector: "Public service and defence",
+    icon: "government",
     clients: [
       "Ministry of Defence (Somalia Mission and UPDF NAADS Task Force)",
     ],
@@ -96,18 +119,21 @@ export const clientSectors = [
   },
   {
     sector: "Consumer goods and manufacturing",
+    icon: "shopping-bag",
     clients: ["Samona Products"],
     scope:
       "Packaging and label design, the Samona Magazine, promotional campaigns and brand visibility.",
   },
   {
     sector: "Real estate and property",
+    icon: "building",
     clients: ["Jomayi Property Consultants"],
     scope:
       "Advertising campaigns, media placement, corporate profiling and market visibility.",
   },
   {
     sector: "Education",
+    icon: "graduation",
     clients: [
       "Naalya Schools (Namugongo, Bweyogerere and Lugazi campuses)",
       "Namirembe Parents Primary School",
@@ -118,6 +144,17 @@ export const clientSectors = [
   },
 ] as const
 
+/** Splits "Naalya Schools (Namugongo, …)" into a name and a detail line. */
+export function splitClient(client: string): { name: string; detail?: string } {
+  const match = client.match(/^(.*?)\s*\((.*)\)$/)
+  return match ? { name: match[1], detail: match[2] } : { name: client }
+}
+
+/** Every client name, without the detail in brackets. */
+export const clientNames: string[] = clientSectors.flatMap((sector) =>
+  sector.clients.map((client) => splitClient(client).name)
+)
+
 export const mediaHouses = [
   "New Vision",
   "Daily Monitor",
@@ -126,3 +163,29 @@ export const mediaHouses = [
   "Television",
   "Digital news",
 ] as const
+
+/**
+ * Short, checkable facts shown beside the "who we are" copy. Every value must
+ * be true; no counters or invented figures.
+ */
+export const facts: readonly {
+  icon: IconName
+  value: string
+  label: string
+}[] = [
+  {
+    icon: "team",
+    value: `${site.registration.teamSize} specialists`,
+    label: "Media, research, creative and ICT",
+  },
+  {
+    icon: "map-pin",
+    value: "Kampala office",
+    label: "Yiga Chambers, Old Kampala Road",
+  },
+  {
+    icon: "shield-check",
+    value: "Registered company",
+    label: `Reg. No. ${site.registration.companyNumber} · TIN ${site.registration.tin}`,
+  },
+]

@@ -19,18 +19,12 @@ import { ButtonLink } from "~/components/shared/button-link"
 import { Logo } from "~/components/shared/logo"
 import { pillars } from "~/content/services"
 import { primaryCta, primaryNav, site } from "~/content/site"
-import { cn } from "~/lib/utils"
 
 const linkClass =
   "flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-muted aria-[current=page]:bg-secondary"
 
-type MobileNavProps = {
-  /** White trigger, for when the header sits over a photo. */
-  inverse?: boolean
-}
-
 /** Full-screen-height side panel navigation for phones and tablets. */
-export function MobileNav({ inverse = false }: MobileNavProps) {
+export function MobileNav() {
   const { pathname } = useLocation()
   // The panel is open only for the page it was opened on, so navigating
   // closes it without an effect.
@@ -41,17 +35,7 @@ export function MobileNav({ inverse = false }: MobileNavProps) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon"
-            className={cn(
-              "lg:hidden",
-              inverse &&
-                "text-surface-inverse-foreground hover:bg-surface-inverse-foreground/10"
-            )}
-          />
-        }
+        render={<Button variant="ghost" size="icon" className="lg:hidden" />}
         aria-label="Open menu"
       >
         <RiMenuLine className="size-6" aria-hidden="true" />

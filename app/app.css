@@ -74,6 +74,16 @@
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-rise: rise 450ms var(--ease-out) both;
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -147,6 +157,8 @@
   --surface-subtle: var(--navy-50);
   --surface-inverse: var(--navy-900);
   --surface-inverse-raised: var(--navy-800);
+  /* Pale magenta: the one accent card on Home (D35). */
+  --surface-accent: var(--magenta-50);
   --surface-inverse-foreground: oklch(1 0 0);
 
   --radius: 0.5rem;
@@ -187,6 +199,7 @@
   --color-surface-subtle: var(--surface-subtle);
   --color-surface-inverse: var(--surface-inverse);
   --color-surface-inverse-raised: var(--surface-inverse-raised);
+  --color-surface-accent: var(--surface-accent);
   --color-surface-inverse-foreground: var(--surface-inverse-foreground);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -200,6 +213,24 @@
   object-position: 35% 50%;
 }
 
+/* Fades a scrolling strip out at both edges. */
+@utility marquee-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Lets a reader stop a scrolling strip by pointing at it. */
+@utility pause-on-hover {
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
 /* ---------- Base layer ---------- */
 @layer base {
   * {
@@ -208,7 +239,7 @@
 
   html {
     @apply font-sans antialiased;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 7rem;
   }
 
   body {

@@ -4,7 +4,7 @@ import { site } from "~/content/site"
 import type { RouteHandle } from "~/lib/route-handle"
 import { buildMeta } from "~/lib/seo"
 
-export const handle: RouteHandle = { solidHeader: true }
+export const handle: RouteHandle = { clearHeader: true }
 
 export function meta() {
   return buildMeta({

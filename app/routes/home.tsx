@@ -1,13 +1,21 @@
-import { AdvantagesGrid } from "~/components/blocks/advantages-grid"
-import { ClientsBySector } from "~/components/blocks/clients-by-sector"
+import { ClientMarquee } from "~/components/blocks/client-marquee"
+import { FaqList } from "~/components/blocks/faq-list"
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { HomeHero } from "~/components/blocks/home-hero"
-import { IntroStatement } from "~/components/blocks/intro-statement"
-import { LedgerStrip } from "~/components/blocks/ledger-strip"
 import { ProcessSteps } from "~/components/blocks/process-steps"
-import { ServiceShowcase } from "~/components/blocks/service-showcase"
+import { ServiceBento } from "~/components/blocks/service-bento"
+import { WhyMcl } from "~/components/blocks/why-mcl"
+import { clientNames, processTitle } from "~/content/company"
+import {
+  homeClients,
+  homeCta,
+  homeFaq,
+  homeProcess,
+  homeServices,
+} from "~/content/home"
+import { photos } from "~/content/images"
 import { pillars } from "~/content/services"
-import { localBusinessSchema } from "~/lib/schema"
+import { faqSchema, localBusinessSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 export function meta() {
@@ -16,29 +24,42 @@ export function meta() {
     description:
       "Kampala-based PR, media buying, research and digital agency. We help government institutions, schools and brands across Uganda get seen and trusted.",
     path: "/",
-    jsonLd: [localBusinessSchema()],
+    jsonLd: [localBusinessSchema(), faqSchema([...homeFaq.items])],
   })
 }
 
+/** Home, laid out after the Flux reference (D35) in MCL's colours and type. */
 export default function Home() {
   return (
     <>
       <HomeHero />
-      <LedgerStrip />
-      <IntroStatement />
-      <ServiceShowcase id="services-title" pillars={pillars} />
-      <ProcessSteps id="process-title" />
-      <ClientsBySector
+      <ClientMarquee
         id="clients-title"
-        tone="inverse"
-        title="Trusted by institutions and brands across Uganda"
+        title={homeClients.title}
+        names={clientNames}
       />
-      <AdvantagesGrid id="advantages-title" />
-      <FooterCta
-        id="cta-title"
-        title="Ready to make your message count?"
-        lead="Partner with Media Consultants Limited for public relations, media campaigns, research and digital work built around your goals."
+      <ServiceBento
+        id="services-title"
+        title={homeServices.title}
+        lead={homeServices.lead}
+        pillars={pillars}
+        linkLabel={homeServices.cardLink}
       />
+      <ProcessSteps
+        id="process-title"
+        title={processTitle}
+        lead={homeProcess.lead}
+        photo={{ ...photos.strategySession, alt: homeProcess.photoAlt }}
+      />
+      <WhyMcl id="why-title" />
+      <FaqList
+        id="faq-title"
+        faqs={homeFaq.items}
+        title={homeFaq.title}
+        lead={homeFaq.lead}
+        link={homeFaq.link}
+      />
+      <FooterCta id="cta-title" title={homeCta.title} lead={homeCta.lead} />
     </>
   )
 }

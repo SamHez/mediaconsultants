@@ -10,6 +10,7 @@ import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { headerPhoto, photos } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
+import { processTitle } from "~/content/company"
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -59,7 +60,7 @@ export default function About() {
       <PurposeStatements id="purpose-title" />
       <ValuesList id="values-title" />
       <TeamGrid id="team-title" />
-      <ProcessSteps id="process-title" />
+      <ProcessSteps id="process-title" title={processTitle} />
       <CredentialsPanel id="credentials-title" tone="subtle" />
       <FooterCta
         id="cta-title"

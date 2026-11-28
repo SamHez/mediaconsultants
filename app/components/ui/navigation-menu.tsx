@@ -116,7 +116,7 @@ function NavigationMenuPositioner({
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-b-md border border-t-0 bg-popover text-popover-foreground shadow-overlay transition-[opacity,width,height] duration-200 outline-none data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0">
+        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border bg-popover text-popover-foreground shadow-overlay transition-[opacity,width,height] duration-200 outline-none data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>

@@ -6,6 +6,7 @@ import { headerPhoto } from "~/content/images"
 import { pillars } from "~/content/services"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
+import { processTitle } from "~/content/company"
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -36,7 +37,7 @@ export default function Services() {
         title="Choose a practice area"
         pillars={pillars}
       />
-      <ProcessSteps id="process-title" />
+      <ProcessSteps id="process-title" title={processTitle} />
       <FooterCta
         id="cta-title"
         title="Not sure where to start?"

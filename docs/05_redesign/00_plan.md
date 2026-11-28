@@ -95,6 +95,8 @@ Proposed scale (mobile → desktop). Phase 1 tests it on a specimen page before 
 
 ## 5. Site shell
 
+> **Revised 2026-11-27 (D34):** after review the header became a white island (rounded rectangle, always solid), the home hero a ~600px band without the practice-area bar, and a client marquee sits under it. The notes below are the first plan and are kept for history.
+
 ### Header (replaces the utility bar and the island)
 
 - **One bar.** The utility bar goes. The phone number moves into the header (desktop, beside the button) and stays in the footer and the mobile menu.

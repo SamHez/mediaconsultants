@@ -12,7 +12,8 @@ We borrow structure and principles, never layouts, copy or assets.
 
 | From | We take | We leave |
 |---|---|---|
-| **Konkrid** (UiCore template) | A full-bleed photo hero with a clean header over it. Image-led sections alternating with plain ones. Inner pages that open on a photo header. A strong closing contact block. | Its stats counters, video lightboxes, news and history sections, and anything we have no true content for. |
+| **Flux** (UiCore template), the main layout reference since D35 | The home structure: a dark hero band with three cards across its edge, a centred heading over a card grid, numbered steps beside a photo, a dark proof section, an FAQ split, a rounded call-to-action panel, a light footer. Large card radii. | Its colours and fonts, the charts and dashboards, testimonials and big numbers we can't back up, the email capture. |
+| **Konkrid** (UiCore template), header only | A full-bleed photo hero with a clean header over it. Image-led sections alternating with plain ones. Inner pages that open on a photo header. A strong closing contact block. | Its stats counters, video lightboxes, news and history sections, and anything we have no true content for. |
 | **eabbafrica.com** | A corporate voice, fluid type, tight tracking on large headings, small radii. | Its palette and entrance animations. |
 
 ## Visual rules
@@ -21,11 +22,11 @@ We borrow structure and principles, never layouts, copy or assets.
 2. **Magenta is a signature.** `brand-accent` appears in small doses: the active nav underline, a short rule, icons on navy. Never a large fill, a button or body text.
 3. **Small text, clear headings.** Body text is 15px and nav 14px. Hierarchy comes from the gap between body and heading sizes, not from colour.
 4. **Neighbouring sections never share a pattern.** Alternate split layouts, card grids, a dark band and numbered steps. Grounds alternate between white, `surface-subtle` and navy.
-5. **Cards with icons where items are parallel and scannable**: services, sectors, values, the services inside a pillar. Cards use a hairline border and an 8px radius, with no shadows. The icon sits in a small bordered square or stands alone; it is never in a tinted circle.
+5. **Cards with icons where items are parallel and scannable**: services, sectors, values, the services inside a pillar. Cards use a hairline border and `rounded-2xl` (16px), panels `rounded-3xl`; no shadows (D35). The icon sits in a small bordered square or stands alone; it is never in a tinted circle.
 6. **Icons from Remix (line), with meaning.** Each icon names its item (a newspaper for media relations, a survey sheet for research). No decorative icons.
 7. **Numbers only for sequences.** The four-step process is numbered. Nothing else is.
-8. **Little motion.** Hover and focus states, plus the header's change from transparent to solid on scroll. No entrance animations, parallax or counters.
-9. **A real grid.** Everything aligns to the container and a 12-column grid. Text is left-aligned.
+8. **Little motion.** Hover and focus states, and the slow client marquee under the home hero (it pauses on hover and stops under reduced motion). No entrance animations, parallax or counters.
+9. **A real grid.** Everything aligns to the container and a 12-column grid. Body text is left-aligned; a section heading and its one-line lead may be centred above a card grid (D35).
 10. **Less copy.** Each section says one thing in a heading and at most two sentences. Detail lives on the inner pages.
 
 ## Photography

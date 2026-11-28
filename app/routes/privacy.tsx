@@ -6,7 +6,7 @@ import type { RouteHandle } from "~/lib/route-handle"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
-export const handle: RouteHandle = { solidHeader: true }
+export const handle: RouteHandle = { clearHeader: true }
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },

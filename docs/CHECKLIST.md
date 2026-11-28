@@ -13,7 +13,11 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Phase 1 review approved by the client
 - [x] Phase 2, shell: single fixed header, transparent then solid (D30); Services menu with icons; mobile nav; `FooterCta` replaces `CtaBand`; footer rebuilt with icons; `PageHeader` taller, bottom-aligned and under the bar; utility bar, pill shape and `brand` tone removed; `handle.solidHeader` for privacy and 404 (D33)
 - [x] Phase 2 review approved by the client
-- [ ] Phase 3, home: hero with `ServiceQuickLinks`, who we are, `ServiceCard` grid, why MCL navy band, process, sectors and media network
+- [x] Phase 3, home: hero with `ServiceQuickLinks`; who we are with `FactList`; `ServiceGrid` of `ServiceCard`s; `WhyMcl` navy band with `FeatureGrid`; process as cards; `SectorGrid` with the media network; `FooterCta`. Home copy moved to `content/home.ts`; `IconBox` and `ContentIcon` added; advantages shortened to one sentence; four retired blocks deleted
+- [x] Phase 3 revision after review (D34): island header; ~600px hero with headline, one line and two buttons; practice-area bar removed; `ClientMarquee` under the hero; sector cards moved off Home
+- [x] Home rebuilt on the Flux layout (D35): navy hero with three cards, marquee, `ServiceBento`, steps beside a photo, navy proof section, FAQ, rounded CTA panel, light footer
+- [ ] Client approves the five home FAQ answers (drafts in `content/home.ts`)
+- [ ] Phase 3 review approved by the client
 - [ ] Phase 4, services: index and the pillar template
 - [ ] Phase 5, About and Our work
 - [ ] Phase 6, Contact, Privacy and 404

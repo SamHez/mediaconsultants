@@ -60,7 +60,8 @@ Magenta is never a large fill, a button or body text. On navy it passes 3:1 and 
 | `muted` / `muted-foreground` | neutral-50 / neutral-600 | quiet fills, secondary text |
 | `surface-subtle` | navy-50 | the one light section ground |
 | `surface-inverse` / `surface-inverse-foreground` | navy-900 / white | hero overlay, dark bands, footer |
-| `surface-inverse-raised` | navy-800 | the contact block above the footer |
+| `surface-inverse-raised` | navy-800 | raised cards inside navy sections |
+| `surface-accent` | magenta-50 | the one pale accent card in the home hero (D35) |
 | `border` | neutral-200 | dividers, card outlines |
 | `input` | neutral-450 | form-control borders |
 | `ring` | navy-500 (white on `inverse` and `brand` grounds) | focus ring |
@@ -112,7 +113,7 @@ Rules:
 
 ## Radius
 
-`--radius: 0.5rem`: `rounded-sm` 4.8px, `rounded-md` 6.4px (buttons, inputs), `rounded-lg` 8px (cards, images) and `rounded-xl` 11.2px (sheets, dialogs). No pills except badges. The island header and the button `shape="pill"` variant were removed (D30).
+`--radius: 0.5rem`: `rounded-sm` 4.8px, `rounded-md` 6.4px (buttons, inputs), `rounded-lg` 8px (cards, images) and `rounded-xl` 11.2px (sheets, dialogs). No pills except badges. The island header uses `rounded-xl` (D34); the button `shape="pill"` variant is gone. Cards use Tailwind's `rounded-2xl` (16px) and the call-to-action panel `rounded-3xl` (24px), after Flux (D35).
 
 ## Elevation
 
@@ -125,7 +126,8 @@ Rules:
 
 | Token | Value |
 |---|---|
-| fast | 150ms (hover, colour, the header's transparent-to-solid change) |
+| fast | 150ms (hover, colour) |
+| `animate-marquee` | 48s linear, infinite: the home client strip. `marquee-fade` masks its edges; `pause-on-hover` stops it. Off under reduced motion. |
 | base | 250ms (menus, accordions) |
 | `--ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` |
 
