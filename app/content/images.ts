@@ -1,14 +1,24 @@
 /**
  * Photographs used on the site. Files are generated from assets-src/photos by
- * `pnpm images` and live in public/images, one WebP (1440 px wide) each.
+ * `pnpm images` and live in public/images as WebP at 640, 960 and 1440 px wide
+ * (plus 2400 px for full-bleed backgrounds), served to the browser as a srcset.
  * Sources are in assets-src/photos/CREDITS.md.
  *
  * Alt text describes what is pictured and never claims it is MCL's team
  * (open question Q9).
  */
 
+const widths = [640, 960, 1440]
+/** Photos that also have a larger file for full-bleed use. Keep in step with scripts/make-images.mjs. */
+const wideVariants: Record<string, number[]> = { "press-conference": [2400] }
+
+/** `src` is the 1440 px file; `srcSet` lets phones pick a smaller one. */
 function photo(name: string) {
-  return { src: `/images/${name}.webp` }
+  const all = [...widths, ...(wideVariants[name] ?? [])]
+  return {
+    src: `/images/${name}-1440.webp`,
+    srcSet: all.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", "),
+  }
 }
 
 export const photos = {

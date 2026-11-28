@@ -1,25 +1,29 @@
-// Converts every photo in assets-src/photos to WebP (1440 px wide) in
-// public/images, one file per photo. Run: pnpm images
+// Converts every photo in assets-src/photos to WebP in public/images, at
+// several widths so phones download far fewer pixels than desktops:
+//   <name>-640.webp, <name>-960.webp, <name>-1440.webp
+// plus <name>-2400.webp for the photos used as full-bleed backgrounds.
+// app/content/images.ts turns these into a srcset. Run: pnpm images
 // Commit the output so builds and CI never need sharp or the originals.
 //
 // Add a photo: drop a JPEG (about 1600px wide) in assets-src/photos, run this
 // script, add a line to app/content/images.ts and a row to
 // assets-src/photos/CREDITS.md.
 
-import { mkdirSync, readdirSync } from "node:fs"
+import { mkdirSync, readdirSync, readFileSync, unlinkSync } from "node:fs"
 import { basename, extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
 import sharp from "sharp"
 
-const width = 1440
+const widths = [640, 960, 1440]
 const sourceDir = fileURLToPath(
   new URL("../assets-src/photos", import.meta.url)
 )
 const outDir = fileURLToPath(new URL("../public/images", import.meta.url))
 
-// Full-bleed backgrounds need more pixels than a 1440 px column image.
-const widthOverrides = { "press-conference": 2400 }
+// Full-bleed backgrounds need more pixels than a column image. Keep this in
+// step with `wideVariants` in app/content/images.ts.
+const extraWidths = { "press-conference": [2400] }
 
 mkdirSync(outDir, { recursive: true })
 
@@ -29,14 +33,25 @@ const files = readdirSync(sourceDir).filter((f) =>
 
 for (const file of files) {
   const name = basename(file, extname(file))
-  const input = sharp(`${sourceDir}/${file}`).rotate()
-  const { width: sourceWidth = 0 } = await input.metadata()
-  // Never upscale a source smaller than the target width.
-  const info = await input
-    .resize({ width: Math.min(widthOverrides[name] ?? width, sourceWidth) })
-    .webp({ quality: 76, effort: 5 })
-    .toFile(`${outDir}/${name}.webp`)
-  console.log(
-    `${name}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`
-  )
+  const source = readFileSync(`${sourceDir}/${file}`)
+  const { width: sourceWidth = 0 } = await sharp(source).metadata()
+  const wanted = [...widths, ...(extraWidths[name] ?? [])]
+  for (const width of wanted) {
+    // Never upscale a source smaller than the target width.
+    if (width > sourceWidth && width !== widths.at(-1)) continue
+    const info = await sharp(source)
+      .rotate()
+      .resize({ width: Math.min(width, sourceWidth) })
+      .webp({ quality: 76, effort: 5 })
+      .toFile(`${outDir}/${name}-${width}.webp`)
+    console.log(
+      `${name}-${width}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`
+    )
+  }
+  // The single-width file from the earlier pipeline is replaced by the set.
+  try {
+    unlinkSync(`${outDir}/${name}.webp`)
+  } catch {
+    // already gone
+  }
 }

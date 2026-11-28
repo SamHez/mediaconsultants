@@ -14,7 +14,11 @@ type PageHeaderProps = {
    * Leave it out for plain pages such as the privacy policy: the header is
    * then a light band that also starts behind the floating header.
    */
-  photo?: { src: string; focus?: "center" | "top" | "left" | "right" }
+  photo?: {
+    src: string
+    srcSet?: string
+    focus?: "center" | "top" | "left" | "right"
+  }
   /** Buttons or links under the lead. */
   actions?: React.ReactNode
   /** Narrow container, to line up with a prose page below. Plain headers only. */
@@ -68,6 +72,10 @@ export function PageHeader({
       <div className="absolute inset-0">
         <ResponsiveImage
           src={photo.src}
+          srcSet={photo.srcSet}
+          // A wide photo cropped to a short band is scaled up to fill it, so on
+          // phones the image is shown much wider than the screen.
+          sizes="(min-width: 768px) 100vw, 180vw"
           alt=""
           ratio="fill"
           square
@@ -79,7 +87,7 @@ export function PageHeader({
       {/* An even navy wash, slightly heavier on the left where the text sits. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-surface-inverse/75 lg:bg-transparent lg:bg-linear-to-r lg:from-surface-inverse/85 lg:to-surface-inverse/55"
+        className="absolute inset-0 bg-surface-inverse/75 lg:bg-transparent lg:bg-linear-to-r lg:from-surface-inverse/85 lg:to-surface-inverse/65"
       />
       <Container className="relative pt-28 pb-12 sm:pb-14 lg:pt-36 lg:pb-16">
         {content}

@@ -60,16 +60,19 @@ export function HomeHero() {
 
         <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {/* Photo card. The press briefing is the page's largest paint. */}
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-surface-inverse-raised md:aspect-auto md:h-80 lg:h-96">
-            <ResponsiveImage
-              {...photos.pressConference}
-              alt={photo.alt}
-              ratio="fill"
-              square
-              focus="right"
-              priority
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-surface-inverse-raised md:aspect-auto md:min-h-80 lg:min-h-96">
+            <div className="absolute inset-0">
+              <ResponsiveImage
+                {...photos.pressConference}
+                alt={photo.alt}
+                ratio="fill"
+                square
+                focus="right"
+                priority
+                // A wide photo cropped to a card shows far wider than the card.
+                sizes="(min-width: 1024px) 910px, (min-width: 768px) 760px, 640px"
+              />
+            </div>
             <p className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-lg bg-background px-3 py-2 text-sm font-medium text-foreground">
               <PillarIcon
                 name="newspaper"
@@ -82,7 +85,7 @@ export function HomeHero() {
           {/* Practice areas on raised navy. */}
           <div
             data-tone="inverse"
-            className="group/section flex flex-col justify-between gap-8 rounded-2xl bg-surface-inverse-raised p-7 text-surface-inverse-foreground md:h-80 lg:h-96 lg:p-8"
+            className="group/section flex flex-col justify-between gap-8 rounded-2xl bg-surface-inverse-raised p-7 text-surface-inverse-foreground md:min-h-80 lg:min-h-96 lg:p-8"
           >
             <p className="flex items-baseline gap-3">
               <span className="font-heading text-display">
@@ -115,14 +118,14 @@ export function HomeHero() {
           </div>
 
           {/* Where the work appears, on the pale accent. */}
-          <div className="flex flex-col justify-between gap-8 rounded-2xl bg-surface-accent p-7 text-foreground md:h-80 lg:h-96 lg:p-8">
+          <div className="flex flex-col justify-between gap-8 rounded-2xl bg-surface-accent p-7 text-foreground md:min-h-80 lg:min-h-96 lg:p-8">
             <span
               aria-hidden="true"
               className="h-1 w-12 rounded-full bg-brand-accent"
             />
             <div className="flex flex-col gap-3">
               <p className="text-sm text-muted-foreground">{media.label}</p>
-              <ul className="flex flex-col gap-1 font-heading text-h2">
+              <ul className="flex flex-col gap-1 font-heading text-h3 lg:text-h2">
                 {media.names.map((name) => (
                   <li key={name}>{name}</li>
                 ))}

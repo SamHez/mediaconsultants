@@ -131,7 +131,7 @@ export function ServiceBento({
                     ratio={wide ? "fill" : "16/9"}
                     square={wide}
                     className={wide ? undefined : "rounded-xl"}
-                    sizes="(min-width: 1024px) 600px, 100vw"
+                    sizes="(min-width: 1024px) 700px, 100vw"
                   />
                 </div>
               </article>

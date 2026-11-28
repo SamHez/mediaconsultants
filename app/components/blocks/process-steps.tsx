@@ -7,7 +7,7 @@ type ProcessStepsProps = {
   id: string
   title: string
   lead?: string
-  photo?: { src: string; alt: string }
+  photo?: { src: string; srcSet?: string; alt: string }
   tone?: "default" | "subtle"
 }
 
@@ -62,6 +62,7 @@ export function ProcessSteps({
         </div>
         <ResponsiveImage
           src={photo.src}
+          srcSet={photo.srcSet}
           alt={photo.alt}
           ratio="4/5"
           focus="left"

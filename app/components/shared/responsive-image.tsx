@@ -56,7 +56,7 @@ export function ResponsiveImage({
   const sizesHint =
     sizes ??
     (ratio === "4/5"
-      ? "(min-width: 1024px) 60vw, 130vw"
+      ? "(min-width: 1024px) 1200px, 220vw"
       : "(min-width: 1024px) 40vw, 100vw")
 
   const frame = cn(
