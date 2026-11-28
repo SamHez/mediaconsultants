@@ -53,7 +53,7 @@ Reject any design or code review that includes:
 ## Writing
 
 - **Plain and specific.** "We place adverts in New Vision, Daily Monitor and The Observer" beats "We amplify your brand across leading platforms".
-- **Sentence case** for headings and buttons: "Request a consultation", not "Request A Consultation".
+- **Sentence case** for headings and buttons: "Request a consultation", not "Request A Consultation". One exception, by client request: the sector titles on the Our work cards are set in capitals ("REAL ESTATE AND PROPERTY"). The content keeps them in title case; the capitals come from CSS.
 - **British spelling,** to match the client's documents: organisation, programme, colour.
 - **Buttons say what happens:** "Send enquiry", "Download capability statement", "Chat on WhatsApp".
 - **Short paragraphs,** around 65 characters per line at most.

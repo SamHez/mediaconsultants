@@ -50,6 +50,11 @@
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 500;
+  /* Card and list titles that should sit a step below h3. */
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 500;
   --text-lead: clamp(1rem, 0.979rem + 0.093vw, 1.0625rem);
   --text-lead--line-height: 1.6;
   /* Body is 15px: DM Sans has a large x-height and reads big at 16px. */
@@ -259,7 +264,8 @@
   .text-display,
   .text-h1,
   .text-h2,
-  .text-h3 {
+  .text-h3,
+  .text-h4 {
     font-family: var(--font-heading);
   }
 

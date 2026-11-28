@@ -1,16 +1,16 @@
 import { CredentialsPanel } from "~/components/blocks/credentials-panel"
+import { FeatureSection } from "~/components/blocks/feature-section"
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { IntroSplit } from "~/components/blocks/intro-split"
 import { ProcessSteps } from "~/components/blocks/process-steps"
-import { PurposeStatements } from "~/components/blocks/purpose-statements"
 import { TeamGrid } from "~/components/blocks/team-grid"
-import { ValuesList } from "~/components/blocks/values-list"
 import { PageHeader } from "~/components/shared/page-header"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
+import { aboutPage } from "~/content/about"
+import { processTitle, team, values } from "~/content/company"
 import { headerPhoto, photos } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
-import { processTitle } from "~/content/company"
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -27,45 +27,67 @@ export function meta() {
   })
 }
 
+/** About, laid out after the Flux reference (D35). Copy in content/about.ts. */
 export default function About() {
   return (
     <>
       <PageHeader
         breadcrumbs={crumbs}
         photo={headerPhoto("about")}
-        title="A strategic extension of your communications team"
-        lead="Media Consultants Limited is a full-service media consultancy and strategic communications firm in Kampala, built on journalism and modern information and communication technology."
+        title={aboutPage.header.title}
+        lead={aboutPage.header.lead}
       />
       <IntroSplit
         id="overview-title"
-        title="Every campaign starts with evidence"
+        title={aboutPage.overview.title}
         media={
           <ResponsiveImage
             {...photos.researchTeam}
-            alt="Three colleagues going through printed charts and a laptop at a meeting table"
+            alt={aboutPage.overview.photoAlt}
             ratio="4/5"
             focus="left"
+            className="rounded-2xl"
           />
         }
       >
-        <p>
-          We begin with a situation assessment, audience analysis and clear
-          business objectives. Whether we are managing an institution&rsquo;s
-          reputation, buying space across Uganda&rsquo;s leading print and
-          broadcast networks or building a digital platform, we aim for
-          communication that moves audiences and produces results you can
-          verify.
-        </p>
+        <p className="text-lead">{aboutPage.overview.body}</p>
       </IntroSplit>
-      <PurposeStatements id="purpose-title" />
-      <ValuesList id="values-title" />
-      <TeamGrid id="team-title" />
-      <ProcessSteps id="process-title" title={processTitle} />
-      <CredentialsPanel id="credentials-title" tone="subtle" />
+      <FeatureSection
+        id="purpose-title"
+        title={aboutPage.purpose.title}
+        items={aboutPage.purpose.items}
+        columns={3}
+        tone="subtle"
+      />
+      <FeatureSection
+        id="values-title"
+        title={aboutPage.values.title}
+        lead={aboutPage.values.lead}
+        items={values}
+        columns={4}
+        tone="inverse"
+      />
+      <TeamGrid
+        id="team-title"
+        title={aboutPage.team.title}
+        lead={aboutPage.team.lead}
+        people={team}
+      />
+      <ProcessSteps
+        id="process-title"
+        title={processTitle}
+        lead={aboutPage.processLead}
+        photo={{
+          ...photos.strategySession,
+          alt: "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
+        }}
+        tone="subtle"
+      />
+      <CredentialsPanel id="credentials-title" />
       <FooterCta
         id="cta-title"
-        title="Work with a team that answers for results"
-        lead="Tell us what you want to achieve and we will recommend where to start."
+        title={aboutPage.cta.title}
+        lead={aboutPage.cta.lead}
       />
     </>
   )

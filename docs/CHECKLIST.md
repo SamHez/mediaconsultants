@@ -20,7 +20,8 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Phase 3 review approved by the client
 - [x] Phase 4, services (Flux layout, D35): Services index with `ServiceBento` `layout="stack"`; pillar template with `ServiceList` cards, FAQ split and `ServiceCardGrid`; page copy moved to `content/services.ts`; `ServiceDirectory` deleted
 - [x] Phase 4 review approved by the client
-- [ ] Phase 5, About and Our work
+- [x] Phase 5, About and Our work (Flux layout, D35): About with `FeatureSection` for purpose and values, `TeamGrid` cards without photo boxes (D31), the credentials card and the shared steps; Our work with `SectorGrid` cards; page copy in `content/about.ts`; `FeatureGrid` gains `cards` and is reused by `WhyMcl`; `ClientsBySector`, `PurposeStatements` and `ValuesList` deleted
+- [x] Phase 5 review approved by the client
 - [ ] Phase 6, Contact, Privacy and 404
 - [ ] Phase 7, clean-up and QA: retired components deleted; Host Grotesk package removed and the OG image redone; contrast, keyboard, reduced motion; Lighthouse; checks at 360, 390, 768, 1024 and 1440 px
 

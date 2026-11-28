@@ -84,6 +84,7 @@ Fluid sizes scale between a 360px and a 1440px viewport.
 | `text-h1` | `clamp(2rem, 1.667rem + 1.481vw, 3rem)` (32→48px) | 1.08 | −0.025em | 500 | inner page `h1` |
 | `text-h2` | `clamp(1.625rem, 1.417rem + 0.926vw, 2.25rem)` (26→36px) | 1.12 | −0.02em | 500 | section headings |
 | `text-h3` | `clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem)` (18→20px) | 1.3 | −0.01em | 500 | card and item titles |
+| `text-h4` | `1.125rem` (18px) | 1.35 | −0.01em | 500 | card and list titles one step below h3 (sector cards, process steps, service cards) |
 | `text-lead` | `clamp(1rem, 0.979rem + 0.093vw, 1.0625rem)` (16→17px) | 1.6 | 0 | 400 | one intro paragraph per section, at most |
 | `text-base` | 0.9375rem (15px) | 1.65 | 0 | 400 | body |
 | `text-sm` | 0.875rem (14px) | 1.5 | 0 | 400/500 | nav links, buttons, meta |

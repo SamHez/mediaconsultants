@@ -49,9 +49,9 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
 | `ContentIcon` | `name: IconName` | Maps icon names used in `app/content/` (`content/icons.ts`) to Remix line icons, so content stays plain data. | ✅ |
-| `IconBox` | `children` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. Never a tinted circle. | ✅ |
+| `IconBox` | `children`, `tinted?` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. `tinted` fills it with the light section tint (sector cards). Never a tinted circle. | ✅ |
 | `FactList` | `items` | Short true facts with an `IconBox` each (team size, office, registration), between hairlines. | ✅ |
-| `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. Adapts to inverse sections. | ✅ |
+| `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4`, `cards?` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. `cards` puts each on a `rounded-2xl` card (raised navy inside inverse sections). | ✅ |
 | `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 16:9 photo, pillar icon, title (the whole card links through it), summary, optional example services with magenta checks, link label. `rounded-2xl`. | ✅ |
 | `ButtonLink` | `href`, `external?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:` and outside URLs). Use it for every link that looks like a button. | ✅ |
 | `ContactMethod` | `icon`, `label`, `value`, `href?`, `external?` | Phone, email, WhatsApp, address and hours | ✅ |
@@ -66,18 +66,16 @@ Blocks take content through props, so they're reusable across pages.
 | `ClientMarquee` | `id`, `title`, `names`. A white strip under the home hero: a small label, then client names in the heading face with magenta dots, scrolling slowly. The list renders twice for a seamless loop (the copy is `aria-hidden`), pauses on hover, and stops and wraps under reduced motion. Text only until logos are cleared (Q3, Q4). | Home | ✅ |
 | `ServiceBento` | `id`, `title`, `lead?`, `pillars`, `linkLabel`, `layout?: "bento" \| "stack"`. Centred heading, then the practice areas as `rounded-2xl` cards. `bento` (Home): wide, half, half, wide, three example services. `stack` (Services): every card wide, photo side alternating, the full service list in two columns. | Home, Services | ✅ |
 | `WhyMcl` | Navy proof section (D35): centred heading and lead, the four advantages as raised cards (2×2), then three true figures (13 specialists, Kampala office, 4 sectors) with a photo behind the middle card. No testimonials. | Home | ✅ |
-| `SectorGrid` | `id`, `title`, `lead?`, `link?`, `showMediaNetwork?`, `tone?`. Clients by sector as 4 cards: sector icon, sector name, client names ("Name (detail)" split), one-line scope at the bottom. | Our Work (phase 5) | ✅ |
+| `FeatureSection` | `id`, `title`, `lead?`, `items`, `columns?`, `tone?`. A centred heading over a `FeatureGrid` of cards. Used for purpose, vision and mission (3 columns, subtle) and the core values (4 columns, navy). | About | ✅ |
+| `SectorGrid` | `id`, `title`, `lead?`, `showMediaNetwork?`, `tone?`. Centred heading, then the sectors as `rounded-2xl` cards, two across: a tinted icon box beside the title in capitals, the clients as a chevron list (name in medium weight, detail line lighter and smaller), and what we did in a tinted strip at the foot. Optionally the media-house names below. | Our Work | ✅ |
 | `MediaNetworkStrip` | `bare?`. "Placements across Uganda's leading media" plus media-house names (text only, Q4). `bare` drops its own section so it can sit inside `SectorGrid`. | Our Work, Media Relations | ✅ |
 | `IntroSplit` | SectionHeading and copy on one side, image on the other. `reverse` prop. | About | ✅ |
 | `ServiceList` | `id`, `title`, `lead?`, `services`, `action?`. Heading, line and button on the left (sticky on wide screens); every service as a `rounded-2xl` card with a name and a description on the right, two columns. | Service pillar pages | ✅ |
 | `ServiceCardGrid` | `id`, `title`, `pillars`, `linkLabel`. A heading and compact `ServiceCard`s (no example list), three across from `md`, on `surface-subtle`. | Service pillar pages ("Other practice areas") | ✅ |
 | `ProcessSteps` | `id`, `title`, `lead?`, `photo?`, `tone?`. Heading, lead and the four steps as a numbered list (number in a small bordered square) beside a tall `rounded-2xl` photo (D35). | Home, Services, About | ✅ |
-| `ClientsBySector` | v1 rows of sector and client names. Replaced by `SectorGrid`; still used on Our Work until phase 5. | Our Work | 🗑 phase 5 |
 | `CaseStudyCard` / `CaseStudyGrid` | Image, sector badge, client, one-line outcome | Home, Our Work, pillar pages (Phase 2) | ⬜ |
-| `ValuesList` | The 4 core values with a one-line meaning each | About | ✅ |
-| `PurposeStatements` | Purpose, vision and mission | About | ✅ |
-| `TeamGrid` | Photo (or initials fallback), name, title | About | ✅ |
-| `CredentialsPanel` | Legal name, registration number, TIN, business classification, team size, capability statement link | About, Contact | ✅ |
+| `TeamGrid` | `id`, `title`, `lead?`, `people` | Heading and line on the left (sticky on wide screens); each person as a `rounded-2xl` card with a magenta rule, name and title on the right. No photo boxes until headshots arrive (D31). | About | ✅ |
+| `CredentialsPanel` | `id`, `tone?` | Heading on the left; legal name, registration number, TIN, classification, team size and head office as label and value rows inside a `rounded-2xl` card. Capability statement link in Phase 2. | About, Contact | ✅ |
 | `FaqList` | `id`, `faqs`, `title?`, `lead?`, `link?`. Heading, line and link on the left; the accordion on the right. | Home, service pillar pages | ✅ |
 | `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
@@ -93,4 +91,4 @@ Structured data is not a component: `buildMeta()` in `app/lib/seo.ts` emits the 
 
 ## Retired in v2
 
-Deleted in phase 4: `ServiceDirectory` (replaced by `ServiceBento` and `ServiceCardGrid`). Deleted in phase 3: `LedgerStrip` (stats row of numbers that didn't matter to visitors), `IntroStatement`, `ServiceShowcase`, `AdvantagesGrid` and the unused `CheckList`. Deleted in phase 2: `UtilityBar`, `CtaBand`.
+Deleted in phase 5: `ClientsBySector`, `PurposeStatements` and `ValuesList` (replaced by `SectorGrid` and `FeatureSection`). Deleted in phase 4: `ServiceDirectory` (replaced by `ServiceBento` and `ServiceCardGrid`). Deleted in phase 3: `LedgerStrip` (stats row of numbers that didn't matter to visitors), `IntroStatement`, `ServiceShowcase`, `AdvantagesGrid` and the unused `CheckList`. Deleted in phase 2: `UtilityBar`, `CtaBand`.

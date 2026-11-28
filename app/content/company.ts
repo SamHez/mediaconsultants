@@ -109,7 +109,7 @@ export const team = [
  */
 export const clientSectors = [
   {
-    sector: "Public service and defence",
+    sector: "Public Service and Defence",
     icon: "government",
     clients: [
       "Ministry of Defence (Somalia Mission and UPDF NAADS Task Force)",
@@ -118,14 +118,14 @@ export const clientSectors = [
       "Strategic public relations, institutional documentation, media coordination and stakeholder reporting.",
   },
   {
-    sector: "Consumer goods and manufacturing",
+    sector: "Consumer Goods and Manufacturing",
     icon: "shopping-bag",
     clients: ["Samona Products"],
     scope:
       "Packaging and label design, the Samona Magazine, promotional campaigns and brand visibility.",
   },
   {
-    sector: "Real estate and property",
+    sector: "Real Estate and Property",
     icon: "building",
     clients: ["Jomayi Property Consultants"],
     scope:

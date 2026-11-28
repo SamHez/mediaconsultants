@@ -5,14 +5,16 @@ import { cn } from "~/lib/utils"
 
 type FeatureGridProps = {
   items: readonly { title: string; icon: IconName; description: string }[]
-  /** Columns from `sm` up. Four collapses to two below `lg`. */
+  /** Columns from `sm` (`md` for three). Four collapses to two below `lg`. */
   columns?: 2 | 3 | 4
+  /** Puts each point on a `rounded-2xl` card (raised navy inside inverse sections). */
+  cards?: boolean
   className?: string
 }
 
 const columnClasses = {
   2: "sm:grid-cols-2",
-  3: "sm:grid-cols-2 lg:grid-cols-3",
+  3: "md:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
 } as const
 
@@ -23,14 +25,27 @@ const columnClasses = {
 export function FeatureGrid({
   items,
   columns = 2,
+  cards = false,
   className,
 }: FeatureGridProps) {
   return (
     <ul
-      className={cn("grid gap-x-8 gap-y-10", columnClasses[columns], className)}
+      className={cn(
+        "grid",
+        cards ? "gap-4 lg:gap-6" : "gap-x-8 gap-y-10",
+        columnClasses[columns],
+        className
+      )}
     >
       {items.map((item) => (
-        <li key={item.title} className="flex flex-col gap-4">
+        <li
+          key={item.title}
+          className={cn(
+            "flex flex-col gap-4",
+            cards &&
+              "rounded-2xl border bg-card p-7 group-data-[tone=inverse]/section:border-transparent group-data-[tone=inverse]/section:bg-surface-inverse-raised lg:p-8"
+          )}
+        >
           <IconBox>
             <ContentIcon name={item.icon} />
           </IconBox>

@@ -14,16 +14,18 @@
 
 ## Sections
 
-| # | Section | Block | Tone | Content |
+Layout after Flux (D35). Copy in `app/content/about.ts`; lists in `content/company.ts`.
+
+| # | Section | Block | Ground | Content |
 |---|---|---|---|---|
-| 1 | Page header | `PageHeader` | default | Eyebrow `KAMPALA — ABOUT MCL`. H1 as above. Lead: a full-service media consultancy and strategic communications firm in Kampala, built on journalism and modern ICT. |
-| 2 | Overview | `IntroSplit` | default | The agency overview from the 2026 profile, rewritten for the web: every campaign starts with situation assessment, audience analysis and clear objectives. Image: office or team at work. |
-| 3 | Purpose, vision and mission | `PurposeStatements` | subtle | The 2026 profile wording (decision D3). |
-| 4 | Values | `ValuesList` | default | **Respect:** treating every client, audience and partner with dignity. **Creativity:** growing through bold ideas and innovation. **Integrity:** honesty and sound business ethics. **Excellence:** uncompromising quality in execution. |
-| 5 | Leadership | `TeamGrid` | default | See below |
-| 6 | How we work | `ProcessSteps` | tint | Same 4 steps as Home (shared content) |
-| 7 | Credentials | `CredentialsPanel` | default | Legal name, registration number, TIN, classification ("Media Consultancy, Public Relations, Advertising & ICT Solutions"), team capacity (13 professionals). The capability statement download is added in Phase 2. |
-| 8 | Call to action | `CtaBand` | brand | "Work with a team that answers for results." Buttons: Request a consultation, Call us. |
+| 1 | Page header | `PageHeader` | photo | H1 as above. Lead: a full-service media consultancy and strategic communications firm in Kampala, built on journalism and modern ICT. |
+| 2 | Overview | `IntroSplit` | white | The agency overview from the 2026 profile, rewritten for the web. Photo of a team at work, `rounded-2xl`. |
+| 3 | Purpose, vision and mission | `FeatureSection` | subtle | Three cards with icons; 2026 profile wording (decision D3). |
+| 4 | Values | `FeatureSection` | navy | Four raised cards: Respect, Creativity, Integrity, Excellence (one line each). |
+| 5 | Leadership | `TeamGrid` | white | See below |
+| 6 | How we work | `ProcessSteps` | subtle | Same four steps as Home, beside a photo. |
+| 7 | Credentials | `CredentialsPanel` | white | Legal name, registration number, TIN, classification, team capacity, head office, in a card. The capability statement download is added in Phase 2. |
+| 8 | Call to action | `FooterCta` | rounded navy panel | "Work with a team that answers for results." |
 
 ## Leadership
 
@@ -36,4 +38,4 @@ From the Standard Profile. Show names and titles. Emails are shown only if Q5 sa
 | Steven Kisira | ICT & Digital Systems Manager |
 | Mercy Nalugo | Accounts & Financial Controller |
 
-Until headshots arrive (Q9), each card shows the person's initials on a `surface-tint` square. Below the grid: "Supported by 13 media, creative, research and ICT professionals across our Kampala office and field operations."
+Until headshots arrive (Q9), each person is a name-and-title card with a magenta rule and no photo box (D31). The line beside the heading says they are supported by 13 specialists across the Kampala office and field operations.

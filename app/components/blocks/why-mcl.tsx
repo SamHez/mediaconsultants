@@ -1,6 +1,5 @@
 import { Section } from "~/components/layout/section"
-import { ContentIcon } from "~/components/shared/content-icon"
-import { IconBox } from "~/components/shared/icon-box"
+import { FeatureGrid } from "~/components/shared/feature-grid"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { advantages } from "~/content/company"
 import { homeStats, homeWhy } from "~/content/home"
@@ -25,22 +24,12 @@ export function WhyMcl({ id }: WhyMclProps) {
         </p>
       </div>
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6">
-        {advantages.map((item) => (
-          <li
-            key={item.title}
-            className="flex flex-col gap-4 rounded-2xl bg-surface-inverse-raised p-7 lg:p-8"
-          >
-            <IconBox>
-              <ContentIcon name={item.icon} />
-            </IconBox>
-            <h3 className="text-h3">{item.title}</h3>
-            <p className="max-w-md text-surface-inverse-foreground/75">
-              {item.description}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <FeatureGrid
+        items={advantages}
+        columns={2}
+        cards
+        className="mt-12 lg:mt-16"
+      />
 
       <ul className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-6 lg:gap-6">
         {homeStats.map((stat, index) => (

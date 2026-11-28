@@ -1,7 +1,7 @@
-import { ClientsBySector } from "~/components/blocks/clients-by-sector"
 import { FooterCta } from "~/components/blocks/footer-cta"
-import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
+import { SectorGrid } from "~/components/blocks/sector-grid"
 import { PageHeader } from "~/components/shared/page-header"
+import { workPage } from "~/content/about"
 import { headerPhoto } from "~/content/images"
 import { breadcrumbSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
@@ -21,21 +21,27 @@ export function meta() {
   })
 }
 
+/** Our work, laid out after the Flux reference (D35). Copy in content/about.ts. */
 export default function Work() {
   return (
     <>
       <PageHeader
         breadcrumbs={crumbs}
         photo={headerPhoto("work")}
-        title="Work for institutions and brands across Uganda"
-        lead="We partner with respected organisations in government, defence, education, real estate and consumer manufacturing."
+        title={workPage.header.title}
+        lead={workPage.header.lead}
       />
-      <ClientsBySector id="clients-title" title="Clients by sector" showScope />
-      <MediaNetworkStrip />
+      <SectorGrid
+        id="clients-title"
+        title={workPage.clients.title}
+        lead={workPage.clients.lead}
+        tone="default"
+        showMediaNetwork
+      />
       <FooterCta
         id="cta-title"
-        title="Have a project like these?"
-        lead="Tell us about your goals and we will outline how we would approach them."
+        title={workPage.cta.title}
+        lead={workPage.cta.lead}
       />
     </>
   )

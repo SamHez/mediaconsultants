@@ -16,7 +16,7 @@ export function MediaNetworkStrip({ bare = false }: MediaNetworkStripProps) {
       >
         Placements across Uganda&rsquo;s leading media
       </h2>
-      <ul className="flex flex-wrap gap-x-10 gap-y-3 font-heading text-lg font-medium tracking-tight">
+      <ul className="flex flex-wrap gap-x-10 gap-y-3 text-h4">
         {mediaHouses.map((name) => (
           <li key={name}>{name}</li>
         ))}

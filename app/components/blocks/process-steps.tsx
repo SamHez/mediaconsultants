@@ -50,7 +50,7 @@ export function ProcessSteps({
                   {index + 1}
                 </span>
                 <div className="flex flex-col gap-1 pt-1">
-                  <h3 className="font-heading text-lg font-medium">
+                  <h3 className="text-h4">
                     <span className="sr-only">Step {index + 1}: </span>
                     {step.title}
                   </h3>

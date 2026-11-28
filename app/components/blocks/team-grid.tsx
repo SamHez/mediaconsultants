@@ -1,42 +1,41 @@
 import { Section } from "~/components/layout/section"
-import { SectionHeading } from "~/components/shared/section-heading"
-import { team } from "~/content/company"
-import { site } from "~/content/site"
 
-type TeamGridProps = { id: string }
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
+type TeamGridProps = {
+  id: string
+  title: string
+  lead?: string
+  people: readonly { name: string; title: string }[]
 }
 
 /**
- * Leadership. Shows initials until headshots arrive (Q9). Work emails stay
- * off the page until the client approves (Q5).
+ * Leadership (layout after Flux, D35): heading and a line on the left, held in
+ * view on wide screens; each person as a card with name and title on the
+ * right. No photo boxes until headshots arrive (Q9, D31). Work emails stay off
+ * the page until the client approves (Q5).
  */
-export function TeamGrid({ id }: TeamGridProps) {
+export function TeamGrid({ id, title, lead, people }: TeamGridProps) {
   return (
     <Section aria-labelledby={id}>
-      <div className="flex flex-col gap-12">
-        <SectionHeading
-          id={id}
-          title="The people accountable for your work"
-          lead={`A management team with media, ICT and financial expertise, supported by ${site.registration.teamSize} specialists across our Kampala office and field operations.`}
-          align="split"
-        />
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((person) => (
-            <li key={person.name} className="flex flex-col gap-4">
-              <div
-                className="grid aspect-square place-items-center rounded-lg bg-surface-subtle text-h1 text-primary"
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
+        <div className="flex flex-col items-start gap-4 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+          <h2 id={id} className="max-w-heading text-h2">
+            {title}
+          </h2>
+          {lead ? (
+            <p className="max-w-md text-lead text-muted-foreground">{lead}</p>
+          ) : null}
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
+          {people.map((person) => (
+            <li
+              key={person.name}
+              className="flex min-h-44 flex-col justify-between gap-10 rounded-2xl border bg-card p-6 lg:p-7"
+            >
+              <span
                 aria-hidden="true"
-              >
-                {initials(person.name)}
-              </div>
-              <div className="flex flex-col gap-0.5">
+                className="h-1 w-10 rounded-full bg-brand-accent"
+              />
+              <div className="flex flex-col gap-1">
                 <h3 className="text-h3">{person.name}</h3>
                 <p className="text-muted-foreground">{person.title}</p>
               </div>

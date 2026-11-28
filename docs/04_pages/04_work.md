@@ -15,12 +15,13 @@ If Q3 says the Ministry of Defence can't be named, remove it from the descriptio
 
 ## Sections (launch)
 
+Layout after Flux (D35). Copy in `workPage` in `app/content/about.ts`.
+
 | # | Section | Block | Content |
 |---|---|---|---|
-| 1 | Page header | `PageHeader` | Eyebrow `KAMPALA — OUR WORK` |
-| 2 | Clients by sector | `ClientsBySector` (full) | One row per sector, with clients and scope of engagement (table below) |
-| 3 | Media network | `MediaNetworkStrip` | |
-| 4 | Call to action | `CtaBand` | "Have a project like these?" |
+| 1 | Page header | `PageHeader` | Photo header; H1 and lead |
+| 2 | Clients by sector | `SectorGrid` | Centred "Clients by sector", then one card per sector with its clients and scope of engagement (table below), two across, then the media-house names |
+| 3 | Call to action | `FooterCta` | "Have a project like these?" |
 
 | Sector | Clients | Scope |
 |---|---|---|

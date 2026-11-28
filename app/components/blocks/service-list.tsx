@@ -48,9 +48,7 @@ export function ServiceList({
               key={service.name}
               className="flex flex-col gap-3 rounded-2xl border bg-card p-6 lg:p-7"
             >
-              <h3 className="font-heading text-lg font-medium">
-                {service.name}
-              </h3>
+              <h3 className="text-h4">{service.name}</h3>
               <p className="text-muted-foreground">{service.description}</p>
             </li>
           ))}
