@@ -204,7 +204,11 @@ export default function Styleguide() {
         <div className="flex flex-wrap items-center gap-3">
           <ButtonLink href="/contact" size="lg" variant="cta">
             Request a consultation
-            <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              data-icon="inline-end"
+              aria-hidden="true"
+            />
           </ButtonLink>
           <ButtonLink href="/services" size="lg" variant="outline">
             Explore our services
@@ -215,7 +219,11 @@ export default function Styleguide() {
           </ButtonLink>
           <ButtonLink href="/contact" variant="link">
             Text link
-            <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              data-icon="inline-end"
+              aria-hidden="true"
+            />
           </ButtonLink>
         </div>
         <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

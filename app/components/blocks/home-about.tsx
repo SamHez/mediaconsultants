@@ -20,9 +20,9 @@ export function HomeAbout() {
         <div className="relative reveal pb-5 pl-5 lg:col-span-6">
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-0 h-3/4 w-3/4 rounded-2xl bg-surface-inverse"
+            className="absolute bottom-0 left-0 h-3/4 w-3/4 rounded-lg bg-surface-inverse"
           />
-          <div className="relative overflow-hidden rounded-2xl shadow-card">
+          <div className="relative overflow-hidden rounded-lg shadow-card">
             <ResponsiveImage
               {...photos.strategySession}
               alt={homeAbout.photoAlt}

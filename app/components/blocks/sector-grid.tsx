@@ -20,7 +20,7 @@ type SectorGridProps = {
 
 /**
  * Clients grouped by sector (layout after Flux, D35): a centred heading, then
- * `rounded-2xl` cards, two across. Each card: a tinted icon box beside the sector title, the clients as a chevron list (name, then a lighter detail
+ * `rounded-lg` cards, two across. Each card: a tinted icon box beside the sector title, the clients as a chevron list (name, then a lighter detail
  * line), and what we did in a tinted strip at the foot. Names only: no logos here (Q4; the Ministry of Defence logo is never shown, D42).
  */
 export function SectorGrid({
@@ -46,11 +46,11 @@ export function SectorGrid({
           <li
             key={sector.sector}
             className={cn(
-              "flex flex-col rounded-2xl bg-surface-tint shadow-card",
+              "flex flex-col rounded-lg bg-surface-tint shadow-card",
               revealStagger(index, 2)
             )}
           >
-            <div className="flex flex-1 flex-col gap-6 rounded-2xl bg-card p-6 lg:p-7">
+            <div className="flex flex-1 flex-col gap-6 rounded-lg bg-card p-6 lg:p-7">
               <div className="flex items-center gap-4">
                 <IconBox>
                   <ContentIcon name={sector.icon} />

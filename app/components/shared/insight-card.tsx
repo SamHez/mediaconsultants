@@ -18,7 +18,7 @@ type InsightCardProps = {
 }
 
 /**
- * One Insights post as a `rounded-2xl` card: cover photo, practice-area badge
+ * One Insights post as a `rounded-lg` card: cover photo, practice-area badge
  * and date, title (the whole card links through it), description and link.
  */
 export function InsightCard({
@@ -32,7 +32,7 @@ export function InsightCard({
   return (
     <article
       className={cn(
-        "group/card relative flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow duration-150 hover:shadow-card-hover",
+        "group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-150 hover:shadow-card-hover",
         feature && "lg:grid lg:grid-cols-12"
       )}
     >

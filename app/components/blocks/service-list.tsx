@@ -19,7 +19,7 @@ type ServiceListProps = {
 /**
  * Every service in a practice area (layout after Flux, D35): heading, a line
  * and a button on the left, held in view on wide screens; the services as
- * `rounded-2xl` cards with a name and a description on the right.
+ * `rounded-lg` cards with a name and a description on the right.
  */
 export function ServiceList({
   id,
@@ -41,7 +41,11 @@ export function ServiceList({
           {action ? (
             <ButtonLink href={action.href} className="mt-2">
               {action.label}
-              <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
             </ButtonLink>
           ) : null}
         </div>
@@ -50,7 +54,7 @@ export function ServiceList({
             <li
               key={service.name}
               className={cn(
-                "flex flex-col gap-3 rounded-2xl bg-card p-6 shadow-card lg:p-7",
+                "flex flex-col gap-3 rounded-lg bg-card p-6 shadow-card lg:p-7",
                 revealStagger(index, 2)
               )}
             >

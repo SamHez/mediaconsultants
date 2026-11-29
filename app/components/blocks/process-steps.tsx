@@ -68,7 +68,7 @@ export function ProcessSteps({
           alt={photo.alt}
           ratio="4/5"
           focus="left"
-          className="reveal-2 rounded-2xl"
+          className="reveal-2 rounded-lg"
         />
       </div>
     </Section>

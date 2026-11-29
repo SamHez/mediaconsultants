@@ -8,7 +8,7 @@ type FeatureGridProps = {
   items: readonly { title: string; icon: IconName; description: string }[]
   /** Columns from `sm` (`md` for three). Four collapses to two below `lg`. */
   columns?: 2 | 3 | 4
-  /** Puts each point on a `rounded-2xl` card (raised navy inside inverse sections). */
+  /** Puts each point on a `rounded-lg` card (raised navy inside inverse sections). */
   cards?: boolean
   className?: string
 }
@@ -45,7 +45,7 @@ export function FeatureGrid({
             "flex flex-col gap-4",
             revealStagger(index, columns === 2 ? 2 : 3),
             cards &&
-              "rounded-2xl bg-card p-7 shadow-card group-data-[tone=inverse]/section:bg-surface-inverse-raised group-data-[tone=inverse]/section:shadow-none lg:p-8"
+              "rounded-lg bg-card p-7 shadow-card group-data-[tone=inverse]/section:bg-surface-inverse-raised group-data-[tone=inverse]/section:shadow-none lg:p-8"
           )}
         >
           <IconBox>

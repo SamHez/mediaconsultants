@@ -21,11 +21,11 @@ import { pillars } from "~/content/services"
 import { primaryCta, primaryNav, servicesMenu } from "~/content/site"
 import { cn } from "~/lib/utils"
 
-// Quiet navy links that fill with a soft background on hover; the current page
-// gets full ink and a short orange bar under the label.
+// 15px navy links at 85% ink that fill with a soft background on hover; the
+// current page gets full ink and a short orange bar under the label.
 const navLink = cn(
-  "relative inline-flex h-10 items-center rounded-lg px-3.5 text-sm font-medium text-foreground/70 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-  "after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0",
+  "relative inline-flex h-11 items-center rounded-md px-4 text-base font-medium text-foreground/85 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+  "after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0",
   "aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100",
   "data-current:text-foreground data-current:after:opacity-100"
 )
@@ -175,9 +175,15 @@ export function SiteHeader() {
             <ButtonLink
               href={primaryCta.href}
               variant="cta"
+              size="lg"
               className="hidden sm:inline-flex"
             >
               {primaryCta.label}
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
             </ButtonLink>
             <MobileNav />
           </div>

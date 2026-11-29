@@ -33,6 +33,8 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
   - Lighthouse (mobile, simulated slow 4G): Accessibility, Best Practices and SEO 100 on Home, About, Contact and a service page. Performance 87 to 90 against the 95 target; LCP 3.6 to 4.1 s against 2.0 s. See "Open" below.
   - Open: performance. Home loads about 208 KB of compressed JavaScript (React, the router and the menu components) plus 73 KB of fonts before the hero can paint on the simulated slow connection. Reaching 95 needs a decision (see the notes in the Phase 7 report): lazy-load the mobile menu, or accept 90 with real-world load times far below the simulation.
 - [x] Palette v3, navy and orange from the client's reference (D44): new navy, orange and neutral scales; `cta` tokens and Button variant on the header, hero and mobile menu; orange eyebrows, marks, focus ring and the hero's accent line; peach `IconBox` and `FooterCta`; accent tokens switch to orange-400 inside navy grounds; style guide, OG image and capability PDF updated; tokens doc rewritten with measured contrast
+- [x] Tight corners (D45): radius scale locked to 2, 4, 6 and 8px; buttons and badges no longer pills; cards and images at 6px, header and closing panel at 8px
+- [x] Button icons: trailing arrow on every button that goes to another page (header and mobile CTA, hero, Explore, 404), send icon on the contact form, home icon on the 404 and error pages; trailing icons marked `data-icon="inline-end"` nudge on hover
 - [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
 
 ## Design pass v1 (superseded by v2)

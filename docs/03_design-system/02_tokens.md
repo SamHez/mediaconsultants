@@ -138,7 +138,15 @@ Rules:
 
 ## Radius
 
-`--radius: 0.5rem`: `rounded-sm` 4.8px, `rounded-md` 6.4px (buttons, inputs), `rounded-lg` 8px (cards, images) and `rounded-xl` 11.2px (sheets, dialogs). No pills except badges. The island header uses `rounded-xl` (D34); the button `shape="pill"` variant is gone. Cards use Tailwind's `rounded-2xl` (16px) and the call-to-action panel `rounded-3xl` (24px), after Flux (D35).
+Tight corners (D45), after the client's reference. Tailwind's default radii are switched off (`--radius-*: initial`), so `rounded-2xl` and larger don't exist.
+
+| Class | Value | Use |
+|---|---|---|
+| `rounded-sm` | 2px | focus outlines around text links |
+| `rounded-md` | 4px | buttons, inputs, selects, badges, nav links, chips |
+| `rounded-lg` | 6px | cards, images, menus, map frame |
+| `rounded-xl` | 8px | the island header and the closing `FooterCta` panel |
+| `rounded-full` | circle | icon badges (`IconBox`), round icon-only buttons and thin accent rules. Never a button with a text label |
 
 ## Elevation
 

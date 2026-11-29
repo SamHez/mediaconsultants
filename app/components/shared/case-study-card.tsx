@@ -14,7 +14,7 @@ type CaseStudyCardProps = {
 }
 
 /**
- * One case study as a `rounded-2xl` card: sector icon and badge, client name
+ * One case study as a `rounded-lg` card: sector icon and badge, client name
  * (the whole card links through it), one line on what we did. No photo until
  * the client supplies project photography (Q9): a stock photo here would
  * suggest it shows the client's project.
@@ -25,7 +25,7 @@ export function CaseStudyCard({
   headingLevel: Heading = "h3",
 }: CaseStudyCardProps) {
   return (
-    <article className="group/card relative flex h-full flex-col gap-5 rounded-2xl bg-card p-6 shadow-card transition-shadow duration-150 hover:shadow-card-hover lg:p-7">
+    <article className="group/card relative flex h-full flex-col gap-5 rounded-lg bg-card p-6 shadow-card transition-shadow duration-150 hover:shadow-card-hover lg:p-7">
       <div className="flex items-center justify-between gap-4">
         <IconBox>
           <ContentIcon name={study.icon} />

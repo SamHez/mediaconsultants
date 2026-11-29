@@ -29,7 +29,7 @@ export function FooterCta({
   return (
     <section aria-labelledby={id} className="py-(--section-y-compact)">
       <Container>
-        <div className="grid reveal gap-10 rounded-3xl bg-surface-accent px-6 py-12 text-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16">
+        <div className="grid reveal gap-10 rounded-xl bg-surface-accent px-6 py-12 text-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16">
           <div className="flex flex-col gap-4 lg:col-span-6">
             <h2 id={id} className="max-w-heading text-h2">
               {title}
@@ -42,7 +42,11 @@ export function FooterCta({
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <ButtonLink href={briefHref} size="lg">
                 {primaryCta.label}
-                <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
+                <HugeiconsIcon
+                  icon={ArrowRight02Icon}
+                  data-icon="inline-end"
+                  aria-hidden="true"
+                />
               </ButtonLink>
               <ButtonLink
                 href={site.phone.whatsapp}

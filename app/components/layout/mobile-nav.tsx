@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
+  ArrowRight02Icon,
   Call02Icon,
   Cancel01Icon,
   Menu01Icon,
@@ -106,6 +107,11 @@ export function MobileNav() {
         <div className="flex flex-col gap-3 border-t px-(--gutter) py-5">
           <ButtonLink href={primaryCta.href} size="lg" variant="cta">
             {primaryCta.label}
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              data-icon="inline-end"
+              aria-hidden="true"
+            />
           </ButtonLink>
           <div className="grid grid-cols-2 gap-3">
             <ButtonLink href={`tel:${site.phone.tel}`} variant="outline">

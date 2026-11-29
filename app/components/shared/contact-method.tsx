@@ -11,10 +11,10 @@ type ContactMethodProps = {
 }
 
 const rowClass =
-  "reveal flex items-center gap-4 rounded-2xl bg-card p-4 shadow-card lg:p-5"
+  "reveal flex items-center gap-4 rounded-lg bg-card p-4 shadow-card lg:p-5"
 
 /**
- * One way to reach the company as a `rounded-2xl` row: a tinted icon box, a
+ * One way to reach the company as a `rounded-lg` row: a tinted icon box, a
  * small label and the value. With `href` the whole row is the link. Render
  * inside a <ul>.
  */

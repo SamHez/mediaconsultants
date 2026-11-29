@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowUpRight03Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
@@ -54,7 +54,11 @@ export function HomeHero() {
           <div className="mt-2 flex animate-rise flex-wrap items-center gap-3 anim-delay-400">
             <ButtonLink href={homeHero.primary.href} size="lg" variant="cta">
               {homeHero.primary.label}
-              <HugeiconsIcon icon={ArrowUpRight03Icon} aria-hidden="true" />
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
             </ButtonLink>
             <ButtonLink
               href={homeHero.secondary.href}

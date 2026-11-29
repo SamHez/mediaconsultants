@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Tick02Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
 import { Section } from "~/components/layout/section"
 import { ArrowLink } from "~/components/shared/arrow-link"
@@ -80,7 +80,7 @@ export function ServiceBento({
               )}
             >
               {wide ? (
-                <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid lg:grid-cols-2">
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid lg:grid-cols-2">
                   <div
                     className={cn(
                       "flex flex-col items-start gap-5 p-7 sm:p-8 lg:justify-center lg:p-14",
@@ -120,6 +120,11 @@ export function ServiceBento({
                     <ButtonLink href={href} className="mt-3">
                       {linkLabel}
                       <span className="sr-only"> {pillar.short}</span>
+                      <HugeiconsIcon
+                        icon={ArrowRight02Icon}
+                        data-icon="inline-end"
+                        aria-hidden="true"
+                      />
                     </ButtonLink>
                   </div>
                   <div
@@ -141,7 +146,7 @@ export function ServiceBento({
               ) : (
                 // Photo across the top, then the icon beside the title and
                 // summary, with the link at the foot.
-                <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover">
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover">
                   <ResponsiveImage
                     {...photos[photo]}
                     alt={alt}

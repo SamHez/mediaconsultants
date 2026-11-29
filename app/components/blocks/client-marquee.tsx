@@ -29,7 +29,7 @@ function LogoList({
       {partners.map((partner) => (
         <li
           key={partner.name}
-          className="flex h-24 w-72 shrink-0 items-center gap-4 rounded-2xl bg-card p-4 shadow-card lg:w-80"
+          className="flex h-24 w-72 shrink-0 items-center gap-4 rounded-lg bg-card p-4 shadow-card lg:w-80"
         >
           {/* A fixed box, so every logo is fitted inside it and none overflows. */}
           <img

@@ -46,7 +46,7 @@ export default function About() {
             alt={aboutPage.overview.photoAlt}
             ratio="4/5"
             focus="left"
-            className="rounded-2xl"
+            className="rounded-lg"
           />
         }
       >

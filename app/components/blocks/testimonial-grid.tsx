@@ -11,7 +11,7 @@ type TestimonialGridProps = {
 }
 
 /**
- * Approved client quotes as `rounded-2xl` cards under a centred heading: the
+ * Approved client quotes as `rounded-lg` cards under a centred heading: the
  * quote, then an orange rule, the person's name, title and organisation. Two
  * across, or three when there are three or more. A grid rather than a
  * carousel, so every quote is visible without interaction. Renders nothing
@@ -46,7 +46,7 @@ export function TestimonialGrid({
       >
         {items.map((item, index) => (
           <li key={item.name} className={revealStagger(index, columns)}>
-            <figure className="flex h-full flex-col justify-between gap-8 rounded-2xl bg-card p-6 shadow-card lg:p-8">
+            <figure className="flex h-full flex-col justify-between gap-8 rounded-lg bg-card p-6 shadow-card lg:p-8">
               <blockquote className="text-lead">
                 <p>&ldquo;{item.quote}&rdquo;</p>
               </blockquote>

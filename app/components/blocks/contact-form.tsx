@@ -3,6 +3,7 @@ import {
   Alert02Icon,
   CheckmarkCircle02Icon,
   Loading03Icon,
+  SentIcon,
 } from "@hugeicons/core-free-icons"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
@@ -261,7 +262,14 @@ export function ContactForm({ defaultService = "general" }: ContactFormProps) {
               Sending…
             </>
           ) : (
-            "Send enquiry"
+            <>
+              Send enquiry
+              <HugeiconsIcon
+                icon={SentIcon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
+            </>
           )}
         </Button>
       </div>

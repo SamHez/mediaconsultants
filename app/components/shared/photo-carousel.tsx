@@ -95,7 +95,7 @@ export function PhotoCarousel({
               priority={i === 0}
               sizes={sizes}
             />
-            <p className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-background py-2 pr-4 pl-3 text-sm font-medium text-foreground">
+            <p className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-md bg-background py-2 pr-4 pl-3 text-sm font-medium text-foreground">
               <PillarIcon
                 name={slide.icon}
                 className="size-4 text-brand-accent"

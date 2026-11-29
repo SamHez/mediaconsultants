@@ -7,6 +7,9 @@ import {
   ScrollRestoration,
 } from "react-router"
 
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Home01Icon } from "@hugeicons/core-free-icons"
+
 import { Section } from "~/components/layout/section"
 import { ButtonLink } from "~/components/shared/button-link"
 
@@ -77,7 +80,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
             <code>{error.stack}</code>
           </pre>
         ) : null}
-        <ButtonLink href="/">Go to the home page</ButtonLink>
+        <ButtonLink href="/">
+          <HugeiconsIcon icon={Home01Icon} aria-hidden="true" />
+          Go to the home page
+        </ButtonLink>
       </div>
     </Section>
   )

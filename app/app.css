@@ -26,8 +26,9 @@
 
 /* ---------- Theme: what Tailwind generates utilities from ---------- */
 @theme {
-  /* Turn off Tailwind's default palette so only our tokens exist. */
+  /* Turn off Tailwind's default palette and radii so only our tokens exist. */
   --color-*: initial;
+  --radius-*: initial;
 
   /* DM Sans for body and UI text, General Sans for headings and display sizes. */
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -213,7 +214,6 @@
   --surface-inverse-raised: var(--navy-800);
   --surface-inverse-foreground: oklch(1 0 0);
 
-  --radius: 0.5rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   --section-y: clamp(4rem, 3rem + 4vw, 7rem);
   --section-y-compact: clamp(2.5rem, 2rem + 2vw, 4rem);
@@ -258,10 +258,13 @@
   --color-surface-accent: var(--surface-accent);
   --color-surface-inverse-foreground: var(--surface-inverse-foreground);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  /* Tight corners (D45). Four steps only; rounded-2xl and up don't exist.
+     sm: focus outlines on text links. md: buttons, inputs, badges, nav links.
+     lg: cards, images, menus. xl: the header bar and the closing panel. */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
 }
 
 /* Focal point for crops where the subject sits left of centre. */
