@@ -236,7 +236,7 @@ export default function Styleguide() {
                 <PillarIcon name={p.icon} className="size-5" />
               </span>
               <h3 className="text-h3">{p.short}</h3>
-              <p className="text-muted-foreground">{p.summary}</p>
+              <p className="text-muted-foreground">{p.tagline}</p>
             </li>
           ))}
         </ul>

@@ -42,6 +42,8 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] `text-title` (22→28px, 500) for the large practice-area card titles, so they no longer match the section heading size
 - [x] Font-size consistency pass (D48): measured every text element on 11 pages at 1440px and 3 at 390px; running text 15px, chrome 14px, cards 20px, list rows 18px; FAQ questions 18px General Sans; heading weight 600 now applies (was a bug)
 - [x] Headings back to weight 500 everywhere (D49), after 600 proved too heavy; OG image and capability PDF rebuilt
+- [x] Copy pass against MCL Profile-2026 (D50): plain-text copy of the profile added; hero lead, rotating line, practice-area descriptions, advantages, client headings and the closing banner rewritten from its facts; the eight generic closing lines replaced by one default; no em dashes or banned words (checked by search); capability PDF unaffected
+- [ ] Client to approve the home FAQ answers and the pillar FAQ answers (drafted by us from the profile, not in it)
 - [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
 
 ## Design pass v1 (superseded by v2)

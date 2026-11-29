@@ -18,9 +18,6 @@ export function WhyMcl({ id }: WhyMclProps) {
         <h2 id={id} className="text-h2">
           {homeWhy.title}
         </h2>
-        <p className="text-lead text-surface-inverse-foreground/75">
-          {homeWhy.lead}
-        </p>
       </div>
 
       <FeatureGrid

@@ -82,11 +82,7 @@ export default function About() {
         tone="subtle"
       />
       <CredentialsPanel id="credentials-title" />
-      <FooterCta
-        id="cta-title"
-        title={aboutPage.cta.title}
-        lead={aboutPage.cta.lead}
-      />
+      <FooterCta id="cta-title" />
     </>
   )
 }

@@ -263,7 +263,7 @@ export function ContactForm({ defaultService = "general" }: ContactFormProps) {
             </>
           ) : (
             <>
-              Send enquiry
+              Submit enquiry
               <HugeiconsIcon
                 icon={SentIcon}
                 data-icon="inline-end"

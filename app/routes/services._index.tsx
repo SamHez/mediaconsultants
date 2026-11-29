@@ -40,11 +40,7 @@ export default function Services() {
         layout="stack"
       />
       <ProcessSteps id="process-title" title={processTitle} />
-      <FooterCta
-        id="cta-title"
-        title={servicesPage.cta.title}
-        lead={servicesPage.cta.lead}
-      />
+      <FooterCta id="cta-title" />
     </>
   )
 }

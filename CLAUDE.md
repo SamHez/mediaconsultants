@@ -22,7 +22,8 @@ Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 1
 6. **No invented facts.** No made-up stats, quotes, logos or client results.
 7. **No AI-slop patterns.** See the banned list in `docs/03_design-system/01_principles.md`.
 8. **Keep it accessible.** Visible focus, labelled controls, one `h1` per page, reduced-motion support.
-9. **Update `docs/CHECKLIST.md`** in the same commit as the work. Record new decisions in `docs/01_project/02_decisions.md`.
+9. **Copy comes from the client's documents, written plainly.** Before writing any text for the site, read `docs/00_context_and_content/MCL-Profile-2026.md` (a readable copy of the docx, which stays the source of truth). Take its facts and structure, then write them in plain, specific words. Never copy its filler ("premier", "high-impact", "seamless", "command visibility"), never use a word from the banned list in `docs/03_design-system/01_principles.md`, and never use em dashes. If the documents have nothing for a slot, leave the slot out instead of filling it with a line that could be about any company.
+10. **Update `docs/CHECKLIST.md`** in the same commit as the work. Record new decisions in `docs/01_project/02_decisions.md`.
 
 ## Git
 

@@ -117,6 +117,4 @@ export const caseStudyCopy = {
   relatedTitle: "Services used on this project",
   relatedLinkLabel: "Explore",
   ctaTitle: "Have a project like this?",
-  ctaLead:
-    "Tell us about your goals and we will outline how we would approach them.",
 } as const

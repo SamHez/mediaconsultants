@@ -53,7 +53,7 @@ export function ServiceCard({
                 {pillar.title}
               </Link>
             </Heading>
-            <p className="text-muted-foreground">{pillar.summary}</p>
+            <p className="text-muted-foreground">{pillar.tagline}</p>
           </div>
         </div>
         {examples > 0 ? (

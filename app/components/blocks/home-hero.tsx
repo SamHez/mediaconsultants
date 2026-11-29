@@ -40,7 +40,7 @@ export function HomeHero() {
               <RotatingText items={homeHero.rotatingLines} />
             </span>
           </h1>
-          <p className="max-w-xl animate-rise text-lead text-surface-inverse-foreground/80 anim-delay-300">
+          <p className="max-w-2xl animate-rise text-lead text-surface-inverse-foreground/80 anim-delay-300">
             {homeHero.lead}
           </p>
           <div className="mt-2 flex animate-rise flex-wrap items-center gap-3 anim-delay-400">

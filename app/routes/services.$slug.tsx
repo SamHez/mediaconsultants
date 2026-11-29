@@ -65,7 +65,6 @@ export default function ServicePillarPage() {
       <ServiceList
         id="included-title"
         title={pillarPage.includedTitle}
-        lead={pillar.summary}
         services={pillar.services}
         action={{ label: primaryCta.label, href: consultHref }}
       />
@@ -86,7 +85,6 @@ export default function ServicePillarPage() {
       <FooterCta
         id="cta-title"
         title={pillarPage.ctaTitle(pillar.short)}
-        lead={pillarPage.ctaLead}
         briefHref={consultHref}
       />
     </>

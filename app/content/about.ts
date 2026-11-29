@@ -35,22 +35,14 @@ export const aboutPage = {
   },
   processPhotoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
-  cta: {
-    title: "Talk to our team in Kampala",
-    lead: "Tell us what you want to achieve and we will recommend where to start.",
-  },
 } as const
 
 export const workPage = {
   header: {
-    title: "Work for institutions and brands across Uganda",
-    lead: "We work with organisations in public service, defence, education, real estate and consumer manufacturing.",
+    title: "Our clientele and sector experience",
+    lead: "We work with institutions in government, defence, education, real estate and consumer manufacturing.",
   },
   clients: {
     title: "Clients by sector",
-  },
-  cta: {
-    title: "Have a project like these?",
-    lead: "Tell us about your goals and we will outline how we would approach them.",
   },
 } as const

@@ -3,11 +3,13 @@ import { ArrowRight02Icon, WhatsappIcon } from "@hugeicons/core-free-icons"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
-import { contactPrompts, primaryCta, site } from "~/content/site"
+import { closingCta, primaryCta, site } from "~/content/site"
 
 type FooterCtaProps = {
   id: string
-  title: string
+  /** Defaults to the closing banner heading. Pass one only for a more specific title. */
+  title?: string
+  /** Defaults to the closing banner line. */
   lead?: string
   /** Where the main button goes, e.g. the contact form with a service chosen. */
   briefHref?: string
@@ -22,8 +24,8 @@ type FooterCtaProps = {
  */
 export function FooterCta({
   id,
-  title,
-  lead,
+  title = closingCta.title,
+  lead = closingCta.lead,
   briefHref = primaryCta.href,
 }: FooterCtaProps) {
   return (
@@ -34,14 +36,12 @@ export function FooterCta({
             <h2 id={id} className="max-w-heading text-h2">
               {title}
             </h2>
-            {lead ? (
-              <p className="max-w-md text-muted-foreground">{lead}</p>
-            ) : null}
+            <p className="max-w-md text-muted-foreground">{lead}</p>
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <ButtonLink href={briefHref} size="lg">
-                {primaryCta.label}
+                {closingCta.primaryLabel}
                 <HugeiconsIcon
                   icon={ArrowRight02Icon}
                   data-icon="inline-end"
@@ -55,7 +55,7 @@ export function FooterCta({
                 variant="outline"
               >
                 <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
-                {contactPrompts.whatsapp}
+                {closingCta.secondaryLabel}
               </ButtonLink>
             </div>
           </div>

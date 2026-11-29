@@ -92,7 +92,7 @@ export function ServiceBento({
                     </IconBox>
                     <h3 className="text-title">{pillar.title}</h3>
                     <p className="max-w-md text-muted-foreground">
-                      {pillar.summary}
+                      {pillar.tagline}
                     </p>
                     <ul
                       className={cn(
@@ -163,7 +163,7 @@ export function ServiceBento({
                       <div className="flex flex-col gap-2">
                         <h3 className="text-h3">{pillar.title}</h3>
                         <p className="text-muted-foreground">
-                          {pillar.summary}
+                          {pillar.tagline}
                         </p>
                       </div>
                     </div>

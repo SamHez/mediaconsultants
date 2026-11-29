@@ -9,19 +9,20 @@ import { site } from "~/content/site"
 export const homeHero = {
   title: "Strategic communication.",
   /**
-   * The orange second line cycles through these, one per practice area. The
-   * first is the one screen readers and search engines get, so keep it first.
+   * The orange second line cycles through these: the client's headline, then
+   * the four practice areas by name. The first is the one screen readers and
+   * search engines get, so keep it first.
    */
   rotatingLines: [
     "Measurable impact.",
-    "Coverage that counts.",
-    "Reputations people trust.",
-    "Brands that stand out.",
-    "Events people remember.",
+    "Media relations.",
+    "Research and reputation.",
+    "Digital and branding.",
+    "Production and events.",
   ],
-  lead: "We combine media practice with modern ICT to help government institutions, companies and growing brands across Uganda shape public perception and stay visible.",
+  lead: "Media Consultants Limited is a Ugandan media, public relations and digital communications agency. We combine traditional media practice with modern ICT to help government institutions, companies and brands shape public perception and stay visible.",
   primary: { label: "Start a project", href: "/contact" },
-  secondary: { label: "Our services", href: "/services" },
+  secondary: { label: "Explore our services", href: "/services" },
 } as const
 
 /**
@@ -32,7 +33,7 @@ export const homeHero = {
 export const homeAbout = {
   eyebrow: "Who we are",
   title: "About Media Consultants",
-  body: "We are a full-service media consultancy and communications firm in Kampala, built on journalism and modern ICT. We work as an extension of our clients’ teams across four practice areas: media relations, research and reputation, digital and branding, and production and events.",
+  body: "Media Consultants Limited (MCL) is a full-service media consultancy and strategic communications firm headquartered in Kampala, Uganda. Built on journalism and modern information and communication technology (ICT), we work as an extension of our clients’ teams.",
   photoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
   link: { label: "More about us", href: "/about" },
@@ -40,7 +41,7 @@ export const homeAbout = {
 
 export const homeClients = {
   eyebrow: "Our clients",
-  title: "Trusted by institutions and brands across Uganda",
+  title: "Our clientele and sector experience",
 } as const
 
 export const homeServices = {
@@ -56,9 +57,8 @@ export const homeProcess = {
 } as const
 
 export const homeWhy = {
-  eyebrow: "Why MCL",
-  title: "Why organisations work with us",
-  lead: "One firm that writes, researches, designs, films and buys media.",
+  eyebrow: "Our advantage",
+  title: "Why choose MCL",
 } as const
 
 /**
@@ -97,8 +97,3 @@ export const homeFaq = {
     },
   ],
 }
-
-export const homeCta = {
-  title: "Start with a short brief",
-  lead: "Public relations, media campaigns, research and digital work, planned around your organisation. Tell us what you want to achieve.",
-} as const

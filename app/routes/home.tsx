@@ -8,13 +8,7 @@ import { ServiceBento } from "~/components/blocks/service-bento"
 import { TestimonialGrid } from "~/components/blocks/testimonial-grid"
 import { WhyMcl } from "~/components/blocks/why-mcl"
 import { partnerLogos, processTitle } from "~/content/company"
-import {
-  homeClients,
-  homeCta,
-  homeFaq,
-  homeProcess,
-  homeServices,
-} from "~/content/home"
+import { homeClients, homeFaq, homeProcess, homeServices } from "~/content/home"
 import { photos } from "~/content/images"
 import { testimonials, testimonialsCopy } from "~/content/testimonials"
 import { pillars } from "~/content/services"
@@ -71,7 +65,7 @@ export default function Home() {
         lead={homeFaq.lead}
         link={homeFaq.link}
       />
-      <FooterCta id="cta-title" title={homeCta.title} lead={homeCta.lead} />
+      <FooterCta id="cta-title" />
     </>
   )
 }

@@ -129,7 +129,7 @@ export function SiteHeader() {
                                       {pillar.short}
                                     </span>
                                     <span className="leading-snug text-muted-foreground">
-                                      {pillar.summary}
+                                      {pillar.tagline}
                                     </span>
                                   </span>
                                 </NavigationMenuLink>

@@ -38,35 +38,35 @@ export const advantages: readonly {
     title: "Media practice and ICT together",
     icon: "stack",
     description:
-      "Journalism and media practice combined with modern ICT, so campaigns work across print, broadcast and web.",
+      "Unlike agencies that treat PR and technology separately, we bring journalism and media practice together with modern ICT, so campaigns work across print, broadcast and web.",
   },
   {
-    title: "Strategy backed by research",
+    title: "Research-backed strategy",
     icon: "search-eye",
     description:
-      "Every plan starts with a situation assessment and audience insight, not a guess.",
+      "We don’t guess. Every strategy starts from situation assessments, public perception data and audience insight, so your message reaches the right people through the right channels.",
   },
   {
-    title: "Public and private sector experience",
+    title: "Trusted across public and private sectors",
     icon: "briefcase",
     description:
-      "From national defence missions and multi-campus schools to consumer brands and property firms.",
+      "From national defence missions and multi-campus schools to consumer goods and real estate firms, we understand complex stakeholder environments.",
   },
   {
     title: "Everything under one roof",
     icon: "team",
     description:
-      "We write the release, design the label, film the documentary and buy the media space, so you deal with one accountable team.",
+      "We write the press release, design the product label, film the documentary and buy the national media space, so you work with one accountable team.",
   },
 ] as const
 
 export const purpose = {
   purpose:
-    "To set the benchmark in Uganda's media industry by delivering superior communication services, lasting client partnerships and sustainable value.",
+    "To set the benchmark in Uganda’s media industry by delivering superior communication services, enduring client partnerships and sustainable value.",
   vision:
     "A competitive, customer-centric Ugandan business landscape empowered by modern communication systems and digital technology.",
   mission:
-    "To deliver results-oriented public relations, advertising and strategic marketing tailored to our clients' goals, serving as a trusted extension of every organisation we represent.",
+    "To deliver results-oriented public relations, advertising and strategic marketing tailored to our clients’ goals, serving as a trusted extension of every organisation we represent.",
 } as const
 
 export const values: readonly {
@@ -77,22 +77,22 @@ export const values: readonly {
   {
     title: "Respect",
     icon: "hand-heart",
-    description: "We treat every client, audience and partner with dignity.",
+    description: "Treating every client, audience and partner with dignity.",
   },
   {
     title: "Creativity",
     icon: "lightbulb",
-    description: "We grow through bold ideas and innovation.",
+    description: "Growing through bold ideas and innovation.",
   },
   {
     title: "Integrity",
     icon: "shield-check",
-    description: "We uphold honesty and sound business ethics.",
+    description: "Upholding honesty and sound business ethics.",
   },
   {
     title: "Excellence",
     icon: "award",
-    description: "We keep our quality uncompromising in everything we deliver.",
+    description: "Maintaining uncompromising quality in execution.",
   },
 ] as const
 
@@ -123,14 +123,14 @@ export const clientSectors = [
     icon: "shopping-bag",
     clients: ["Samona Products"],
     scope:
-      "Packaging and label design, the Samona Magazine, promotional campaigns and brand visibility.",
+      "Product packaging and label design, corporate magazines (Samona Magazine), promotional campaigns and brand visibility.",
   },
   {
     sector: "Real Estate and Property",
     icon: "building",
     clients: ["Jomayi Property Consultants"],
     scope:
-      "Advertising campaigns, media placement, corporate profiling and market visibility.",
+      "Advertising campaigns, media placement, corporate profiling and market visibility support.",
   },
   {
     sector: "Education",
@@ -141,7 +141,7 @@ export const clientSectors = [
       "Progressive Secondary School Kitintale",
     ],
     scope:
-      "Institutional branding, admissions campaigns, event photography and video, and media relations.",
+      "Institutional branding, admissions campaigns, event photography and videography, and media relations.",
   },
 ] as const
 
@@ -196,7 +196,7 @@ export const facts: readonly {
   {
     icon: "team",
     value: `${site.registration.teamSize} specialists`,
-    label: "Media, research, creative and ICT",
+    label: "Media, creative, research and ICT professionals",
   },
   {
     icon: "map-pin",
@@ -207,6 +207,6 @@ export const facts: readonly {
 
 /** Heading for the registration details card (About). */
 export const credentialsCopy = {
-  title: "Registered and ready for procurement",
-  lead: "The details tender committees and corporate clients usually ask for.",
+  title: "Corporate compliance and registry details",
+  lead: "For tenders and corporate clients.",
 } as const

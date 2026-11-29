@@ -81,3 +81,15 @@ export const contactPrompts = {
   whatsapp: "WhatsApp",
   whatsappValue: "Chat with our team",
 } as const
+
+/**
+ * The closing call to action at the foot of every page. Button labels follow
+ * the client's document. FooterCta falls back to this, so a page only passes a
+ * title when it has a more specific one.
+ */
+export const closingCta = {
+  title: "Partner with Media Consultants Limited",
+  lead: "For public relations, media campaigns, research and digital work planned around your organisation.",
+  primaryLabel: "Request a proposal",
+  secondaryLabel: "Schedule a discovery call",
+} as const

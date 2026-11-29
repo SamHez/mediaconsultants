@@ -38,11 +38,7 @@ export default function Insights() {
         linkLabel={insightsCopy.cardLink}
         featureFirst
       />
-      <FooterCta
-        id="cta-title"
-        title={insightsCopy.ctaTitle}
-        lead={insightsCopy.ctaLead}
-      />
+      <FooterCta id="cta-title" title={insightsCopy.ctaTitle} />
     </>
   )
 }

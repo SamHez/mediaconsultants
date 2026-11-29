@@ -309,6 +309,4 @@ export const insightsCopy = {
   relatedService: "Related service",
   moreTitle: "More insights",
   ctaTitle: "Want to talk this through?",
-  ctaLead:
-    "Tell us what you are working on and we will recommend where to start.",
 } as const

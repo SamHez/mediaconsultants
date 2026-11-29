@@ -44,11 +44,7 @@ export default function Work() {
         title={workPage.clients.title}
         showMediaNetwork
       />
-      <FooterCta
-        id="cta-title"
-        title={workPage.cta.title}
-        lead={workPage.cta.lead}
-      />
+      <FooterCta id="cta-title" />
     </>
   )
 }

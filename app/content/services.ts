@@ -22,9 +22,7 @@ export type ServicePillar = {
   /** Short name used in menus and cards. */
   short: string
   icon: PillarIcon
-  /** One line for menus and the directory. */
-  summary: string
-  /** Lead paragraph on the pillar page. */
+  /** One plain line for menus, cards and the page lead. */
   tagline: string
   services: Service[]
   faqs: { question: string; answer: string }[]
@@ -37,9 +35,8 @@ export const pillars: ServicePillar[] = [
     title: "Media Relations & Strategic Content",
     short: "Media relations",
     icon: "newspaper",
-    summary: "Press releases, features, media buying and coverage monitoring.",
     tagline:
-      "We write the story and place it in print, radio, television and digital media.",
+      "Stories written and placed in print, radio, television and digital media.",
     services: [
       {
         name: "Media placement and media buying",
@@ -100,10 +97,8 @@ export const pillars: ServicePillar[] = [
     title: "Research, Public Opinion & Reputation Management",
     short: "Research and reputation",
     icon: "survey",
-    summary:
-      "Opinion polls, audience surveys, reporting and crisis communication.",
     tagline:
-      "We research what audiences and stakeholders think, then report it in a form you can act on.",
+      "Audience research that informs policy, protects trust and guides stakeholder engagement.",
     services: [
       {
         name: "Opinion polls and public perception research",
@@ -160,9 +155,8 @@ export const pillars: ServicePillar[] = [
     title: "Digital, Web & Creative Branding",
     short: "Digital and branding",
     icon: "computer",
-    summary: "Websites, social media, packaging and brand identity.",
     tagline:
-      "We build and maintain websites, run social media and design brand identities and packaging.",
+      "Websites, social media and visual identities that help an organisation stand out.",
     services: [
       {
         name: "Website design and development",
@@ -213,9 +207,8 @@ export const pillars: ServicePillar[] = [
     title: "Production, Events & Stakeholder Engagement",
     short: "Production and events",
     icon: "movie",
-    summary: "Documentaries, photography, events and brand activations.",
     tagline:
-      "We film, photograph and run events, then report on the coverage afterwards.",
+      "Film, photography and events that connect organisations with their people.",
     services: [
       {
         name: "Corporate documentaries and video and audio production",
@@ -276,15 +269,11 @@ export function getPillar(slug: string): ServicePillar | undefined {
 export const servicesPage = {
   header: {
     title: "Media, research, digital and production services",
-    lead: "Four practice areas that work on their own or together, from a single brief.",
+    lead: "Four practice areas that work together, from initial research to final media execution.",
   },
   list: {
     title: "Choose a practice area",
     linkLabel: "Explore",
-  },
-  cta: {
-    title: "Not sure where to start?",
-    lead: "Book a discovery call and we will help you decide which services fit your goals.",
   },
 } as const
 
@@ -297,6 +286,4 @@ export const pillarPage = {
   othersTitle: "Other practice areas",
   othersLinkLabel: "Explore",
   ctaTitle: (short: string) => `Talk to us about ${short.toLowerCase()}`,
-  ctaLead:
-    "Tell us what you want to achieve and we will recommend where to start.",
 } as const

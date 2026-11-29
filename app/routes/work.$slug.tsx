@@ -72,11 +72,7 @@ export default function CaseStudyPage() {
         pillars={pillars}
         linkLabel={caseStudyCopy.relatedLinkLabel}
       />
-      <FooterCta
-        id="cta-title"
-        title={caseStudyCopy.ctaTitle}
-        lead={caseStudyCopy.ctaLead}
-      />
+      <FooterCta id="cta-title" title={caseStudyCopy.ctaTitle} />
     </>
   )
 }

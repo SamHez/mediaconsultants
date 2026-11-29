@@ -80,11 +80,7 @@ export default function InsightPostPage() {
         linkLabel={insightsCopy.cardLink}
         tone="subtle"
       />
-      <FooterCta
-        id="cta-title"
-        title={insightsCopy.ctaTitle}
-        lead={insightsCopy.ctaLead}
-      />
+      <FooterCta id="cta-title" title={insightsCopy.ctaTitle} />
     </>
   )
 }

@@ -4,7 +4,7 @@ This folder holds everything needed to build and maintain the website at **media
 
 | Folder | What's in it |
 |---|---|
-| [00_context_and_content/](00_context_and_content/) | Client-supplied source material. The 2026 profile is the source of truth for copy. |
+| [00_context_and_content/](00_context_and_content/) | Client-supplied source material. The 2026 profile is the source of truth for copy; [MCL-Profile-2026.md](00_context_and_content/MCL-Profile-2026.md) is a readable copy of it. |
 | [01_project/](01_project/) | The brief, the decision log and open questions for the client. |
 | [02_tech-stack/](02_tech-stack/) | The stack, architecture, coding conventions, SEO, performance and accessibility, and deployment. |
 | [03_design-system/](03_design-system/) | Principles, tokens, the component inventory, and imagery and icon rules. |
