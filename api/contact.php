@@ -29,7 +29,7 @@ const SERVICES = [
     'website-digital' => 'Website and digital',
     'branding-design' => 'Branding and design',
     'video-events' => 'Video and events',
-    'general' => 'General inquiry',
+    'general' => 'General enquiry',
 ];
 
 function respond(int $status, array $body): never

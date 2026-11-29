@@ -1,0 +1,1 @@
+var e=[`reveal`,`reveal-2`,`reveal-3`];function t(t,n=3){return e[t%Math.min(n,e.length)]}export{t};
