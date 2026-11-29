@@ -44,7 +44,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `Logo` | `tone: "default" \| "inverse"` | Placeholder mark plus the company name ("Media Consultants", "Limited · Kampala") until the final SVG arrives | ✅ |
 | `SectionHeading` | `title`, `lead?`, `align: "start" \| "split"`, `action?`, `as: "h1" \| "h2"` | The standard heading block for every section | ✅ |
 | `PageHeader` | `breadcrumbs`, `title`, `lead`, `photo?`, `actions?`, `narrow?` | Top of every inner page. With `photo` it is a full-bleed banner (384px, 448px on `lg`) under the island header, with a navy wash and white text bottom-aligned (D26). Without it (privacy) it is a light `surface-subtle` band that also starts behind the island; `narrow` lines it up with a prose column. | ✅ |
-| `ArrowLink` | `href`, `external?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. | ✅ |
+| `ArrowLink` | `href`, `external?`, `underlined?` | Text link with an arrow that nudges on hover. Uses a different arrow for external links. `underlined` adds a thin orange rule under the label and arrow, for a section's one main link (Home, "More about us"). | ✅ |
 | `ResponsiveImage` | `src`, `alt`, `ratio`, `priority?`, `sizes` | The only way pages render images | ✅ |
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
@@ -64,6 +64,7 @@ Blocks take content through props, so they're reusable across pages.
 
 | Block | Contents | Pages | Status |
 |---|---|---|---|
+| `HomeAbout` | — | Home's "who we are": the photo on an offset navy block (half the photo's width), with a navy card across its bottom-left corner holding the megaphone icon and the tagline on three lines ("Inform. Engage. Transform.", from `site.tagline`); beside it the intro from `content/home.ts`, two facts and an underlined "More about us" link, with a wide gap between the columns. | Home | ✅ |
 | `HomeHero` | Flux layout (D35): a navy band under the island with the two-line display `h1` (its orange second line is a `RotatingText` over `homeHero.rotatingLines`: the headline, then the four practice areas), one line and two buttons, then three `rounded-lg` cards across the band's lower edge: the press photo (LCP) with a caption chip, the practice areas on raised navy, and the media we place with on `surface-accent`. Copy in `content/home.ts`. | Home | ✅ |
 | `ClientMarquee` | `id`, `title`, `names`. A white strip under the home hero: a small label, then client names in the heading face with magenta dots, scrolling slowly. The list renders twice for a seamless loop (the copy is `aria-hidden`), pauses on hover, and stops and wraps under reduced motion. Text only until logos are cleared (Q4). The Ministry of Defence logo is never shown (D42). | Home | ✅ |
 | `ServiceBento` | `id`, `title`, `lead?`, `pillars`, `linkLabel`, `layout?: "bento" \| "stack"`. Centred heading, then the practice areas as `rounded-lg` cards. `bento` (Home): wide, half, half, wide, three example services. `stack` (Services): every card wide, photo side alternating, the full service list in two columns. | Home, Services | ✅ |

@@ -44,6 +44,8 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Headings back to weight 500 everywhere (D49), after 600 proved too heavy; OG image and capability PDF rebuilt
 - [x] Copy pass against MCL Profile-2026 (D50): plain-text copy of the profile added; hero lead, rotating line, practice-area descriptions, advantages, client headings and the closing banner rewritten from its facts; the eight generic closing lines replaced by one default; no em dashes or banned words (checked by search); capability PDF unaffected
 - [ ] Client to approve the home FAQ answers and the pillar FAQ answers (drafted by us from the profile, not in it)
+- [x] Home about section after the reference: tagline card on the photo, narrower navy block, wider column gap, underlined link (`ArrowLink underlined`); footer shows the full tagline (short line plus "Your strategic partner in media, public relations and digital innovation.")
+- [x] Home hero shortened from about 830px to about 690px on desktop (padding only, so it is never full viewport height); phone about 725px
 - [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
 
 ## Design pass v1 (superseded by v2)

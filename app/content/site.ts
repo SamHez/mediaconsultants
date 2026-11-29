@@ -9,6 +9,9 @@ export const site = {
   shortName: "MCL",
   url: "https://mediaconsultants.co.ug",
   tagline: "Inform. Engage. Transform.",
+  /** The second half of the client's full tagline, shown under the short one. */
+  taglineSupport:
+    "Your strategic partner in media, public relations and digital innovation.",
   description:
     "Media, public relations and digital communications agency in Kampala, Uganda.",
   locale: "en_UG",

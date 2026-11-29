@@ -50,7 +50,7 @@ export function SiteFooter() {
             </p>
           </div>
           <p className="max-w-xs leading-relaxed text-surface-inverse-foreground/70">
-            {site.description}
+            {site.taglineSupport}
           </p>
         </div>
 

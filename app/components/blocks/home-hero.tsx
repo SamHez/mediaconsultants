@@ -30,7 +30,7 @@ export function HomeHero() {
       <Container className="relative">
         <div
           data-tone="inverse"
-          className="group/section flex max-w-4xl flex-col items-start gap-6 pt-48 pb-36 text-surface-inverse-foreground lg:pt-64 lg:pb-52"
+          className="group/section flex max-w-4xl flex-col items-start gap-6 pt-40 pb-24 text-surface-inverse-foreground lg:pt-52 lg:pb-36"
         >
           <h1 id="hero-title" className="text-display">
             <span className="block animate-rise anim-delay-100">
