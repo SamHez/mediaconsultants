@@ -12,7 +12,7 @@ type TestimonialGridProps = {
 
 /**
  * Approved client quotes as `rounded-2xl` cards under a centred heading: the
- * quote, then a magenta rule, the person's name, title and organisation. Two
+ * quote, then an orange rule, the person's name, title and organisation. Two
  * across, or three when there are three or more. A grid rather than a
  * carousel, so every quote is visible without interaction. Renders nothing
  * while there are no approved quotes (Q8): it is never filled with samples.

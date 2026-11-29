@@ -5,7 +5,7 @@
 <title>MCL Open Graph image</title>
 <style>
   /* Rendered to public/og/default.png at 1200x630 by scripts/make-og.mjs.
-     Colours match app/app.css: navy-900 #041A42 and magenta-500 #E3067F. */
+     Colours match app/app.css: navy-900 #0F173D and orange-400 #FA8753. */
   @font-face {
     font-family: "General Sans";
     src: url("../../app/assets/fonts/general-sans/GeneralSans-Variable.woff2") format("woff2");
@@ -20,7 +20,7 @@
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
     font-family: "DM Sans", system-ui, sans-serif;
-    background: #041a42;
+    background: #0f173d;
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -28,7 +28,7 @@
     padding: 72px 80px;
   }
   .logo { height: 64px; width: auto; align-self: flex-start; }
-  .rule { width: 72px; height: 6px; background: #e3067f; margin-bottom: 36px; }
+  .rule { width: 72px; height: 6px; background: #fa8753; margin-bottom: 36px; }
   h1 {
     font-family: "General Sans", system-ui, sans-serif;
     font-size: 88px;
@@ -37,6 +37,7 @@
     letter-spacing: -0.03em;
     max-width: 1040px;
   }
+  .accent { color: #fa8753; }
   .foot { font-size: 28px; color: rgba(255, 255, 255, 0.75); }
 </style>
 </head>
@@ -44,7 +45,7 @@
   <img class="logo" src="../../public/images/logo/logo-inverse.webp" alt="">
   <div>
     <div class="rule"></div>
-    <h1>Strategic communication. Measurable impact.</h1>
+    <h1>Strategic communication. <span class="accent">Measurable impact.</span></h1>
   </div>
   <p class="foot">Media Consultants Limited · mediaconsultants.co.ug</p>
 </body>

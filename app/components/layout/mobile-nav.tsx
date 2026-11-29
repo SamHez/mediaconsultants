@@ -104,7 +104,7 @@ export function MobileNav() {
         </nav>
 
         <div className="flex flex-col gap-3 border-t px-(--gutter) py-5">
-          <ButtonLink href={primaryCta.href} size="lg">
+          <ButtonLink href={primaryCta.href} size="lg" variant="cta">
             {primaryCta.label}
           </ButtonLink>
           <div className="grid grid-cols-2 gap-3">

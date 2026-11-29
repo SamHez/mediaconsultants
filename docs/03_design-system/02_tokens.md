@@ -1,73 +1,98 @@
-# Design tokens (v2)
+# Design tokens (v3 palette)
 
-All values are defined once in `app/app.css`. Components use the **semantic** names, never the raw scales. Tailwind's default colour palette is switched off (`--color-*: initial`), so `text-gray-500` doesn't exist and can't creep in.
+All values are defined once in `app/app.css`. Components use the **semantic** names, never the raw scales. Tailwind's default colour palette is switched off (`--color-*: initial`), so `text-gray-500` doesn't exist and can't creep in. Every token shows in the dev-only style guide at `/styleguide` (`pnpm dev` only).
 
-v2 (D28, D29) replaced the periwinkle blue `#4462EF` and Host Grotesk with a palette taken from the logo and General Sans headings. You can see every token in the dev-only style guide at `/styleguide` (`pnpm dev` only).
+## Colour (D44)
 
-## Colour
+Navy and orange, sampled from the client's reference: navy `#0F173D`, orange `#ED743B`, rust link `#B84416`, light ground `#F5F6FA`. It replaces the logo navy and magenta palette (D28). Magenta now lives only inside the logo. Contrast below is WCAG 2.2, measured on the hex values.
 
-Contrast was measured with WCAG 2.2 formulas.
+### How the colours are used
 
-### Navy (OKLCH, hue 260.5, from the logo)
+Like the reference: navy carries the structure, and orange shows up in every section in small, consistent roles, so the pages read as one system.
 
-| Step | OKLCH | Hex | On white | On navy-900 | Use |
-|---|---|---|---|---|---|
-| 50 | `oklch(0.974 0.008 260.5)` | `#F3F7FC` | — | 15.85 | `surface-subtle`, `secondary`, `accent` |
-| 100 | `oklch(0.945 0.016 260.5)` | `#E7EDF8` | — | 14.51 | |
-| 200 | `oklch(0.89 0.03 260.5)` | `#D0DCEF` | — | 12.31 | text selection |
-| 300 | `oklch(0.8 0.05 260.5)` | `#ACBFDF` | — | 9.15 | |
-| 400 | `oklch(0.68 0.075 260.5)` | `#7E99C7` | 2.89 | 5.90 | muted text on navy, if needed |
-| 500 | `oklch(0.56 0.105 260.5)` | `#5074B2` | 4.69 | 3.64 | focus `ring` on light grounds |
-| 600 | `oklch(0.46 0.125 260.5)` | `#2C559D` | 7.26 | — | |
-| 700 | `oklch(0.37 0.12 260.5)` | `#163C7E` | 10.60 | — | `primary-hover` |
-| 800 | `oklch(0.3 0.105 260.5)` | `#0A2A61` | 13.85 | — | `surface-inverse-raised` |
-| **900** | `oklch(0.229 0.081 260.5)` | **`#041A42`** | **17.05** | — | **logo navy: `primary`, `surface-inverse`** |
-| 950 | `oklch(0.18 0.06 260.5)` | `#03102B` | 18.87 | — | (reserved) |
+| Role | Colour | Where |
+|---|---|---|
+| Text, headings, quiet buttons | navy-900 | everywhere on light grounds |
+| Dark bands | navy-900, cards on navy-800 | hero, `WhyMcl`, values, photo headers, footer |
+| The main call to action | orange-500 fill, navy label | header button, hero, mobile menu. One per view |
+| Marks | orange-600 (orange-400 on navy) | active nav bar, rules, ticks, footer icons, focus ring |
+| Eyebrows, highlighted words | orange-700 (orange-400 on navy) | section eyebrows, the hero's second line |
+| Icon circles | orange-100 fill, orange-600 icon | `IconBox`, Services menu |
+| Light ground | neutral-50 `#F5F6FA` | alternates with white |
+| Warm ground | orange-100 | the closing `FooterCta` panel, so pages don't end on two navy blocks |
 
-### Magenta (from the logo)
+Inside any `data-tone="inverse"` element, `brand-accent`, `brand-accent-strong` and `ring` switch to orange-400 automatically (base layer in `app.css`), so components need no dark-ground variant for them.
 
-| Step | OKLCH | Hex | On white | On navy-900 | Use |
-|---|---|---|---|---|---|
-| 500 | `oklch(0.596 0.241 357.8)` | `#E3067F` | 4.57 | 3.73 | `brand-accent`: marks, rules and icons only |
-| 600 | `oklch(0.535 0.217 356.6)` | `#C40470` | 5.84 | — | `brand-accent-strong`: the rare magenta text on white |
+### Navy (OKLCH, hue 270.4)
 
-Magenta is never a large fill, a button or body text. On navy it passes 3:1 and is fine for icons and rules, but it isn't text-safe there.
+| Step | Hex | On white | Use |
+|---|---|---|---|
+| 50 | `#F5F7FC` | — | `secondary`, `accent` (hover fills) |
+| 100 | `#E9EEF9` | — | `surface-tint` |
+| 200 | `#D5DCF1` | — | (12.67 on navy-900: text on navy if needed) |
+| 300 | `#B4C0E2` | — | |
+| 400 | `#8999CB` | 2.81 | |
+| 500 | `#5E71AF` | 4.71 | |
+| 600 | `#415395` | 7.25 | |
+| 700 | `#2C3A74` | 10.69 | `primary-hover` |
+| 800 | `#1E2958` | 13.88 | `surface-inverse-raised` |
+| **900** | **`#0F173D`** | **17.35** | **`foreground`, `primary`, `surface-inverse`** |
+| 950 | `#070C27` | 19.25 | (reserved) |
+
+### Orange (OKLCH, hue 43.8)
+
+| Step | Hex | On white | On navy-900 | Use |
+|---|---|---|---|---|
+| 50 | `#FFF4F0` | — | — | |
+| 100 | `#FFE9E0` | — | — | `surface-accent` |
+| 200 | `#FFD3C1` | — | — | text selection |
+| 300 | `#FFAE8B` | — | — | |
+| 400 | `#FA8753` | 2.43 | 7.15 | `cta-hover`; accent text, marks and ring on navy |
+| **500** | **`#ED743B`** | 2.93 | 5.92 | **`cta`** (navy label 5.92:1; white fails at 2.93) |
+| 600 | `#D65B1A` | 3.91 | 4.44 | `brand-accent`, `ring` (3.62 on neutral-50, 3.35 on orange-100) |
+| 700 | `#B84416` | 5.42 | — | `brand-accent-strong` (5.02 on neutral-50, 4.64 on orange-100) |
+| 800 | `#893A11` | 7.84 | — | |
+| 900 | `#672B0E` | 10.89 | — | |
+
+Orange-500 is a fill only. It is never text, and never a mark on white (2.93:1).
 
 ### Neutrals (tinted toward the navy hue)
 
 | Step | Hex | On white | Use |
 |---|---|---|---|
-| 25 | — | — | (reserved) |
-| 50 | — | — | `muted` fills |
-| 100 | — | — | hover fills |
-| 200 | `#DDE0E4` | 1.32 | `border` hairlines |
-| 450 | `#8D929B` | 3.13 | `input` borders (meets 3:1) |
-| 600 | `#555B65` | 6.84 | `muted-foreground` |
-| 800 | — | — | strong secondary text |
-| 900 | `#0E1624` | 18.12 | `foreground`: body and heading text |
+| 50 | `#F5F6FA` | — | `surface-subtle`, `muted` |
+| 100 | `#EBEDF2` | — | |
+| 200 | `#DFE1E8` | 1.31 | `border` hairlines |
+| 300 | `#CACDD7` | — | |
+| 450 | `#8D92A0` | 3.11 | `input` borders (meets 3:1) |
+| 500 | `#6E7484` | 4.67 | (not on grey grounds) |
+| 600 | `#575D6F` | 6.56 | `muted-foreground` (6.08 on neutral-50, 5.62 on orange-100) |
+| 800 | `#2C3245` | 12.73 | |
 
 ### Semantic tokens (what components use)
 
 | Token | Value | Use |
 |---|---|---|
-| `background` / `foreground` | white / neutral-900 | page |
-| `primary` / `primary-foreground` | navy-900 / white | main buttons, links, key emphasis |
+| `background` / `foreground` | white / navy-900 | page |
+| `primary` / `primary-foreground` | navy-900 / white | default buttons, links |
 | `primary-hover` | navy-700 | hover and pressed state |
+| `cta` / `cta-foreground` / `cta-hover` | orange-500 / navy-900 / orange-400 | Button `variant="cta"`: the main call to action |
 | `secondary` / `secondary-foreground` | navy-50 / navy-900 | secondary buttons |
-| `accent` / `accent-foreground` | navy-50 / navy-900 | hover rows, menu highlights |
-| `brand-accent` | magenta-500 | active nav underline, short rules, icons on navy |
-| `brand-accent-strong` | magenta-600 | magenta text on white (rare) |
+| `accent` / `accent-foreground` | navy-50 / navy-900 | hover rows, menu highlights (shadcn's name; not the orange) |
+| `brand-accent` | orange-600 (orange-400 on navy) | marks, icons, rules |
+| `brand-accent-strong` | orange-700 (orange-400 on navy) | orange text |
 | `muted` / `muted-foreground` | neutral-50 / neutral-600 | quiet fills, secondary text |
-| `surface-subtle` | navy-50 | the one light section ground |
-| `surface-inverse` / `surface-inverse-foreground` | navy-900 / white | hero overlay, dark bands, footer |
-| `surface-inverse-raised` | navy-800 | raised cards inside navy sections |
-| `surface-accent` | magenta-50 | the one pale accent card in the home hero (D35) |
+| `surface-subtle` | neutral-50 | light section ground |
+| `surface-tint` | navy-100 | a cool step above subtle |
+| `surface-accent` | orange-100 | icon circles, the `FooterCta` panel |
+| `surface-inverse` / `surface-inverse-foreground` | navy-900 / white | dark bands, photo headers, footer |
+| `surface-inverse-raised` | navy-800 | cards inside navy sections |
 | `border` | neutral-200 | dividers, card outlines |
 | `input` | neutral-450 | form-control borders |
-| `ring` | navy-500 (white on `inverse` and `brand` grounds) | focus ring |
-| `destructive` / `success` / `warning` | unchanged from v1 | form states |
+| `ring` | orange-600 (orange-400 on navy) | focus ring and focused input border |
+| `destructive` / `success` / `warning` | red / green / amber | form states |
 
-White text on navy uses opacity steps: `/75` for secondary text (9.9:1) and `/60` for borders.
+White text on navy uses opacity steps: `/75` for secondary text and `/60` for borders.
 
 ## Typography: General Sans and DM Sans
 
@@ -109,7 +134,7 @@ Rules:
 | Grid | 12 columns, gap `1.5rem` mobile, `2rem` desktop | page layouts |
 | Breakpoints | `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280 | Tailwind defaults |
 
-`Section` tones: `default` (white), `subtle` (navy-50) and `inverse` (navy-900). The v1 `tint` and `brand` tones were removed; raised navy (`surface-inverse-raised`) is used only by `FooterCta`.
+`Section` tones: `default` (white), `subtle` (neutral-50) and `inverse` (navy-900). The v1 `tint` and `brand` tones were removed; raised navy (`surface-inverse-raised`) is used only by `FooterCta`.
 
 ## Radius
 
@@ -119,7 +144,7 @@ Rules:
 
 | Token | Value | Use |
 |---|---|---|
-| `shadow-overlay` | `0 8px 24px oklch(0.229 0.081 260.5 / 0.12)` | dropdowns, sheet, dialog |
+| `shadow-overlay` | `0 8px 24px oklch(0.223 0.073 270.4 / 0.12)` | dropdowns, sheet, dialog |
 | (none) | — | cards and sections use borders instead |
 
 ## Motion
@@ -135,4 +160,4 @@ There are no entrance animations. Everything is cut to near zero under `prefers-
 
 ## Focus
 
-`outline: 2px solid var(--ring); outline-offset: 2px;` on `:focus-visible`, applied globally in the base layer. Inside `data-tone="inverse"` (dark sections, the footer, and the header while it is transparent) the outline turns white. Components never remove it.
+`outline: 2px solid var(--ring); outline-offset: 2px;` on `:focus-visible`, applied globally in the base layer. The ring is orange: orange-600 on light grounds (3.6:1 or more), orange-400 inside `data-tone="inverse"` (7.15:1). Components never remove it.

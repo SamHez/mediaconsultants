@@ -9,12 +9,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        // The main call to action: orange with a navy label. One per view.
+        cta: "bg-cta text-cta-foreground hover:bg-cta-hover",
         secondary: "bg-secondary text-secondary-foreground hover:bg-primary/10",
         outline: "border-input bg-background text-foreground hover:bg-muted",
         ghost: "text-foreground hover:bg-muted",
         link: "h-auto rounded-none p-0 text-primary underline-offset-4 hover:underline",
         destructive: "bg-destructive text-white hover:bg-destructive/90",
-        // For use on blue (brand) and dark (inverse) bands.
+        // For use on navy (inverse) bands.
         inverse: "bg-white text-primary hover:bg-secondary",
         "inverse-outline": "border-white/60 text-white hover:bg-white/10",
       },

@@ -40,7 +40,8 @@ export function HomeHero() {
                 key={line}
                 className={cn(
                   "block animate-rise",
-                  titleDelays[index] ?? "anim-delay-200"
+                  titleDelays[index] ?? "anim-delay-200",
+                  index === homeHero.accentLine && "text-brand-accent-strong"
                 )}
               >
                 {line}
@@ -51,11 +52,7 @@ export function HomeHero() {
             {homeHero.lead}
           </p>
           <div className="mt-2 flex animate-rise flex-wrap items-center gap-3 anim-delay-400">
-            <ButtonLink
-              href={homeHero.primary.href}
-              size="lg"
-              variant="inverse"
-            >
+            <ButtonLink href={homeHero.primary.href} size="lg" variant="cta">
               {homeHero.primary.label}
               <HugeiconsIcon icon={ArrowUpRight03Icon} aria-hidden="true" />
             </ButtonLink>

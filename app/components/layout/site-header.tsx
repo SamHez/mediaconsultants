@@ -22,7 +22,7 @@ import { primaryCta, primaryNav, servicesMenu } from "~/content/site"
 import { cn } from "~/lib/utils"
 
 // Quiet navy links that fill with a soft background on hover; the current page
-// gets full ink and a short magenta bar under the label.
+// gets full ink and a short orange bar under the label.
 const navLink = cn(
   "relative inline-flex h-10 items-center rounded-lg px-3.5 text-sm font-medium text-foreground/70 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
   "after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0",
@@ -118,7 +118,7 @@ export function SiteHeader() {
                                   }
                                   className="h-full items-start gap-4 p-4 hover:bg-secondary focus:bg-secondary"
                                 >
-                                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-tint text-primary">
+                                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-accent text-brand-accent">
                                     <PillarIcon
                                       name={pillar.icon}
                                       className="size-5"
@@ -174,6 +174,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <ButtonLink
               href={primaryCta.href}
+              variant="cta"
               className="hidden sm:inline-flex"
             >
               {primaryCta.label}

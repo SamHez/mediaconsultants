@@ -10,7 +10,7 @@ Added with `pnpm dlx shadcn@latest add <name>`. Swap any lucide icon imports for
 
 | Component | Variants and notes | Used by | Status |
 |---|---|---|---|
-| `button` | variant: `default` (primary), `secondary`, `outline`, `ghost`, `link`, `inverse` (white, on navy grounds and photo headers), `inverse-outline`. size: `sm`, `default`, `lg`, `icon`. Links styled as buttons use the Base UI `render` prop: `<Button render={<Link to="/contact" />}>`. | everywhere | ✅ |
+| `button` | variant: `default` (navy), `cta` (orange with a navy label: the main call to action, one per view), `secondary`, `outline`, `ghost`, `link`, `inverse` (white, on navy grounds and photo headers), `inverse-outline`. size: `sm`, `default`, `lg`, `icon`. Links styled as buttons use the Base UI `render` prop: `<Button render={<Link to="/contact" />}>`. | everywhere | ✅ |
 | `badge` | `default`, `secondary`, `outline`, `muted`, `inverse` (on navy and photo headers) | case study tags, sector labels, Insights pillar labels | ✅ |
 | `input` | 44px tall on mobile | contact form | ✅ |
 | `textarea` | | contact form | ✅ |
@@ -31,8 +31,8 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 |---|---|---|---|
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
 | `Section` | `tone: "default" \| "subtle" \| "inverse"`, `spacing: "default" \| "compact" \| "top" \| "none"`, plus `id` and `aria-labelledby`. `top` clears the fixed island header for a section that opens the page (404). The v1 `tint` and `brand` tones were removed. | Vertical rhythm and background for every page section | ✅ |
-| `SiteHeader` | — | The island (D34): a white `rounded-xl` bar with a border and `shadow-overlay`, inset from the window and aligned to the container, fixed over the photo header. Logo, 14px links with a magenta bar under the current page, the Services menu (pillar icons, blurb, "All services") dropping 10px below the bar, phone number from `xl`, and the navy main button. | ✅ |
-| `MobileNav` | — | Sheet with nav links, the main button, call and WhatsApp. Its trigger sits inside the island. | ✅ |
+| `SiteHeader` | — | The island (D34): a white `rounded-xl` bar with a border and `shadow-overlay`, inset from the window and aligned to the container, fixed over the photo header. Logo, 14px links with an orange bar under the current page, the Services menu (pillar icons in peach circles, blurb, "All services") dropping 10px below the bar, phone number from `xl`, and the orange `cta` button. | ✅ |
+| `MobileNav` | — | Sheet with nav links, the orange `cta` button, call and WhatsApp. Its trigger sits inside the island. | ✅ |
 | `SiteFooter` | — | Light (D35). Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
 | `SkipLink` | — | "Skip to content". The first focusable element on every page. | ✅ |
 | `Breadcrumbs` | `items` | Inner pages. Also feeds the BreadcrumbList JSON-LD. | ✅ |
@@ -49,7 +49,7 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `Prose` | `children` | Long text, used for privacy and Insights posts | ✅ |
 | `PillarIcon` | `name` | The icon for one of the four practice areas. | ✅ |
 | `ContentIcon` | `name: IconName` | Maps icon names used in `app/content/` (`content/icons.ts`) to Remix line icons, so content stays plain data. | ✅ |
-| `IconBox` | `children`, `tinted?` | The one icon treatment: a small square with a hairline border, navy icon on light grounds, magenta icon on inverse sections. `tinted` fills it with the light section tint (sector cards). Never a tinted circle. | ✅ |
+| `IconBox` | `children` | The one icon treatment: a round peach badge (`surface-accent`) with an orange icon (`brand-accent`). Inside navy sections it becomes a faint white fill with the bright orange. | ✅ |
 | `FeatureGrid` | `items`, `columns?: 2 \| 3 \| 4`, `cards?` | Parallel points with an `IconBox`, a title and one line: advantages, values, purpose. `cards` puts each on a `rounded-2xl` card (raised navy inside inverse sections). | ✅ |
 | `ServiceCard` | `pillar`, `linkLabel`, `examples?`, `headingLevel?` | One practice area: 16:9 photo, pillar icon, title (the whole card links through it), summary, optional example services with magenta checks, link label. `rounded-2xl`. | ✅ |
 | `ButtonLink` | `href`, `external?`, `download?`, plus every Button prop | A Button that renders a router `Link` (or a plain anchor for `tel:`, `mailto:`, outside URLs and `download` files such as the capability statement PDF). Use it for every link that looks like a button. | ✅ |
@@ -79,7 +79,7 @@ Blocks take content through props, so they're reusable across pages.
 | `TeamGrid` | `id`, `title`, `lead?`, `people` | Heading and line on the left (sticky on wide screens); each person as a `rounded-2xl` card with a magenta rule, name and title on the right. No photo boxes until headshots arrive (D31). | About | ✅ |
 | `CredentialsPanel` | `id`, `tone?` | Heading, line and a "Download capability statement" button on the left (D41); legal name, registration number, TIN, classification, team size and head office as label and value rows inside a `rounded-2xl` card. Copy in `credentialsCopy` and `content/capability.ts`. | About | ✅ |
 | `FaqList` | `id`, `faqs`, `title?`, `lead?`, `link?`. Heading, line and link on the left; the accordion on the right. | Home, service pillar pages | ✅ |
-| `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded navy panel inside the content width above the light footer (D35): heading and lead; main button, WhatsApp and the phone number. | Every page except Contact | ✅ |
+| `FooterCta` | `id`, `title`, `lead?`, `briefHref?` | A rounded peach panel (`surface-accent`) inside the content width above the navy footer (D44): heading and lead on the left; the navy main button and WhatsApp on the right. | Every page except Contact | ✅ |
 | `ContactForm` | All form fields (see the Contact spec), validation, honeypot, status messages | Contact | ✅ |
 | `ContactDetails` | — | Heading and line, then phone, WhatsApp, email, head office and opening hours as `ContactMethod` rows, and a "Get directions" link to Google Maps. Copy in `content/contact.ts`. | Contact | ✅ |
 | `NotFound` | — | The 404 page: a `subtle` `Section spacing="top"` with one centred `rounded-2xl` card (compass `IconBox`, H1, a line with the phone number, three buttons). Used by the catch-all route (and so by the prerendered `/404`). Copy in `content/utility.ts`. | 404 | ✅ |

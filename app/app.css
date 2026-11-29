@@ -70,13 +70,13 @@
   --container-heading: 22ch;
   --container-menu: 46rem;
 
-  --shadow-overlay: 0 8px 24px oklch(0.229 0.081 260.5 / 0.12);
+  --shadow-overlay: 0 8px 24px oklch(0.223 0.073 270.4 / 0.12);
   --shadow-card:
-    0 1px 2px oklch(0.229 0.081 260.5 / 0.04),
-    0 4px 16px oklch(0.229 0.081 260.5 / 0.06);
+    0 1px 2px oklch(0.223 0.073 270.4 / 0.04),
+    0 4px 16px oklch(0.223 0.073 270.4 / 0.06);
   --shadow-card-hover:
-    0 2px 4px oklch(0.229 0.081 260.5 / 0.05),
-    0 12px 32px oklch(0.229 0.081 260.5 / 0.1);
+    0 2px 4px oklch(0.223 0.073 270.4 / 0.05),
+    0 12px 32px oklch(0.223 0.073 270.4 / 0.1);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-marquee: marquee 48s linear infinite;
@@ -132,42 +132,55 @@
 :root {
   color-scheme: light;
 
-  /* Navy, hue 260.5, from the logo. 900 is the logo navy, #041A42. */
-  --navy-50: oklch(0.974 0.008 260.5);
-  --navy-100: oklch(0.945 0.016 260.5);
-  --navy-200: oklch(0.89 0.03 260.5);
-  --navy-300: oklch(0.8 0.05 260.5);
-  --navy-400: oklch(0.68 0.075 260.5);
-  --navy-500: oklch(0.56 0.105 260.5);
-  --navy-600: oklch(0.46 0.125 260.5);
-  --navy-700: oklch(0.37 0.12 260.5);
-  --navy-800: oklch(0.3 0.105 260.5);
-  --navy-900: oklch(0.229 0.081 260.5);
-  --navy-950: oklch(0.18 0.06 260.5);
+  /*
+    Palette v3: navy and orange, sampled from the client's reference
+    (navy #0F173D, orange #ED743B, rust #B84416, ground #F5F6FA). Every
+    pairing in docs/03_design-system/02_tokens.md was measured with WCAG 2.2.
+  */
 
-  /* Magenta, hue 357.8, from the logo. 500 is #E3057F. Accent marks only. */
-  --magenta-50: oklch(0.97 0.015 357.8);
-  --magenta-100: oklch(0.93 0.04 357.8);
-  --magenta-500: oklch(0.596 0.241 357.8);
-  --magenta-600: oklch(0.535 0.217 356.6);
+  /* Navy, hue 270.4. 900 is the reference navy, #0F173D. */
+  --navy-50: oklch(0.975 0.008 270.4);
+  --navy-100: oklch(0.948 0.016 270.4);
+  --navy-200: oklch(0.895 0.03 270.4);
+  --navy-300: oklch(0.81 0.05 270.4);
+  --navy-400: oklch(0.69 0.075 270.4);
+  --navy-500: oklch(0.56 0.1 270.4);
+  --navy-600: oklch(0.46 0.11 270.4);
+  --navy-700: oklch(0.37 0.1 270.4);
+  --navy-800: oklch(0.3 0.085 270.4);
+  --navy-900: oklch(0.223 0.073 270.4);
+  --navy-950: oklch(0.17 0.055 270.4);
 
-  /* Neutrals, tinted toward the navy hue */
-  --neutral-25: oklch(0.985 0.003 260.5);
-  --neutral-50: oklch(0.97 0.004 260.5);
-  --neutral-100: oklch(0.94 0.005 260.5);
-  --neutral-200: oklch(0.905 0.007 260.5);
-  --neutral-450: oklch(0.66 0.014 260.5);
-  --neutral-600: oklch(0.47 0.018 260.5);
-  --neutral-800: oklch(0.3 0.025 260.5);
-  --neutral-900: oklch(0.2 0.03 260.5);
+  /* Orange, hue 43.8. 500 is the reference button, #ED743B; 700 is the
+     reference link, #B84416. */
+  --orange-50: oklch(0.975 0.013 43.8);
+  --orange-100: oklch(0.948 0.027 43.8);
+  --orange-200: oklch(0.9 0.055 43.8);
+  --orange-300: oklch(0.82 0.107 43.8);
+  --orange-400: oklch(0.74 0.155 43.8);
+  --orange-500: oklch(0.692 0.165 43.8);
+  --orange-600: oklch(0.62 0.17 43.8);
+  --orange-700: oklch(0.541 0.16 39.3);
+  --orange-800: oklch(0.45 0.12 43.8);
+  --orange-900: oklch(0.37 0.095 43.8);
+
+  /* Neutrals, tinted toward the navy hue. 50 is the reference ground. */
+  --neutral-50: oklch(0.973 0.005 270.4);
+  --neutral-100: oklch(0.945 0.007 270.4);
+  --neutral-200: oklch(0.91 0.01 270.4);
+  --neutral-300: oklch(0.85 0.014 270.4);
+  --neutral-450: oklch(0.66 0.022 270.4);
+  --neutral-500: oklch(0.56 0.026 270.4);
+  --neutral-600: oklch(0.48 0.03 270.4);
+  --neutral-800: oklch(0.32 0.035 270.4);
 
   /* Semantic tokens (these are what components use) */
   --background: oklch(1 0 0);
-  --foreground: var(--neutral-900);
+  --foreground: var(--navy-900);
   --card: oklch(1 0 0);
-  --card-foreground: var(--neutral-900);
+  --card-foreground: var(--navy-900);
   --popover: oklch(1 0 0);
-  --popover-foreground: var(--neutral-900);
+  --popover-foreground: var(--navy-900);
   --primary: var(--navy-900);
   --primary-foreground: oklch(1 0 0);
   --primary-hover: var(--navy-700);
@@ -177,21 +190,27 @@
   --muted-foreground: var(--neutral-600);
   --accent: var(--navy-50);
   --accent-foreground: var(--navy-900);
-  --brand-accent: var(--magenta-500);
-  --brand-accent-strong: var(--magenta-600);
-  --destructive: oklch(0.55 0.2 27);
+  /* The main call to action: orange fill, navy label (white fails on it). */
+  --cta: var(--orange-500);
+  --cta-foreground: var(--navy-900);
+  --cta-hover: var(--orange-400);
+  /* Marks, icons and rules (3:1 or more on every ground). */
+  --brand-accent: var(--orange-600);
+  /* Orange text: eyebrows, the odd highlighted word (4.5:1 or more). */
+  --brand-accent-strong: var(--orange-700);
+  --destructive: oklch(0.55 0.2 25);
   --success: oklch(0.52 0.13 150);
   --warning: oklch(0.55 0.119 70);
   --border: var(--neutral-200);
   --input: var(--neutral-450);
-  --ring: var(--navy-500);
-  --surface-subtle: var(--navy-50);
-  /* A step stronger than subtle: the fill behind icons. */
+  --ring: var(--orange-600);
+  --surface-subtle: var(--neutral-50);
+  /* A cool step stronger than subtle. */
   --surface-tint: var(--navy-100);
+  /* Peach: icon circles and the closing call-to-action panel. */
+  --surface-accent: var(--orange-100);
   --surface-inverse: var(--navy-900);
   --surface-inverse-raised: var(--navy-800);
-  /* Pale magenta: the one accent card on Home (D35). */
-  --surface-accent: var(--magenta-50);
   --surface-inverse-foreground: oklch(1 0 0);
 
   --radius: 0.5rem;
@@ -221,6 +240,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-strong: var(--brand-accent-strong);
   --color-destructive: var(--destructive);
@@ -368,13 +390,17 @@
     outline-offset: 2px;
   }
 
-  /* On navy grounds the navy ring would disappear, so it turns white. */
-  [data-tone="inverse"] :focus-visible {
-    outline-color: var(--surface-inverse-foreground);
+  /* Inside navy grounds (dark sections, photo headers, the footer) the accent
+     tokens step up to the bright orange, so marks, eyebrows and the focus
+     ring stay vivid without each component needing a dark-ground variant. */
+  [data-tone="inverse"] {
+    --brand-accent: var(--orange-400);
+    --brand-accent-strong: var(--orange-400);
+    --ring: var(--orange-400);
   }
 
   ::selection {
-    background: var(--navy-200);
+    background: var(--orange-200);
     color: var(--navy-900);
   }
 

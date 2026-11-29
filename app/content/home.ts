@@ -8,6 +8,8 @@ import { site } from "~/content/site"
 
 export const homeHero = {
   titleLines: ["Strategic communication.", "Measurable impact."],
+  /** Which headline line is set in the accent orange. */
+  accentLine: 1,
   lead: "We combine media practice with modern ICT to help government institutions, companies and growing brands across Uganda shape public perception and stay visible.",
   primary: { label: "Start a project", href: "/contact" },
   secondary: { label: "Our services", href: "/services" },

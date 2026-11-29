@@ -14,9 +14,10 @@ type FooterCtaProps = {
 }
 
 /**
- * The closing call to action (layout after Flux, D35): a rounded navy panel
- * inside the content width, just above the light footer. Heading and a line
- * on the left; the main button and WhatsApp on the right.
+ * The closing call to action: a rounded peach panel inside the content width,
+ * just above the navy footer, so the page doesn't end on two navy blocks.
+ * Heading and a line on the left; the navy main button and WhatsApp on the
+ * right.
  * Every page ends with it except Contact.
  */
 export function FooterCta({
@@ -28,23 +29,18 @@ export function FooterCta({
   return (
     <section aria-labelledby={id} className="py-(--section-y-compact)">
       <Container>
-        <div
-          data-tone="inverse"
-          className="group/section grid reveal gap-10 rounded-3xl bg-surface-inverse px-6 py-12 text-surface-inverse-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16"
-        >
+        <div className="grid reveal gap-10 rounded-3xl bg-surface-accent px-6 py-12 text-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16">
           <div className="flex flex-col gap-4 lg:col-span-6">
             <h2 id={id} className="max-w-heading text-h2">
               {title}
             </h2>
             {lead ? (
-              <p className="max-w-md text-surface-inverse-foreground/75">
-                {lead}
-              </p>
+              <p className="max-w-md text-muted-foreground">{lead}</p>
             ) : null}
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <ButtonLink href={briefHref} size="lg" variant="inverse">
+              <ButtonLink href={briefHref} size="lg">
                 {primaryCta.label}
                 <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
               </ButtonLink>
@@ -52,7 +48,7 @@ export function FooterCta({
                 href={site.phone.whatsapp}
                 external
                 size="lg"
-                variant="inverse-outline"
+                variant="outline"
               >
                 <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
                 {contactPrompts.whatsapp}

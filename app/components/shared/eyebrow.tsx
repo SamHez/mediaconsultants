@@ -1,9 +1,9 @@
 import { cn } from "~/lib/utils"
 
 /**
- * The small uppercase label above a section heading ("Our clients"). Magenta
- * on light grounds, brighter magenta inside inverse sections. It takes the
- * alignment of its parent.
+ * The small uppercase label above a section heading ("Our clients"). Rust
+ * orange on light grounds; inside navy sections the token steps up to the
+ * bright orange on its own. It takes the alignment of its parent.
  */
 export function Eyebrow({
   children,
@@ -16,7 +16,6 @@ export function Eyebrow({
     <p
       className={cn(
         "text-sm font-medium tracking-wide text-brand-accent-strong uppercase",
-        "group-data-[tone=inverse]/section:text-brand-accent",
         className
       )}
     >

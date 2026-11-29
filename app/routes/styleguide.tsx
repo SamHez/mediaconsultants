@@ -32,32 +32,46 @@ export function meta() {
 const swatches = [
   {
     name: "primary",
-    note: "logo navy · buttons, links",
+    note: "navy-900 #0F173D · text, dark bands, quiet buttons",
     className: "bg-primary",
   },
   { name: "primary-hover", note: "navy-700", className: "bg-primary-hover" },
   {
     name: "surface-inverse-raised",
-    note: "navy-800 · footer contact block",
+    note: "navy-800 · cards inside navy sections",
     className: "bg-surface-inverse-raised",
   },
   {
+    name: "cta",
+    note: "orange-500 #ED743B · the main call to action, navy label",
+    className: "bg-cta",
+  },
+  {
     name: "brand-accent",
-    note: "magenta · marks only",
+    note: "orange-600 · marks, icons, rules, focus ring",
     className: "bg-brand-accent",
   },
   {
+    name: "brand-accent-strong",
+    note: "orange-700 #B84416 · eyebrows, orange text",
+    className: "bg-brand-accent-strong",
+  },
+  {
+    name: "surface-accent",
+    note: "orange-100 · icon circles, closing panel",
+    className: "bg-surface-accent",
+  },
+  {
     name: "surface-subtle",
-    note: "navy-50 · light sections",
+    note: "neutral-50 #F5F6FA · light sections",
     className: "bg-surface-subtle",
   },
-  { name: "foreground", note: "body text", className: "bg-foreground" },
   {
     name: "muted-foreground",
-    note: "secondary text",
+    note: "neutral-600 · secondary text",
     className: "bg-muted-foreground",
   },
-  { name: "border", note: "hairlines", className: "bg-border" },
+  { name: "border", note: "neutral-200 · hairlines", className: "bg-border" },
 ] as const
 
 const typeScale = [
@@ -188,7 +202,7 @@ export default function Styleguide() {
           Buttons and cards on light
         </h2>
         <div className="flex flex-wrap items-center gap-3">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/contact" size="lg" variant="cta">
             Request a consultation
             <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" />
           </ButtonLink>
@@ -225,8 +239,8 @@ export default function Styleguide() {
           The light section ground
         </h2>
         <p className="max-w-prose text-muted-foreground">
-          navy-50 replaces both v1 light grounds (neutral-25 and the periwinkle
-          tint).
+          neutral-50 (#F5F6FA), a cool grey taken from the reference. It
+          alternates with white; navy and peach are the two accent grounds.
         </p>
       </Section>
 
@@ -238,7 +252,7 @@ export default function Styleguide() {
               Media practice and technology, with research behind every plan
             </h2>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/contact" size="lg" variant="inverse">
+              <ButtonLink href="/contact" size="lg" variant="cta">
                 Request a consultation
               </ButtonLink>
               <ButtonLink href="/services" size="lg" variant="inverse-outline">
@@ -265,7 +279,7 @@ export default function Styleguide() {
       <FooterCta
         id="sg-raised"
         title="Talk to us about your next campaign"
-        lead="FooterCta on raised navy. Every page ends with it except Contact."
+        lead="FooterCta on peach. Every page ends with it except Contact."
       />
     </main>
   )

@@ -7,7 +7,7 @@
 // SSR module loader. The page is printed by the Chrome or Edge already
 // installed on the machine, the same way scripts/make-og.mjs works.
 //
-// Colours match app/app.css (navy-900 #041A42, magenta-500 #E3067F), written
+// Colours match app/app.css (navy-900 #0F173D, orange-600 #D65B1A), written
 // as hex because this HTML lives outside the site's Tailwind tokens.
 
 import { execFileSync } from "node:child_process"
@@ -104,7 +104,7 @@ const html = `<!doctype html>
     font-family: "DM Sans", system-ui, sans-serif;
     font-size: 8.4pt;
     line-height: 1.42;
-    color: #1f2633;
+    color: #0f173d;
   }
   .page {
     width: 210mm;
@@ -117,15 +117,15 @@ const html = `<!doctype html>
   }
   .page:last-child { page-break-after: auto; break-after: auto; }
   .band {
-    background: #041a42;
+    background: #0f173d;
     color: #fff;
     padding: 10mm 16mm 8mm;
   }
   .band .top { display: flex; justify-content: space-between; align-items: center; }
   .band img { height: 11mm; width: auto; }
   .band .tag { font-size: 8.5pt; color: rgba(255,255,255,.75); letter-spacing: .02em; }
-  .rule { width: 14mm; height: 1.2mm; background: #e3067f; border-radius: 1mm; margin: 6mm 0 3mm; }
-  h1, h2, h3 { font-family: "General Sans", system-ui, sans-serif; font-weight: 500; color: #041a42; letter-spacing: -.01em; }
+  .rule { width: 14mm; height: 1.2mm; background: #d65b1a; border-radius: 1mm; margin: 6mm 0 3mm; }
+  h1, h2, h3 { font-family: "General Sans", system-ui, sans-serif; font-weight: 500; color: #0f173d; letter-spacing: -.01em; }
   .band h1 { color: #fff; font-size: 24pt; line-height: 1.05; letter-spacing: -.02em; }
   .band .sub { margin-top: 2.5mm; font-size: 10pt; color: rgba(255,255,255,.8); }
   .body { flex: 1; padding: 7mm 16mm 0; display: flex; flex-direction: column; gap: 5mm; }
@@ -133,15 +133,15 @@ const html = `<!doctype html>
     font-size: 11.5pt;
     margin-bottom: 2mm;
     padding-bottom: 1.2mm;
-    border-bottom: .3mm solid #e2e6ee;
+    border-bottom: .3mm solid #dfe1e8;
   }
   h3 { font-size: 9.4pt; margin-bottom: 1mm; }
   .lead { font-size: 9.6pt; line-height: 1.5; }
   .split { display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; align-items: start; }
-  .glance { background: #f3f5fa; border-radius: 3mm; padding: 4mm 5mm; }
+  .glance { background: #f5f6fa; border-radius: 3mm; padding: 4mm 5mm; }
   .glance h2 { border: 0; padding: 0; margin-bottom: 2mm; }
   dl { display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; row-gap: 1.6mm; }
-  dt { color: #5b6478; }
+  dt { color: #575d6f; }
   dd { font-weight: 500; }
   .glance dl { grid-template-columns: 1fr; row-gap: 0; }
   .glance dt { margin-top: 1.5mm; font-size: 7.6pt; }
@@ -149,29 +149,29 @@ const html = `<!doctype html>
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
-  .card { border: .3mm solid #e2e6ee; border-radius: 3mm; padding: 3mm 4mm; }
+  .card { border: .3mm solid #dfe1e8; border-radius: 3mm; padding: 3mm 4mm; }
   .card ul { list-style: none; margin-top: 1mm; }
   .card li { padding-left: 3.2mm; position: relative; margin-top: .3mm; }
   .card li::before {
     content: ""; position: absolute; left: 0; top: 1.7mm;
-    width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #e3067f;
+    width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #d65b1a;
   }
-  .muted { color: #5b6478; }
+  .muted { color: #575d6f; }
   .num {
     display: inline-grid; place-items: center;
     width: 6mm; height: 6mm; border-radius: 1.5mm;
-    border: .3mm solid #c9d0de; font-weight: 600; color: #041a42; font-size: 8pt;
+    border: .3mm solid #cacdd7; font-weight: 600; color: #0f173d; font-size: 8pt;
     margin-bottom: 2mm;
   }
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; vertical-align: top; padding: 1.6mm 3mm 1.6mm 0; border-bottom: .3mm solid #e2e6ee; }
-  th { font-weight: 500; color: #5b6478; font-size: 7.8pt; }
-  td.sector { font-weight: 500; color: #041a42; width: 38mm; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 3mm 1.6mm 0; border-bottom: .3mm solid #dfe1e8; }
+  th { font-weight: 500; color: #575d6f; font-size: 7.8pt; }
+  td.sector { font-weight: 500; color: #0f173d; width: 38mm; }
   td.clients { width: 60mm; }
-  .person .name { font-weight: 600; color: #041a42; }
+  .person .name { font-weight: 600; color: #0f173d; }
   .foot {
     margin-top: auto;
-    background: #041a42;
+    background: #0f173d;
     color: #fff;
     padding: 6mm 16mm 6mm;
   }
@@ -181,7 +181,7 @@ const html = `<!doctype html>
     display: flex;
     justify-content: space-between;
     font-size: 7.5pt;
-    color: #5b6478;
+    color: #575d6f;
   }
   .foot h2 { color: #fff; border-color: rgba(255,255,255,.2); }
   .foot dl { grid-template-columns: 34mm 1fr; }
