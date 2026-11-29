@@ -1,5 +1,6 @@
 import { site } from "~/content/site"
 import type { ServicePillar } from "~/content/services"
+import { withLogoVersion } from "~/lib/asset-version"
 import { absoluteUrl } from "~/lib/url"
 
 const context = "https://schema.org"
@@ -12,7 +13,7 @@ export function organizationSchema() {
     name: site.name,
     alternateName: site.shortName,
     url: site.url,
-    logo: absoluteUrl("/images/logo/logo.webp"),
+    logo: absoluteUrl(withLogoVersion("/images/logo/logo.webp")),
     email: site.email,
     telephone: site.phone.tel,
     slogan: site.tagline,

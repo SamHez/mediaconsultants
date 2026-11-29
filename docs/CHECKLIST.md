@@ -59,6 +59,7 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Home about on phones: navy block removed, tagline card smaller and inside the photo; hero background shifted slightly in from the right edge on phones
 - [x] Floating `ScrollToTop` button (appears after 600px of scrolling) replaces the one in the footer; mobile overflow audit at 470, 414, 375 and 320px: no horizontal overflow on any page (fixed the capability download button and the case-study sector badge)
 - [x] New navy and orange logo (D54): `pnpm logo` builds the header logo, white footer logo, favicons and touch icon from `assets-src/logo/mcl-logo-source.png`; social image and capability PDF rebuilt
+- [x] Logo and favicon URLs carry a version (`logoVersion` in `app/lib/asset-version.ts`): the files keep fixed names and the host caches images for a day, so the old logo stayed visible after a deploy. Bump it whenever `pnpm logo` is re-run
 - [ ] Client review of palette v3 (the logo now carries the orange, so the magenta question is closed)
 
 ## Design pass v1 (superseded by v2)

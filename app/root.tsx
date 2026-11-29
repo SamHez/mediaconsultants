@@ -17,6 +17,7 @@ import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-n
 import generalSans from "~/assets/fonts/general-sans/GeneralSans-Variable.woff2?url"
 
 import type { Route } from "./+types/root"
+import { withLogoVersion } from "~/lib/asset-version"
 import "./app.css"
 
 export const links: Route.LinksFunction = () => [
@@ -27,15 +28,20 @@ export const links: Route.LinksFunction = () => [
     type: "font/woff2",
     crossOrigin: "anonymous" as const,
   })),
-  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+  { rel: "icon", href: withLogoVersion("/favicon.ico"), sizes: "48x48" },
   {
     rel: "icon",
-    href: "/favicon-192.png",
+    href: withLogoVersion("/favicon-32.png"),
+    type: "image/png",
+    sizes: "32x32",
+  },
+  {
+    rel: "icon",
+    href: withLogoVersion("/favicon-192.png"),
     type: "image/png",
     sizes: "192x192",
   },
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "apple-touch-icon", href: withLogoVersion("/apple-touch-icon.png") },
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {

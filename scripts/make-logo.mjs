@@ -7,7 +7,8 @@
 //                                         made from the mark (mouse and laptop)
 // Run: pnpm logo. Commit the output. To change the logo, replace the source PNG
 // and run it again, then update the `width` and `height` in
-// app/components/shared/logo.tsx if the proportions changed.
+// app/components/shared/logo.tsx if the proportions changed, and bump
+// logoVersion in app/lib/asset-version.ts so browsers drop the cached logo.
 
 import { writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"

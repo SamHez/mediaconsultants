@@ -1,4 +1,5 @@
 import { site } from "~/content/site"
+import { withLogoVersion } from "~/lib/asset-version"
 import { cn } from "~/lib/utils"
 
 type LogoProps = {
@@ -11,11 +12,11 @@ type LogoProps = {
 export function Logo({ tone = "default", className }: LogoProps) {
   return (
     <img
-      src={
+      src={withLogoVersion(
         tone === "inverse"
           ? "/images/logo/logo-inverse.webp"
           : "/images/logo/logo.webp"
-      }
+      )}
       alt={site.name}
       width={640}
       height={127}
