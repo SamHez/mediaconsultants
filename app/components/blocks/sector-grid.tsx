@@ -55,9 +55,7 @@ export function SectorGrid({
                 <IconBox>
                   <ContentIcon name={sector.icon} />
                 </IconBox>
-                <h3 className="text-sm font-medium tracking-wider uppercase">
-                  {sector.sector}
-                </h3>
+                <h3 className="text-h3">{sector.sector}</h3>
               </div>
               <ul className="flex flex-col gap-3.5">
                 {sector.clients.map((client) => {
@@ -82,7 +80,7 @@ export function SectorGrid({
                 })}
               </ul>
             </div>
-            <p className="px-6 py-4 text-sm text-muted-foreground lg:px-7">
+            <p className="px-6 py-4 text-muted-foreground lg:px-7">
               {sector.scope}
             </p>
           </li>

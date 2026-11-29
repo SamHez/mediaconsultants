@@ -99,7 +99,7 @@ White text on navy uses opacity steps: `/75` for secondary text and `/60` for bo
 - `font-heading`: **General Sans** (ITF, Fontshare, ITF Free Font License). It's self-hosted from `app/assets/fonts/general-sans/` as the official variable woff2, **unmodified**: the licence forbids subsetting or converting it. It's used for `h1` to `h4` and anything set in `text-display`, `text-h1`, `text-h2` or `text-h3`; the base layer applies it.
 - `font-sans`: **DM Sans** (Fontsource) for body copy, leads, nav, buttons and labels. It's the default on `html`.
 
-Weights: **400** for body and **500** for headings, nav, buttons and labels. Avoid 600 or bold.
+Weights (D49): **300** (DM Sans Light) for body copy, leads and captions, set once on `body`. **500** for every heading (display, h1, h2, h3, h4, card titles), nav, buttons and labels. Nothing heavier.
 
 Fluid sizes scale between a 360px and a 1440px viewport.
 
@@ -107,16 +107,21 @@ Fluid sizes scale between a 360px and a 1440px viewport.
 |---|---|---|---|---|---|
 | `text-display` | `clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem)` (36→60px) | 1.04 | −0.03em | 500 | home hero `h1` only |
 | `text-h1` | `clamp(2rem, 1.667rem + 1.481vw, 3rem)` (32→48px) | 1.08 | −0.025em | 500 | inner page `h1` |
-| `text-h2` | `clamp(1.625rem, 1.417rem + 0.926vw, 2.25rem)` (26→36px) | 1.12 | −0.02em | 500 | section headings |
-| `text-h3` | `clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem)` (18→20px) | 1.3 | −0.01em | 500 | card and item titles |
-| `text-h4` | `1.125rem` (18px) | 1.35 | −0.01em | 500 | card and list titles one step below h3 (sector cards, process steps, service cards) |
-| `text-lead` | `clamp(1rem, 0.979rem + 0.093vw, 1.0625rem)` (16→17px) | 1.6 | 0 | 400 | one intro paragraph per section, at most |
-| `text-base` | 0.9375rem (15px) | 1.65 | 0 | 400 | body |
-| `text-sm` | 0.875rem (14px) | 1.5 | 0 | 400/500 | nav links, buttons, meta |
-| `text-xs` | 0.8125rem (13px) | 1.45 | 0 | 400 | captions, the footer legal line |
+| `text-h2` | `clamp(1.75rem, 1.458rem + 1.296vw, 2.625rem)` (28→42px) | 1.12 | −0.02em | 500 | section headings |
+| `text-title` | `clamp(1.375rem, 1.25rem + 0.556vw, 1.75rem)` (22→28px) | 1.2 | −0.015em | 500 | large card titles: the featured `ServiceBento` cards. Always a clear step below the section `h2` |
+| `text-h3` | `clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem)` (18→20px) | 1.3 | −0.01em | 500 | **every card title**: any item on a card surface or with an icon or photo (service, sector, case-study, insight, feature, team, service-list cards) |
+| `text-h4` | `1.125rem` (18px) | 1.35 | −0.01em | 500 | titles of plain list rows: process steps, FAQ questions, the media-house names. Never on a card |
+| `text-lead` | `clamp(1rem, 0.979rem + 0.093vw, 1.0625rem)` (16→17px) | 1.6 | 0 | 300 | one intro paragraph per section, at most |
+| `text-base` | 0.9375rem (15px) | 1.65 | 0 | 300 | **all running text**: paragraphs, card descriptions, list items inside cards, FAQ answers, a card's closing sentence |
+| `text-sm` | 0.875rem (14px) | 1.5 | 0 | 300/500 | **UI chrome only**: buttons, form labels, labels above values, breadcrumbs, eyebrows, bylines, footer text. Not a sentence a visitor reads as content |
+| `text-xs` | 0.8125rem (13px) | 1.45 | 0 | 300 | captions, the footer legal line |
 
 Rules:
 
+- Size follows role, not convenience (D48). A sentence is `text-base` (15px). Chrome is `text-sm` (14px). Don't reach for `text-sm` to make a description "quieter"; use `text-muted-foreground`.
+- One title size per kind of thing: cards 20px (`text-h3`), list rows 18px (`text-h4`), the featured card 28px (`text-title`). The same practice-area title is the same size wherever it appears.
+- Never put a size and the `font-medium` utility on a heading: the base rule sets heading weight with a plain `font-weight`, so the size token's own weight applies.
+- Every size in the scale is registered in `app/lib/utils.ts`, so `cn()` resolves conflicts between sizes correctly.
 - Headings use `text-wrap: balance`. Paragraphs use `text-wrap: pretty`.
 - Prose is capped at `max-w-prose` (about 65ch).
 - Use `tabular-nums` wherever digits line up.
@@ -164,7 +169,7 @@ Tight corners (D45), after the client's reference. Tailwind's default radii are 
 | base | 250ms (menus, accordions) |
 | `--ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` |
 
-There are no entrance animations. Everything is cut to near zero under `prefers-reduced-motion: reduce`.
+The home hero's orange line rotates through phrases every 2.8s with a 500ms slide and fade (`RotatingText`); it doesn't start under reduced motion. Everything else is cut to near zero under `prefers-reduced-motion: reduce`.
 
 ## Focus
 

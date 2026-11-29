@@ -90,13 +90,13 @@ export function ServiceBento({
                     <IconBox>
                       <PillarIcon name={pillar.icon} />
                     </IconBox>
-                    <h3 className="text-h2">{pillar.title}</h3>
+                    <h3 className="text-title">{pillar.title}</h3>
                     <p className="max-w-md text-muted-foreground">
                       {pillar.summary}
                     </p>
                     <ul
                       className={cn(
-                        "flex flex-col gap-2.5 text-sm",
+                        "flex flex-col gap-2.5",
                         stack && "sm:grid sm:grid-cols-2 sm:gap-x-6"
                       )}
                     >
@@ -161,7 +161,7 @@ export function ServiceBento({
                         <PillarIcon name={pillar.icon} />
                       </IconBox>
                       <div className="flex flex-col gap-2">
-                        <h3 className="text-h4">{pillar.title}</h3>
+                        <h3 className="text-h3">{pillar.title}</h3>
                         <p className="text-muted-foreground">
                           {pillar.summary}
                         </p>

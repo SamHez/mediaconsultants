@@ -35,16 +35,11 @@ export default function Services() {
       <ServiceBento
         id="services-title"
         title={servicesPage.list.title}
-        lead={servicesPage.list.lead}
         pillars={pillars}
         linkLabel={servicesPage.list.linkLabel}
         layout="stack"
       />
-      <ProcessSteps
-        id="process-title"
-        title={processTitle}
-        lead={servicesPage.processLead}
-      />
+      <ProcessSteps id="process-title" title={processTitle} />
       <FooterCta
         id="cta-title"
         title={servicesPage.cta.title}

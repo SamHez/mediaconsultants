@@ -28,14 +28,11 @@ export const aboutPage = {
   },
   values: {
     title: "How we behave with clients and audiences",
-    lead: "Four values that shape every engagement.",
   },
   team: {
     title: "Our management team",
     lead: `A management team with media, ICT and financial expertise, supported by ${site.registration.teamSize} specialists across our Kampala office and field operations.`,
   },
-  processLead:
-    "Every engagement follows the same four steps, whichever practice areas it uses.",
   processPhotoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
   cta: {
@@ -51,7 +48,6 @@ export const workPage = {
   },
   clients: {
     title: "Clients by sector",
-    lead: "Who we have worked with, and what we did for them.",
   },
   cta: {
     title: "Have a project like these?",

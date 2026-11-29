@@ -62,7 +62,6 @@ export default function About() {
       <FeatureSection
         id="values-title"
         title={aboutPage.values.title}
-        lead={aboutPage.values.lead}
         items={values}
         columns={4}
         tone="inverse"
@@ -76,7 +75,6 @@ export default function About() {
       <ProcessSteps
         id="process-title"
         title={processTitle}
-        lead={aboutPage.processLead}
         photo={{
           ...photos.strategySession,
           alt: aboutPage.processPhotoAlt,

@@ -48,7 +48,7 @@ export function FaqList({
         >
           {faqs.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>
-              <AccordionTrigger className="py-5 text-base font-medium">
+              <AccordionTrigger className="py-5 text-h4">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent>

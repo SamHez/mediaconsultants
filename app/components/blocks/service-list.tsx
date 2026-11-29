@@ -58,7 +58,7 @@ export function ServiceList({
                 revealStagger(index, 2)
               )}
             >
-              <h3 className="text-h4">{service.name}</h3>
+              <h3 className="text-h3">{service.name}</h3>
               <p className="text-muted-foreground">{service.description}</p>
             </li>
           ))}

@@ -35,6 +35,13 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Palette v3, navy and orange from the client's reference (D44): new navy, orange and neutral scales; `cta` tokens and Button variant on the header, hero and mobile menu; orange eyebrows, marks, focus ring and the hero's accent line; peach `IconBox` and `FooterCta`; accent tokens switch to orange-400 inside navy grounds; style guide, OG image and capability PDF updated; tokens doc rewritten with measured contrast
 - [x] Tight corners (D45): radius scale locked to 2, 4, 6 and 8px; buttons and badges no longer pills; cards and images at 6px, header and closing panel at 8px
 - [x] Button icons: trailing arrow on every button that goes to another page (header and mobile CTA, hero, Explore, 404), send icon on the contact form, home icon on the 404 and error pages; trailing icons marked `data-icon="inline-end"` nudge on hover
+- [x] Header: 15px nav links at 85% navy, 48px call-to-action button
+- [x] Rotating hero line (D46): `RotatingText` cycles the orange line through one phrase per practice area; stable text for screen readers and search; off under reduced motion
+- [x] Type weights (D47): display, h1 and h2 at 600, h2 28→42px; body copy at 300. Applied site-wide: smaller `h2`s (articles, privacy, case studies, Contact) at 600 too; OG image and capability PDF headings at 600
+- [x] Removed eight generic section intros (home services and process, About values and process, Services list and process, Our work case studies and clients). Page-header leads, FAQ pointers, closing-panel lines and lines with real facts stay
+- [x] `text-title` (22→28px, 500) for the large practice-area card titles, so they no longer match the section heading size
+- [x] Font-size consistency pass (D48): measured every text element on 11 pages at 1440px and 3 at 390px; running text 15px, chrome 14px, cards 20px, list rows 18px; FAQ questions 18px General Sans; heading weight 600 now applies (was a bug)
+- [x] Headings back to weight 500 everywhere (D49), after 600 proved too heavy; OG image and capability PDF rebuilt
 - [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
 
 ## Design pass v1 (superseded by v2)

@@ -106,7 +106,6 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 /** Copy for the case study cards and pages. */
 export const caseStudyCopy = {
   gridTitle: "Selected work",
-  gridLead: "A closer look at what we delivered for some of our clients.",
   cardLink: "Read the case study",
   facts: { client: "Client", sector: "Sector", services: "Services" },
   sections: {

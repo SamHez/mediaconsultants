@@ -7,9 +7,18 @@
 import { site } from "~/content/site"
 
 export const homeHero = {
-  titleLines: ["Strategic communication.", "Measurable impact."],
-  /** Which headline line is set in the accent orange. */
-  accentLine: 1,
+  title: "Strategic communication.",
+  /**
+   * The orange second line cycles through these, one per practice area. The
+   * first is the one screen readers and search engines get, so keep it first.
+   */
+  rotatingLines: [
+    "Measurable impact.",
+    "Coverage that counts.",
+    "Reputations people trust.",
+    "Brands that stand out.",
+    "Events people remember.",
+  ],
   lead: "We combine media practice with modern ICT to help government institutions, companies and growing brands across Uganda shape public perception and stay visible.",
   primary: { label: "Start a project", href: "/contact" },
   secondary: { label: "Our services", href: "/services" },
@@ -37,13 +46,11 @@ export const homeClients = {
 export const homeServices = {
   eyebrow: "Our services",
   title: "Media, research, digital and production",
-  lead: "Use one practice area or combine several. Each starts from a single brief.",
   cardLink: "Explore",
 } as const
 
 export const homeProcess = {
   eyebrow: "How we work",
-  lead: "A clear sequence, so you always know what happens next and what you will receive.",
   photoAlt:
     "Three colleagues leaning over a table of printed photographs and laptops, with a view of Kampala behind them",
 } as const

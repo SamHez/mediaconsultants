@@ -47,7 +47,6 @@ export default function Home() {
         id="services-title"
         eyebrow={homeServices.eyebrow}
         title={homeServices.title}
-        lead={homeServices.lead}
         pillars={pillars}
         linkLabel={homeServices.cardLink}
       />
@@ -55,7 +54,6 @@ export default function Home() {
         id="process-title"
         eyebrow={homeProcess.eyebrow}
         title={processTitle}
-        lead={homeProcess.lead}
         photo={{ ...photos.strategySession, alt: homeProcess.photoAlt }}
       />
       <WhyMcl id="why-title" />

@@ -280,11 +280,8 @@ export const servicesPage = {
   },
   list: {
     title: "Choose a practice area",
-    lead: "Each page lists what is included and answers the questions clients ask most.",
     linkLabel: "Explore",
   },
-  processLead:
-    "However many practice areas a project uses, it follows the same four steps.",
   cta: {
     title: "Not sure where to start?",
     lead: "Book a discovery call and we will help you decide which services fit your goals.",

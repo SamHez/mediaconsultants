@@ -36,14 +36,12 @@ export default function Work() {
       <CaseStudyGrid
         id="case-studies-title"
         title={caseStudyCopy.gridTitle}
-        lead={caseStudyCopy.gridLead}
         studies={caseStudies}
         linkLabel={caseStudyCopy.cardLink}
       />
       <SectorGrid
         id="clients-title"
         title={workPage.clients.title}
-        lead={workPage.clients.lead}
         showMediaNetwork
       />
       <FooterCta

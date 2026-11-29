@@ -3,15 +3,13 @@ import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 
 import { Container } from "~/components/layout/container"
 import { ButtonLink } from "~/components/shared/button-link"
+import { RotatingText } from "~/components/shared/rotating-text"
 import { homeHero } from "~/content/home"
-import { cn } from "~/lib/utils"
-
-/** Start delays for the two headline lines, so they arrive one after the other. */
-const titleDelays = ["anim-delay-100", "anim-delay-200"]
 
 /**
- * Home opener (D35). A navy band over the ribbons image with the headline, one
- * line and two actions. The three cards that follow are `HomeHighlights`.
+ * Home opener (D35). A navy band over the ribbons image with the headline (its
+ * orange second line cycles through `homeHero.rotatingLines`), one line and
+ * two actions. The three cards that follow are `HomeHighlights`.
  */
 export function HomeHero() {
   return (
@@ -35,18 +33,12 @@ export function HomeHero() {
           className="group/section flex max-w-4xl flex-col items-start gap-6 pt-48 pb-36 text-surface-inverse-foreground lg:pt-64 lg:pb-52"
         >
           <h1 id="hero-title" className="text-display">
-            {homeHero.titleLines.map((line, index) => (
-              <span
-                key={line}
-                className={cn(
-                  "block animate-rise",
-                  titleDelays[index] ?? "anim-delay-200",
-                  index === homeHero.accentLine && "text-brand-accent-strong"
-                )}
-              >
-                {line}
-              </span>
-            ))}
+            <span className="block animate-rise anim-delay-100">
+              {homeHero.title}
+            </span>{" "}
+            <span className="block animate-rise text-brand-accent-strong anim-delay-200">
+              <RotatingText items={homeHero.rotatingLines} />
+            </span>
           </h1>
           <p className="max-w-xl animate-rise text-lead text-surface-inverse-foreground/80 anim-delay-300">
             {homeHero.lead}

@@ -57,7 +57,7 @@ export function ServiceCard({
           </div>
         </div>
         {examples > 0 ? (
-          <ul className="flex flex-col gap-2.5 border-t pt-5 text-sm">
+          <ul className="flex flex-col gap-2.5 border-t pt-5">
             {pillar.services.slice(0, examples).map((service) => (
               <li key={service.name} className="flex items-start gap-2.5">
                 <HugeiconsIcon
