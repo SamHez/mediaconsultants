@@ -80,7 +80,7 @@ export function ServiceBento({
               )}
             >
               {wide ? (
-                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid lg:grid-cols-2">
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover lg:grid lg:grid-cols-2">
                   <div
                     className={cn(
                       "flex flex-col items-start gap-5 p-7 sm:p-8 lg:justify-center lg:p-14",
@@ -146,7 +146,7 @@ export function ServiceBento({
               ) : (
                 // Photo across the top, then the icon beside the title and
                 // summary, with the link at the foot.
-                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-300 hover:shadow-card-hover">
+                <article className="group/card flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover">
                   <ResponsiveImage
                     {...photos[photo]}
                     alt={alt}

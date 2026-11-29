@@ -18,7 +18,8 @@ Like the reference: navy carries the structure, and orange shows up in every sec
 | Marks | orange-600 (orange-400 on navy) | active nav bar, rules, ticks, footer icons, focus ring |
 | Eyebrows, highlighted words | orange-700 (orange-400 on navy) | section eyebrows, the hero's second line |
 | Icon circles | orange-100 fill, orange-600 icon | `IconBox`, Services menu |
-| Light ground | neutral-50 `#F5F6FA` | alternates with white |
+| Tinted ground | navy-100 `#E9EEF9` (`surface-subtle`) | alternates with white sections |
+| Cards | flip against their section | white on a tinted section, navy-100 on a white one, flat, no shadow (D51) |
 | Warm ground | orange-100 | the closing `FooterCta` panel, so pages don't end on two navy blocks |
 
 Inside any `data-tone="inverse"` element, `brand-accent`, `brand-accent-strong` and `ring` switch to orange-400 automatically (base layer in `app.css`), so components need no dark-ground variant for them.
@@ -82,7 +83,8 @@ Orange-500 is a fill only. It is never text, and never a mark on white (2.93:1).
 | `brand-accent` | orange-600 (orange-400 on navy) | marks, icons, rules |
 | `brand-accent-strong` | orange-700 (orange-400 on navy) | orange text |
 | `muted` / `muted-foreground` | neutral-50 / neutral-600 | quiet fills, secondary text |
-| `surface-subtle` | neutral-50 | light section ground |
+| `surface-subtle` | navy-100 | the tinted section ground |
+| `card` / `card-hover` | set by the section: tinted section → white / orange-50; white section → navy-100 / navy-200; navy section → raised navy | card fill and its hover fill. `Section` sets `data-tone`, and `app.css` flips `--card` from it, so a card never picks its own colour |
 | `surface-tint` | navy-100 | a cool step above subtle |
 | `surface-accent` | orange-100 | icon circles, the `FooterCta` panel |
 | `surface-inverse` / `surface-inverse-foreground` | navy-900 / white | dark bands, photo headers, footer |
@@ -158,7 +160,7 @@ Tight corners (D45), after the client's reference. Tailwind's default radii are 
 | Token | Value | Use |
 |---|---|---|
 | `shadow-overlay` | `0 8px 24px oklch(0.223 0.073 270.4 / 0.12)` | dropdowns, sheet, dialog |
-| (none) | — | cards and sections use borders instead |
+| (none) | — | cards are flat: they sit on a contrasting ground instead of casting a shadow (D51). Shadows are for things that float over content only |
 
 ## Motion
 

@@ -20,7 +20,7 @@ export function NotFound() {
       containerSize="narrow"
       aria-labelledby="not-found-title"
     >
-      <div className="flex flex-col items-start gap-6 rounded-lg bg-card p-8 shadow-card lg:p-12">
+      <div className="flex flex-col items-start gap-6 rounded-lg bg-card p-8 lg:p-12">
         <IconBox>
           <ContentIcon name="compass" />
         </IconBox>

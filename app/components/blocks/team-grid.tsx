@@ -32,7 +32,7 @@ export function TeamGrid({ id, title, lead, people }: TeamGridProps) {
             <li
               key={person.name}
               className={cn(
-                "flex min-h-44 flex-col justify-between gap-10 rounded-lg bg-card p-6 shadow-card lg:p-7",
+                "flex min-h-44 flex-col justify-between gap-10 rounded-lg bg-card p-6 lg:p-7",
                 revealStagger(index, 2)
               )}
             >

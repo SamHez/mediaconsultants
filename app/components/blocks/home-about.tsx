@@ -27,7 +27,7 @@ export function HomeAbout() {
             aria-hidden="true"
             className="absolute bottom-0 left-0 h-3/4 w-1/2 rounded-lg bg-surface-inverse"
           />
-          <div className="relative overflow-hidden rounded-lg shadow-card">
+          <div className="relative overflow-hidden rounded-lg">
             <ResponsiveImage
               {...photos.strategySession}
               alt={homeAbout.photoAlt}

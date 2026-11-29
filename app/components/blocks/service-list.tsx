@@ -54,7 +54,7 @@ export function ServiceList({
             <li
               key={service.name}
               className={cn(
-                "flex flex-col gap-3 rounded-lg bg-card p-6 shadow-card lg:p-7",
+                "flex flex-col gap-3 rounded-lg bg-card p-6 lg:p-7",
                 revealStagger(index, 2)
               )}
             >

@@ -30,7 +30,7 @@ export function ServiceCard({
   const { photo, alt } = pillarPhotos[pillar.slug]
 
   return (
-    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-150 hover:shadow-card-hover">
+    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover">
       <ResponsiveImage
         {...photos[photo]}
         alt={alt}

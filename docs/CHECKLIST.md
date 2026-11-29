@@ -46,6 +46,7 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [ ] Client to approve the home FAQ answers and the pillar FAQ answers (drafted by us from the profile, not in it)
 - [x] Home about section after the reference: tagline card on the photo, narrower navy block, wider column gap, underlined link (`ArrowLink underlined`); footer shows the full tagline (short line plus "Your strategic partner in media, public relations and digital innovation.")
 - [x] Home hero shortened from about 830px to about 690px on desktop (padding only, so it is never full viewport height); phone about 725px
+- [x] Flat cards (D51): shadows removed; `card` flips against the section (white on tint, tint on white); tinted ground is navy-100; hover is a fill change; sector cards restructured
 - [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
 
 ## Design pass v1 (superseded by v2)

@@ -43,7 +43,7 @@ export default function Contact() {
       />
       <Section tone="subtle" aria-label="Enquiry form and contact details">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-12">
-          <div className="order-2 rounded-lg bg-card p-6 shadow-card sm:p-8 lg:order-1 lg:col-span-7 lg:p-10">
+          <div className="order-2 rounded-lg bg-card p-6 sm:p-8 lg:order-1 lg:col-span-7 lg:p-10">
             <h2 className="text-h3">{contactPage.form.title}</h2>
             <p className="mt-2 mb-8 text-muted-foreground">
               {contactPage.form.lead}

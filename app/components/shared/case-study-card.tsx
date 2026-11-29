@@ -25,7 +25,7 @@ export function CaseStudyCard({
   headingLevel: Heading = "h3",
 }: CaseStudyCardProps) {
   return (
-    <article className="group/card relative flex h-full flex-col gap-5 rounded-lg bg-card p-6 shadow-card transition-shadow duration-150 hover:shadow-card-hover lg:p-7">
+    <article className="group/card relative flex h-full flex-col gap-5 rounded-lg bg-card p-6 transition-colors duration-200 hover:bg-card-hover lg:p-7">
       <div className="flex items-center justify-between gap-4">
         <IconBox>
           <ContentIcon name={study.icon} />

@@ -22,7 +22,7 @@ export function CaseStudyBody({ study }: CaseStudyBodyProps) {
     <Section aria-label={study.client}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
         <aside className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
-          <dl className="flex flex-col divide-y rounded-lg bg-card px-6 shadow-card">
+          <dl className="flex flex-col divide-y rounded-lg bg-card px-6">
             <div className="flex flex-col gap-1 py-5">
               <dt className="text-sm text-muted-foreground">{facts.client}</dt>
               <dd className="font-medium">{study.client}</dd>

@@ -21,8 +21,8 @@ We borrow structure and principles, never layouts, copy or assets.
 1. **Navy does the work.** Logo navy (`primary`, `surface-inverse`) is the action colour on light grounds and the dark ground for the hero overlay, dark bands and the footer.
 2. **Magenta is a signature.** `brand-accent` appears in small doses: the active nav underline, a short rule, icons on navy. Never a large fill, a button or body text.
 3. **Small text, clear headings.** Body text is 15px and nav 14px. Hierarchy comes from the gap between body and heading sizes, not from colour.
-4. **Neighbouring sections never share a pattern.** Alternate split layouts, card grids, a dark band and numbered steps. Grounds alternate between white, `surface-subtle` and navy.
-5. **Cards with icons where items are parallel and scannable**: services, sectors, values, the services inside a pillar. Cards use a soft shadow and `rounded-lg` (6px), panels `rounded-xl` (8px) (D45). The icon sits in a small bordered square or stands alone; it is never in a tinted circle.
+4. **Neighbouring sections never share a pattern.** Alternate split layouts, card grids, a dark band and numbered steps. Grounds alternate between white, `surface-subtle` (the pale navy tint) and navy.
+5. **Cards with icons where items are parallel and scannable**: services, sectors, values, the services inside a pillar. Cards are flat, with no shadow: white on a tinted section, tinted on a white one (D51), at `rounded-lg` (6px); panels are `rounded-xl` (8px) (D45). The icon sits in a small bordered square or stands alone; it is never in a tinted circle.
 6. **Icons from Remix (line), with meaning.** Each icon names its item (a newspaper for media relations, a survey sheet for research). No decorative icons.
 7. **Numbers only for sequences.** The four-step process is numbered. Nothing else is.
 8. **Little motion.** Hover and focus states, and the slow client marquee under the home hero (it pauses on hover and stops under reduced motion). No entrance animations, parallax or counters.

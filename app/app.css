@@ -78,12 +78,6 @@
   --container-menu: 46rem;
 
   --shadow-overlay: 0 8px 24px oklch(0.223 0.073 270.4 / 0.12);
-  --shadow-card:
-    0 1px 2px oklch(0.223 0.073 270.4 / 0.04),
-    0 4px 16px oklch(0.223 0.073 270.4 / 0.06);
-  --shadow-card-hover:
-    0 2px 4px oklch(0.223 0.073 270.4 / 0.05),
-    0 12px 32px oklch(0.223 0.073 270.4 / 0.1);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-marquee: marquee 48s linear infinite;
@@ -185,6 +179,7 @@
   --background: oklch(1 0 0);
   --foreground: var(--navy-900);
   --card: oklch(1 0 0);
+  --card-hover: var(--navy-100);
   --card-foreground: var(--navy-900);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--navy-900);
@@ -211,8 +206,8 @@
   --border: var(--neutral-200);
   --input: var(--neutral-450);
   --ring: var(--orange-600);
-  --surface-subtle: var(--neutral-50);
-  /* A cool step stronger than subtle. */
+  /* The tinted section ground. Cards flip against it: white on tint, tint on white. */
+  --surface-subtle: var(--navy-100);
   --surface-tint: var(--navy-100);
   /* Peach: icon circles and the closing call-to-action panel. */
   --surface-accent: var(--orange-100);
@@ -234,6 +229,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -408,6 +404,18 @@
   /* Inside navy grounds (dark sections, photo headers, the footer) the accent
      tokens step up to the bright orange, so marks, eyebrows and the focus
      ring stay vivid without each component needing a dark-ground variant. */
+  /* Cards flip against the section they sit in (flat, no shadows): tinted on a
+     white section, white on a tinted one. Navy sections set their own. */
+  [data-tone="default"] {
+    --card: var(--navy-100);
+    --card-hover: var(--navy-200);
+  }
+
+  [data-tone="subtle"] {
+    --card: oklch(1 0 0);
+    --card-hover: var(--orange-50);
+  }
+
   [data-tone="inverse"] {
     --brand-accent: var(--orange-400);
     --brand-accent-strong: var(--orange-400);

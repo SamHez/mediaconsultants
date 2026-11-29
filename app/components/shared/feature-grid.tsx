@@ -45,7 +45,7 @@ export function FeatureGrid({
             "flex flex-col gap-4",
             revealStagger(index, columns === 2 ? 2 : 3),
             cards &&
-              "rounded-lg bg-card p-7 shadow-card group-data-[tone=inverse]/section:bg-surface-inverse-raised group-data-[tone=inverse]/section:shadow-none lg:p-8"
+              "rounded-lg bg-card p-7 group-data-[tone=inverse]/section:bg-surface-inverse-raised lg:p-8"
           )}
         >
           <IconBox>

@@ -53,7 +53,7 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
             }
           />
         </div>
-        <dl className="reveal-2 divide-y rounded-lg bg-card px-6 shadow-card lg:col-span-7 lg:px-8">
+        <dl className="reveal-2 divide-y rounded-lg bg-card px-6 lg:col-span-7 lg:px-8">
           {rows.map((row) => (
             <div
               key={row.label}

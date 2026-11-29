@@ -32,7 +32,7 @@ export function InsightCard({
   return (
     <article
       className={cn(
-        "group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-card transition-shadow duration-150 hover:shadow-card-hover",
+        "group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover",
         feature && "lg:grid lg:grid-cols-12"
       )}
     >

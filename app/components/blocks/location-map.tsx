@@ -32,7 +32,7 @@ export function LocationMap({ id }: LocationMapProps) {
           </ArrowLink>
         </div>
       </div>
-      <div className="mt-10 h-96 reveal-2 overflow-hidden rounded-lg bg-muted shadow-card lg:mt-12 lg:h-120">
+      <div className="mt-10 h-96 reveal-2 overflow-hidden rounded-lg bg-muted lg:mt-12 lg:h-120">
         <iframe
           title={`Map showing ${site.name} at ${site.address.street}`}
           src={`https://www.google.com/maps?q=${query}&output=embed`}

@@ -46,7 +46,7 @@ export function TestimonialGrid({
       >
         {items.map((item, index) => (
           <li key={item.name} className={revealStagger(index, columns)}>
-            <figure className="flex h-full flex-col justify-between gap-8 rounded-lg bg-card p-6 shadow-card lg:p-8">
+            <figure className="flex h-full flex-col justify-between gap-8 rounded-lg bg-card p-6 lg:p-8">
               <blockquote className="text-lead">
                 <p>&ldquo;{item.quote}&rdquo;</p>
               </blockquote>

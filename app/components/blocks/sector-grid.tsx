@@ -46,11 +46,11 @@ export function SectorGrid({
           <li
             key={sector.sector}
             className={cn(
-              "flex flex-col rounded-lg bg-surface-tint shadow-card",
+              "flex flex-col overflow-hidden rounded-lg bg-card",
               revealStagger(index, 2)
             )}
           >
-            <div className="flex flex-1 flex-col gap-6 rounded-lg bg-card p-6 lg:p-7">
+            <div className="flex flex-1 flex-col gap-6 p-6 lg:p-7">
               <div className="flex items-center gap-4">
                 <IconBox>
                   <ContentIcon name={sector.icon} />
@@ -80,7 +80,7 @@ export function SectorGrid({
                 })}
               </ul>
             </div>
-            <p className="px-6 py-4 text-muted-foreground lg:px-7">
+            <p className="border-t px-6 py-4 text-muted-foreground lg:px-7">
               {sector.scope}
             </p>
           </li>
