@@ -53,11 +53,7 @@ export default function ServicePillarPage() {
   return (
     <>
       <PageHeader
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: pillar.short, path: `/services/${pillar.slug}` },
-        ]}
+        eyebrow={pillar.short}
         title={pillar.title}
         lead={pillar.tagline}
         photo={headerPhoto(pillar.slug)}

@@ -53,7 +53,9 @@ export function SectionHeading({
           {lead ? (
             <p
               className={cn(
-                "max-w-prose text-lead text-muted-foreground",
+                // A page title's lead is kept to two lines on wide screens.
+                Tag === "h1" ? "max-w-2xl" : "max-w-prose",
+                "text-lead text-muted-foreground",
                 "group-data-[tone=inverse]/section:text-surface-inverse-foreground/80"
               )}
             >

@@ -119,7 +119,11 @@ export function MobileNav() {
               Call
             </ButtonLink>
             <ButtonLink href={site.phone.whatsapp} external variant="outline">
-              <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
+              <HugeiconsIcon
+                icon={WhatsappIcon}
+                className="text-whatsapp"
+                aria-hidden="true"
+              />
               WhatsApp
             </ButtonLink>
           </div>

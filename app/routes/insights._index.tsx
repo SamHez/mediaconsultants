@@ -26,7 +26,7 @@ export default function Insights() {
   return (
     <>
       <PageHeader
-        breadcrumbs={crumbs}
+        eyebrow={insightsCopy.header.eyebrow}
         photo={headerPhoto("insights")}
         title={insightsCopy.header.title}
         lead={insightsCopy.header.lead}

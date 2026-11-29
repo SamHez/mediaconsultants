@@ -28,7 +28,7 @@ export default function Work() {
   return (
     <>
       <PageHeader
-        breadcrumbs={crumbs}
+        eyebrow={workPage.header.eyebrow}
         photo={headerPhoto("work")}
         title={workPage.header.title}
         lead={workPage.header.lead}

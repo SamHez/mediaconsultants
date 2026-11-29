@@ -17,7 +17,9 @@ const buttonVariants = cva(
         // The main call to action: orange with a navy label. One per view.
         cta: "bg-cta text-cta-foreground hover:bg-cta-hover",
         secondary: "bg-secondary text-secondary-foreground hover:bg-primary/10",
-        outline: "border-input bg-background text-foreground hover:bg-muted",
+        // No fill of its own: it takes the colour of whatever it sits on.
+        outline:
+          "border-input bg-transparent text-foreground hover:bg-foreground/5",
         ghost: "text-foreground hover:bg-muted",
         link: "h-auto rounded-none p-0 text-primary underline-offset-4 hover:underline",
         destructive: "bg-destructive text-white hover:bg-destructive/90",

@@ -1,6 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  ArrowUp02Icon,
   Call02Icon,
   Clock01Icon,
   Location01Icon,
@@ -20,16 +19,11 @@ const headingClass = "mb-6 text-base font-medium"
 
 const iconClass = "mt-0.5 size-5 shrink-0 text-brand-accent"
 
-/** Takes the visitor back to the top of the page, gently unless they asked for less motion. */
-function scrollToTop() {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
-}
-
 /**
  * Navy footer, laid out after the reference: brand and a line about the firm,
- * two link columns, contact details with icons, and a legal row with a
- * back-to-top button. No rules or borders; space does the separating.
+ * two link columns, contact details with icons, and a legal row. No rules or
+ * borders; space does the separating. (Back to top is the floating
+ * `ScrollToTop` button.)
  */
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -147,18 +141,6 @@ export function SiteFooter() {
             Privacy policy
           </Link>
         </div>
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-surface-inverse-foreground/10 text-brand-accent transition-colors hover:bg-surface-inverse-foreground/20"
-        >
-          <HugeiconsIcon
-            icon={ArrowUp02Icon}
-            className="size-5"
-            aria-hidden="true"
-          />
-        </button>
       </Container>
     </footer>
   )

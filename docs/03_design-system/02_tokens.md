@@ -18,8 +18,8 @@ Like the reference: navy carries the structure, and orange shows up in every sec
 | Marks | orange-600 (orange-400 on navy) | active nav bar, rules, ticks, footer icons, focus ring |
 | Eyebrows, highlighted words | orange-700 (orange-400 on navy) | section eyebrows, the hero's second line |
 | Icon circles | orange-100 fill, orange-600 icon | `IconBox`, Services menu |
-| Tinted ground | navy-100 `#E9EEF9` (`surface-subtle`) | alternates with white sections |
-| Cards | flip against their section | white on a tinted section, navy-100 on a white one, flat, no shadow (D51) |
+| Tinted ground | orange-50 `#FFF4F0` (`surface-subtle`, set by `--tint`) | alternates with white sections |
+| Cards | flip against their section | white on a tinted section, orange-50 on a white one, flat, no shadow (D51, D53) |
 | Warm ground | orange-100 | the closing `FooterCta` panel, so pages don't end on two navy blocks |
 
 Inside any `data-tone="inverse"` element, `brand-accent`, `brand-accent-strong` and `ring` switch to orange-400 automatically (base layer in `app.css`), so components need no dark-ground variant for them.
@@ -83,15 +83,16 @@ Orange-500 is a fill only. It is never text, and never a mark on white (2.93:1).
 | `brand-accent` | orange-600 (orange-400 on navy) | marks, icons, rules |
 | `brand-accent-strong` | orange-700 (orange-400 on navy) | orange text |
 | `muted` / `muted-foreground` | neutral-50 / neutral-600 | quiet fills, secondary text |
-| `surface-subtle` | navy-100 | the tinted section ground |
-| `card` / `card-hover` | set by the section: tinted section → white / orange-50; white section → navy-100 / navy-200; navy section → raised navy | card fill and its hover fill. `Section` sets `data-tone`, and `app.css` flips `--card` from it, so a card never picks its own colour |
-| `surface-tint` | navy-100 | a cool step above subtle |
+| `surface-subtle` | orange-50 (`--tint`) | the tinted section ground |
+| `card` / `card-hover` | set by the section: tinted section → white / orange-100; white section → orange-50 / orange-100; navy section → raised navy | card fill and its hover fill. `Section` sets `data-tone`, and `app.css` flips `--card` from it, so a card never picks its own colour |
+| `surface-tint` | `--tint` | same as `surface-subtle` |
 | `surface-accent` | orange-100 | icon circles, the `FooterCta` panel |
 | `surface-inverse` / `surface-inverse-foreground` | navy-900 / white | dark bands, photo headers, footer |
 | `surface-inverse-raised` | navy-800 | cards inside navy sections |
 | `border` | neutral-200 | dividers, card outlines |
 | `input` | neutral-450 | form-control borders |
 | `ring` | orange-600 (orange-400 on navy) | focus ring and focused input border |
+| `whatsapp` | `#139948` (oklch 0.6 0.16 150) | the WhatsApp icon only (Contact row, closing panel button, mobile menu). A deeper step than WhatsApp's own `#25D366` (1.98:1 on white): this one holds 3.7:1 on white, 3.4:1 on orange-50 and 3.2:1 on orange-100 |
 | `destructive` / `success` / `warning` | red / green / amber | form states |
 
 White text on navy uses opacity steps: `/75` for secondary text and `/60` for borders.

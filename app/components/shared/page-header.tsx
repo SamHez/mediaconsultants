@@ -1,11 +1,11 @@
-import { Breadcrumbs } from "~/components/layout/breadcrumbs"
 import { Container } from "~/components/layout/container"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
+import { Eyebrow } from "~/components/shared/eyebrow"
 import { SectionHeading } from "~/components/shared/section-heading"
-import type { Crumb } from "~/lib/schema"
 
 type PageHeaderProps = {
-  breadcrumbs: Crumb[]
+  /** The small orange label above the title, such as "Our work". */
+  eyebrow: string
   title: string
   lead?: React.ReactNode
   /**
@@ -27,7 +27,7 @@ type PageHeaderProps = {
 
 /** Top of every inner page. Renders the page's only h1. */
 export function PageHeader({
-  breadcrumbs,
+  eyebrow,
   title,
   lead,
   photo,
@@ -35,16 +35,12 @@ export function PageHeader({
   narrow = false,
 }: PageHeaderProps) {
   const content = (
-    <div className="flex flex-col gap-8">
-      <div className="animate-rise">
-        <Breadcrumbs items={breadcrumbs} />
-      </div>
-      <div className="flex animate-rise flex-col gap-8 anim-delay-100">
-        <SectionHeading as="h1" id="page-title" title={title} lead={lead} />
-        {actions ? (
-          <div className="flex flex-wrap items-center gap-3">{actions}</div>
-        ) : null}
-      </div>
+    <div className="flex animate-rise flex-col gap-5">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <SectionHeading as="h1" id="page-title" title={title} lead={lead} />
+      {actions ? (
+        <div className="flex flex-wrap items-center gap-3">{actions}</div>
+      ) : null}
     </div>
   )
 

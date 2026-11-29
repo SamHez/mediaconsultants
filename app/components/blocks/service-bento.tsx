@@ -138,6 +138,10 @@ export function ServiceBento({
                       alt={alt}
                       ratio="fill"
                       square
+                      // Stacked on a phone the photo sits under the text, so the tab takes the
+                      // card's bottom corner; beside the text it takes the outer top corner.
+                      accent={reversed ? "bl" : "br"}
+                      accentLg={reversed ? "tl" : "tr"}
                       className={zoom}
                       sizes="(min-width: 1024px) 700px, 100vw"
                     />

@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Image01Icon } from "@hugeicons/core-free-icons"
 
+import { AccentTab, type AccentCorner } from "~/components/shared/accent-tab"
 import { cn } from "~/lib/utils"
 
 const ratios = {
@@ -37,6 +38,10 @@ type ResponsiveImageProps = {
   /** Square corners, for photographs that run edge to edge. */
   square?: boolean
   sizes?: string
+  /** Puts the orange accent tab in this corner. Large photos only. */
+  accent?: AccentCorner
+  /** A different corner from `lg` up, when the layout restacks. */
+  accentLg?: AccentCorner
   className?: string
 }
 
@@ -50,6 +55,8 @@ export function ResponsiveImage({
   priority = false,
   square = false,
   sizes,
+  accent,
+  accentLg,
   className,
 }: ResponsiveImageProps) {
   // A portrait crop of a landscape photo uses only part of the picture, so it
@@ -61,7 +68,7 @@ export function ResponsiveImage({
       : "(min-width: 1024px) 40vw, 100vw")
 
   const frame = cn(
-    "w-full overflow-hidden bg-muted",
+    "relative w-full overflow-hidden bg-muted",
     !square && "rounded-lg",
     ratios[ratio],
     className
@@ -91,6 +98,7 @@ export function ResponsiveImage({
         decoding="async"
         className={cn("size-full object-cover", focuses[focus])}
       />
+      {accent ? <AccentTab corner={accent} lgCorner={accentLg} /> : null}
     </div>
   )
 }

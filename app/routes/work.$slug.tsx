@@ -46,11 +46,7 @@ export default function CaseStudyPage() {
   return (
     <>
       <PageHeader
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Our work", path: "/work" },
-          { name: study.client, path: `/work/${study.slug}` },
-        ]}
+        eyebrow={caseStudyCopy.eyebrow}
         title={study.client}
         lead={study.summary}
         photo={headerPhoto("work")}

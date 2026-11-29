@@ -36,7 +36,7 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        breadcrumbs={crumbs}
+        eyebrow={contactPage.header.eyebrow}
         photo={headerPhoto("contact")}
         title={contactPage.header.title}
         lead={contactPage.header.lead}

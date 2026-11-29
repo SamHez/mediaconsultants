@@ -80,7 +80,7 @@ export function SectorGrid({
                 })}
               </ul>
             </div>
-            <p className="border-t px-6 py-4 text-muted-foreground lg:px-7">
+            <p className="mx-6 border-t pt-5 pb-6 text-muted-foreground lg:mx-7">
               {sector.scope}
             </p>
           </li>

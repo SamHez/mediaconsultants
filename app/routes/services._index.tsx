@@ -27,7 +27,7 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        breadcrumbs={crumbs}
+        eyebrow={servicesPage.header.eyebrow}
         photo={headerPhoto("services")}
         title={servicesPage.header.title}
         lead={servicesPage.header.lead}

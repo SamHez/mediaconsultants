@@ -17,8 +17,8 @@ export function Logo({ tone = "default", className }: LogoProps) {
           : "/images/logo/logo.webp"
       }
       alt={site.name}
-      width={520}
-      height={109}
+      width={640}
+      height={127}
       className={cn("h-7 w-auto", className)}
     />
   )

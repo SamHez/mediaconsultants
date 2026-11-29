@@ -24,7 +24,7 @@ export function HomeHero() {
           width={1752}
           height={897}
           decoding="async"
-          className="size-full animate-settle object-cover object-right"
+          className="size-full animate-settle object-cover object-near-right lg:object-right"
         />
       </div>
       <Container className="relative">

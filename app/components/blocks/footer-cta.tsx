@@ -54,7 +54,11 @@ export function FooterCta({
                 size="lg"
                 variant="outline"
               >
-                <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
+                <HugeiconsIcon
+                  icon={WhatsappIcon}
+                  className="text-whatsapp"
+                  aria-hidden="true"
+                />
                 {closingCta.secondaryLabel}
               </ButtonLink>
             </div>

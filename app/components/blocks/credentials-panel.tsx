@@ -43,6 +43,8 @@ export function CredentialsPanel({ id, tone }: CredentialsPanelProps) {
                 href={capabilityStatement.href}
                 download
                 variant="outline"
+                // The label and file note wrap onto two lines on a narrow phone.
+                className="h-auto min-h-11 max-w-full flex-wrap py-2"
               >
                 <HugeiconsIcon icon={Download04Icon} aria-hidden="true" />
                 {capabilityStatement.downloadLabel}

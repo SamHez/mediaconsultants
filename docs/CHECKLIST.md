@@ -47,7 +47,19 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Home about section after the reference: tagline card on the photo, narrower navy block, wider column gap, underlined link (`ArrowLink underlined`); footer shows the full tagline (short line plus "Your strategic partner in media, public relations and digital innovation.")
 - [x] Home hero shortened from about 830px to about 690px on desktop (padding only, so it is never full viewport height); phone about 725px
 - [x] Flat cards (D51): shadows removed; `card` flips against the section (white on tint, tint on white); tinted ground is navy-100; hover is a fill change; sector cards restructured
-- [ ] Client review of palette v3, including whether the logo's magenta should be reworked to sit with the orange
+- [x] Accent details (D52): `AccentRule`, `AccentTab`, `PhotoFrame`; About intro rebuilt (eyebrow, photo left with values card and orange tab, accent line); Home about photo gets the tab
+- [x] Peach tint instead of pale navy (D53); page headers: orange label above the title, no breadcrumb or accent line; leads two lines on wide screens (measured on every page header at 1440px: none over two lines)
+- [x] `AccentTab` moved inside the photo's top-right corner (it was on the outside edge)
+- [x] Accent tab on photos across the site in mixed corners (process photo bottom-left, large service cards on their outer top corner, small card photos rotating); not on blog images or header banners; card hover is peach on every section
+- [x] Accent tab limited to large photos: removed from the small service-card photos (Home and Other practice areas) and blog images; the size option and corner rotation are gone
+- [x] WhatsApp icon in the WhatsApp brand green (`whatsapp` token) on the Contact row, closing panel button and mobile menu
+- [x] Accent tab fixed on phones: large service cards put it on the card's curved bottom corner when stacked (it was on the photo's square corner), top corner from `lg`; the tab no longer rounds itself, the clipping card does
+- [x] FAQ hand-drawn arrow rotated to point down at the questions when they stack under the heading (phone and tablet); unchanged from `lg`
+- [x] Outline button has a transparent fill (was white), so it matches the peach closing panel and every other ground it sits on
+- [x] Home about on phones: navy block removed, tagline card smaller and inside the photo; hero background shifted slightly in from the right edge on phones
+- [x] Floating `ScrollToTop` button (appears after 600px of scrolling) replaces the one in the footer; mobile overflow audit at 470, 414, 375 and 320px: no horizontal overflow on any page (fixed the capability download button and the case-study sector badge)
+- [x] New navy and orange logo (D54): `pnpm logo` builds the header logo, white footer logo, favicons and touch icon from `assets-src/logo/mcl-logo-source.png`; social image and capability PDF rebuilt
+- [ ] Client review of palette v3 (the logo now carries the orange, so the magenta question is closed)
 
 ## Design pass v1 (superseded by v2)
 

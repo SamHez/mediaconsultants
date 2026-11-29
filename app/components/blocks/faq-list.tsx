@@ -40,7 +40,9 @@ export function FaqList({
           </h2>
           {lead ? <p className="text-muted-foreground">{lead}</p> : null}
           {link ? <ArrowLink href={link.href}>{link.label}</ArrowLink> : null}
-          <HandArrow className="mt-6 h-16 w-22 self-end text-brand-accent-strong lg:mr-10" />
+          {/* Points down at the questions when they stack under the heading on a
+              phone; beside them from lg it points across, as drawn. */}
+          <HandArrow className="my-6 ml-24 h-16 w-22 rotate-95 self-start text-brand-accent-strong lg:mt-6 lg:mr-10 lg:mb-0 lg:ml-0 lg:rotate-0 lg:self-end" />
         </div>
         <Accordion
           defaultValue={faqs[0] ? [faqs[0].question] : []}

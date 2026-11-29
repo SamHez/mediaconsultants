@@ -13,6 +13,7 @@
     "og": "node scripts/make-og.mjs",
     "preview": "node scripts/preview.mjs",
     "images": "node scripts/make-images.mjs",
+    "logo": "node scripts/make-logo.mjs",
     "capability": "node scripts/make-capability-statement.mjs",
     "publish:site": "node scripts/publish-deploy.mjs"
   },

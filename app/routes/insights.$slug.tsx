@@ -53,11 +53,7 @@ export default function InsightPostPage() {
   return (
     <>
       <PageHeader
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Insights", path: "/insights" },
-          { name: post.title, path: `/insights/${post.slug}` },
-        ]}
+        eyebrow={insightsCopy.header.eyebrow}
         title={post.title}
         lead={post.description}
         // The cover photo runs behind the header under the navy wash (D26).

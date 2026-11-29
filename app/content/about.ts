@@ -9,10 +9,12 @@ import { site } from "~/content/site"
 
 export const aboutPage = {
   header: {
+    eyebrow: "About MCL",
     title: "A media consultancy built on journalism and ICT",
-    lead: "Media Consultants Limited is a Kampala firm for public relations, advertising and strategic communication. Our team combines media practice with modern information and communication technology.",
+    lead: "A Kampala firm for public relations, advertising and strategic communication, built on media practice and modern ICT.",
   },
   overview: {
+    eyebrow: "Who we are",
     title: "We start with the situation and the audience",
     body: "We begin with a situation assessment, audience analysis and clear business objectives. Whether we are managing an institution’s reputation, buying space across Uganda’s leading print and broadcast networks or building a digital platform, we aim for communication that reaches the right audiences and produces results you can verify.",
     photoAlt:
@@ -39,6 +41,7 @@ export const aboutPage = {
 
 export const workPage = {
   header: {
+    eyebrow: "Our work",
     title: "Our clientele and sector experience",
     lead: "We work with institutions in government, defence, education, real estate and consumer manufacturing.",
   },

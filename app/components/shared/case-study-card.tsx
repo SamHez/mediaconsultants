@@ -26,11 +26,16 @@ export function CaseStudyCard({
 }: CaseStudyCardProps) {
   return (
     <article className="group/card relative flex h-full flex-col gap-5 rounded-lg bg-card p-6 transition-colors duration-200 hover:bg-card-hover lg:p-7">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <IconBox>
           <ContentIcon name={study.icon} />
         </IconBox>
-        <Badge variant="secondary">{study.sector}</Badge>
+        <Badge
+          variant="secondary"
+          className="h-auto max-w-full py-1 whitespace-normal"
+        >
+          {study.sector}
+        </Badge>
       </div>
       <div className="flex flex-col gap-2">
         <Heading className="text-h3">

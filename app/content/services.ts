@@ -268,6 +268,7 @@ export function getPillar(slug: string): ServicePillar | undefined {
 /** Copy for the services index page (layout after Flux, D35). */
 export const servicesPage = {
   header: {
+    eyebrow: "Our services",
     title: "Media, research, digital and production services",
     lead: "Four practice areas that work together, from initial research to final media execution.",
   },

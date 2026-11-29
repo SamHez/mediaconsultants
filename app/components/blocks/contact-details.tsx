@@ -28,7 +28,7 @@ export function ContactDetails() {
           href={`tel:${site.phone.tel}`}
         />
         <ContactMethod
-          icon={<HugeiconsIcon icon={WhatsappIcon} />}
+          icon={<HugeiconsIcon icon={WhatsappIcon} className="text-whatsapp" />}
           label="WhatsApp"
           value={site.phone.display}
           href={site.phone.whatsapp}

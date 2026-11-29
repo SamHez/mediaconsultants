@@ -179,7 +179,7 @@
   --background: oklch(1 0 0);
   --foreground: var(--navy-900);
   --card: oklch(1 0 0);
-  --card-hover: var(--navy-100);
+  --card-hover: var(--orange-100);
   --card-foreground: var(--navy-900);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--navy-900);
@@ -200,15 +200,20 @@
   --brand-accent: var(--orange-600);
   /* Orange text: eyebrows, the odd highlighted word (4.5:1 or more). */
   --brand-accent-strong: var(--orange-700);
+  /* WhatsApp green, a deeper step than the brand #25D366 so the icon holds 3:1
+     on white and peach (#139948). For the WhatsApp icon only. */
+  --whatsapp: oklch(0.6 0.16 150);
   --destructive: oklch(0.55 0.2 25);
   --success: oklch(0.52 0.13 150);
   --warning: oklch(0.55 0.119 70);
   --border: var(--neutral-200);
   --input: var(--neutral-450);
   --ring: var(--orange-600);
-  /* The tinted section ground. Cards flip against it: white on tint, tint on white. */
-  --surface-subtle: var(--navy-100);
-  --surface-tint: var(--navy-100);
+  /* The tinted section ground: a pale peach from the orange accent. Cards flip
+     against it: white on tint, tint on white. Change --tint to retint both. */
+  --tint: var(--orange-50);
+  --surface-subtle: var(--tint);
+  --surface-tint: var(--tint);
   /* Peach: icon circles and the closing call-to-action panel. */
   --surface-accent: var(--orange-100);
   --surface-inverse: var(--navy-900);
@@ -247,6 +252,7 @@
   --color-cta-hover: var(--cta-hover);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-strong: var(--brand-accent-strong);
+  --color-whatsapp: var(--whatsapp);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -267,6 +273,11 @@
   --radius-md: 0.25rem;
   --radius-lg: 0.375rem;
   --radius-xl: 0.5rem;
+}
+
+/* The hero photo on a phone: near the right edge, but a little way in. */
+@utility object-near-right {
+  object-position: 90% 50%;
 }
 
 /* Focal point for crops where the subject sits left of centre. */
@@ -407,13 +418,13 @@
   /* Cards flip against the section they sit in (flat, no shadows): tinted on a
      white section, white on a tinted one. Navy sections set their own. */
   [data-tone="default"] {
-    --card: var(--navy-100);
-    --card-hover: var(--navy-200);
+    --card: var(--tint);
+    --card-hover: var(--orange-100);
   }
 
   [data-tone="subtle"] {
     --card: oklch(1 0 0);
-    --card-hover: var(--orange-50);
+    --card-hover: var(--orange-100);
   }
 
   [data-tone="inverse"] {

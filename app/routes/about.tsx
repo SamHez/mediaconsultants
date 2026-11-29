@@ -5,6 +5,7 @@ import { IntroSplit } from "~/components/blocks/intro-split"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { TeamGrid } from "~/components/blocks/team-grid"
 import { PageHeader } from "~/components/shared/page-header"
+import { PhotoFrame } from "~/components/shared/photo-frame"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { aboutPage } from "~/content/about"
 import { processTitle, team, values } from "~/content/company"
@@ -32,22 +33,25 @@ export default function About() {
   return (
     <>
       <PageHeader
-        breadcrumbs={crumbs}
+        eyebrow={aboutPage.header.eyebrow}
         photo={headerPhoto("about")}
         title={aboutPage.header.title}
         lead={aboutPage.header.lead}
       />
       <IntroSplit
         id="overview-title"
+        eyebrow={aboutPage.overview.eyebrow}
         title={aboutPage.overview.title}
+        reverse
         media={
-          <ResponsiveImage
-            {...photos.researchTeam}
-            alt={aboutPage.overview.photoAlt}
-            ratio="4/5"
-            focus="left"
-            className="rounded-lg"
-          />
+          <PhotoFrame label={values.map((value) => value.title)}>
+            <ResponsiveImage
+              {...photos.researchTeam}
+              alt={aboutPage.overview.photoAlt}
+              ratio="4/3"
+              focus="left"
+            />
+          </PhotoFrame>
         }
       >
         <p className="text-lead">{aboutPage.overview.body}</p>

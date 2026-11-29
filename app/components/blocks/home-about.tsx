@@ -2,6 +2,7 @@ import { Megaphone01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { Section } from "~/components/layout/section"
+import { AccentTab } from "~/components/shared/accent-tab"
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { ContentIcon } from "~/components/shared/content-icon"
 import { Eyebrow } from "~/components/shared/eyebrow"
@@ -22,10 +23,10 @@ export function HomeAbout() {
   return (
     <Section tone="subtle" aria-labelledby="about-title">
       <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-x-24">
-        <div className="relative reveal pb-5 pl-5 lg:col-span-6">
+        <div className="relative reveal lg:col-span-6 lg:pb-5 lg:pl-5">
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-0 h-3/4 w-1/2 rounded-lg bg-surface-inverse"
+            className="absolute bottom-0 left-0 hidden h-3/4 w-1/2 rounded-lg bg-surface-inverse lg:block"
           />
           <div className="relative overflow-hidden rounded-lg">
             <ResponsiveImage
@@ -37,16 +38,17 @@ export function HomeAbout() {
               sizes="(min-width: 1024px) 640px, 100vw"
             />
           </div>
+          <AccentTab className="rounded-tr-lg" />
           <div
             data-tone="inverse"
-            className="absolute bottom-12 left-0 z-10 flex items-center gap-4 rounded-lg bg-surface-inverse py-4 pr-7 pl-5 text-surface-inverse-foreground"
+            className="absolute bottom-3 left-3 z-10 flex items-center gap-3 rounded-lg bg-surface-inverse py-2.5 pr-4 pl-3 text-surface-inverse-foreground lg:bottom-12 lg:left-0 lg:gap-4 lg:py-4 lg:pr-7 lg:pl-5"
           >
             <HugeiconsIcon
               icon={Megaphone01Icon}
-              className="size-9 shrink-0 text-brand-accent"
+              className="size-6 shrink-0 text-brand-accent lg:size-9"
               aria-hidden="true"
             />
-            <p className="font-heading text-lg leading-snug font-medium">
+            <p className="font-heading text-sm leading-snug font-medium lg:text-lg">
               {site.tagline.split(" ").map((word) => (
                 <span key={word} className="block">
                   {word}

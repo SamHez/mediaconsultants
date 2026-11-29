@@ -300,6 +300,7 @@ export function formatPostDate(date: string): string {
 /** Copy for the Insights pages. */
 export const insightsCopy = {
   header: {
+    eyebrow: "Insights",
     title: "Insights on media and communication in Uganda",
     lead: "Short, practical articles from our team on media relations, research, reputation and digital work.",
   },
