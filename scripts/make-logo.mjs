@@ -83,16 +83,16 @@ for (let i = 0; i < inverse.length; i += 4) {
 }
 
 const raw = { raw: { width: W, height: H, channels: 4 } }
-const LOGO_WIDTH = 640
+const LOGO_WIDTH = 400
 await sharp(data, raw)
   .extract(full)
   .resize({ width: LOGO_WIDTH })
-  .webp({ quality: 92, alphaQuality: 100 })
+  .webp({ quality: 86, alphaQuality: 90, effort: 6 })
   .toFile(root("public/images/logo/logo.webp"))
 await sharp(inverse, raw)
   .extract(full)
   .resize({ width: LOGO_WIDTH })
-  .webp({ quality: 92, alphaQuality: 100 })
+  .webp({ quality: 86, alphaQuality: 90, effort: 6 })
   .toFile(root("public/images/logo/logo-inverse.webp"))
 
 // Favicons: the mark centred on a square, with a margin.

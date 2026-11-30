@@ -14,7 +14,7 @@ export function meta() {
   return buildMeta({
     title: "Privacy Policy | Media Consultants Limited",
     description:
-      "How Media Consultants Limited collects, uses and protects personal information shared through this website.",
+      "How Media Consultants Limited collects, uses and protects the personal information you share through this website, and how to contact us about it.",
     path: "/privacy",
     jsonLd: [breadcrumbSchema(crumbs)],
   })

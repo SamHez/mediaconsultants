@@ -1,11 +1,15 @@
 // Runs after `react-router build`.
-//   1. Writes sitemap.xml from every prerendered page.
+//   1. Writes sitemap.xml from every prerendered page. A page gets a lastmod
+//      only when it has a real modified date (an article's dateModified in its
+//      JSON-LD). Stamping every page with the build date would be untrue, and
+//      search engines stop trusting a lastmod that changes without the page.
 //   2. Copies 404/index.html to 404.html so the host can serve it with a real
 //      404 status (see ErrorDocument in public/.htaccess).
 // Plain Node on purpose: no dependencies, no TypeScript.
 
 import {
   readdirSync,
+  readFileSync,
   statSync,
   writeFileSync,
   copyFileSync,
@@ -28,29 +32,34 @@ function* walk(dir) {
 }
 
 // "build/client/about/index.html" becomes "/about"; "index.html" becomes "/".
-const paths = []
+const pages = []
 for (const file of walk(root)) {
   const rel = relative(root, file).split(sep).join("/")
   if (!rel.endsWith("index.html")) continue
   const path = "/" + rel.replace(/index\.html$/, "").replace(/\/$/, "")
   if (path === "/404") continue // the error page is not listed in the sitemap
-  paths.push(path === "/" ? "/" : path)
+  const modified = readFileSync(file, "utf8").match(
+    /"dateModified":"(\d{4}-\d{2}-\d{2})/
+  )?.[1]
+  pages.push({ path: path === "/" ? "/" : path, modified })
 }
-paths.sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
+pages.sort((a, b) =>
+  a.path === "/" ? -1 : b.path === "/" ? 1 : a.path.localeCompare(b.path)
+)
 
-const lastmod = new Date().toISOString().slice(0, 10)
-const urls = paths
-  .map(
-    (p) =>
-      `  <url>\n    <loc>${siteUrl}${p === "/" ? "" : p}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
-  )
+const urls = pages
+  .map((p) => {
+    const loc = `    <loc>${siteUrl}${p.path === "/" ? "" : p.path}</loc>`
+    const lastmod = p.modified ? `\n    <lastmod>${p.modified}</lastmod>` : ""
+    return `  <url>\n${loc}${lastmod}\n  </url>`
+  })
   .join("\n")
 
 writeFileSync(
   join(root, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 )
-console.log(`sitemap.xml: ${paths.length} URLs`)
+console.log(`sitemap.xml: ${pages.length} URLs`)
 
 const notFound = join(root, "404", "index.html")
 if (existsSync(notFound)) {

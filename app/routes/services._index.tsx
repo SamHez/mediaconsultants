@@ -5,7 +5,7 @@ import { PageHeader } from "~/components/shared/page-header"
 import { processTitle } from "~/content/company"
 import { headerPhoto } from "~/content/images"
 import { pillars, servicesPage } from "~/content/services"
-import { breadcrumbSchema, type Crumb } from "~/lib/schema"
+import { breadcrumbSchema, webPageSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 const crumbs: Crumb[] = [
@@ -14,12 +14,22 @@ const crumbs: Crumb[] = [
 ]
 
 export function meta() {
+  const title = "Communication Services in Uganda | Media Consultants Limited"
+  const description =
+    "PR, media buying, opinion polls, websites, branding, video production and events. Four integrated practice areas, from research to execution."
   return buildMeta({
-    title: "Our Services | Media Consultants Limited",
-    description:
-      "PR, media buying, opinion polls, websites, branding, video production and events. Four integrated practice areas, from research to execution.",
+    title,
+    description,
     path: "/services",
-    jsonLd: [breadcrumbSchema(crumbs)],
+    jsonLd: [
+      webPageSchema({
+        kind: "CollectionPage",
+        path: "/services",
+        name: title,
+        description,
+      }),
+      breadcrumbSchema(crumbs),
+    ],
   })
 }
 

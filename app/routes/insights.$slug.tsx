@@ -26,10 +26,15 @@ export function meta({ location }: { location: Location }) {
   const post = getPost(slugFrom(location.pathname))
   if (!post) return [{ title: "Page not found | Media Consultants Limited" }]
   const path = `/insights/${post.slug}`
+  // Search results cut a title off at about 65 characters, so the short
+  // brand suffix is added only when it fits.
+  const withBrand = `${post.title} | MCL`
   return buildMeta({
-    title: `${post.title} | MCL Insights`,
+    title: withBrand.length <= 65 ? withBrand : post.title,
     description: post.description,
     path,
+    type: "article",
+    publishedTime: post.date,
     jsonLd: [
       articleSchema({ ...post, image: photos[post.cover].src }),
       breadcrumbSchema([

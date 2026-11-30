@@ -5,7 +5,7 @@ import { PageHeader } from "~/components/shared/page-header"
 import { workPage } from "~/content/about"
 import { caseStudies, caseStudyCopy } from "~/content/case-studies"
 import { headerPhoto } from "~/content/images"
-import { breadcrumbSchema, type Crumb } from "~/lib/schema"
+import { breadcrumbSchema, webPageSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 const crumbs: Crumb[] = [
@@ -14,12 +14,22 @@ const crumbs: Crumb[] = [
 ]
 
 export function meta() {
+  const title = "Our Work and Client Case Studies | Media Consultants Limited"
+  const description =
+    "Communication work for the Ministry of Defence, Samona Products, Jomayi Property Consultants, Naalya Schools and other clients across Uganda."
   return buildMeta({
-    title: "Our Work & Clients | Media Consultants Limited",
-    description:
-      "Communication work for the Ministry of Defence, Samona Products, Jomayi Property Consultants, Naalya Schools and other clients across Uganda.",
+    title,
+    description,
     path: "/work",
-    jsonLd: [breadcrumbSchema(crumbs)],
+    jsonLd: [
+      webPageSchema({
+        kind: "CollectionPage",
+        path: "/work",
+        name: title,
+        description,
+      }),
+      breadcrumbSchema(crumbs),
+    ],
   })
 }
 

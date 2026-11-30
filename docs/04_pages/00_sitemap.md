@@ -28,7 +28,7 @@
 - **Services ▾** opens a menu with the four pillars (each with a one-line summary) and "All services".
 - **Insights\*** stays hidden until Phase 2 has at least 3 posts.
 - **Request a consultation** goes to `/contact`.
-- **Mobile:** logo, then a menu button that opens a Sheet with the same links, a full-width "Request a consultation" button, phone and WhatsApp.
+- **Mobile:** logo, then a menu button that opens a slide-in panel with the same links, a full-width "Request a consultation" button, phone and WhatsApp.
 - The current page is marked with `aria-current="page"` and a magenta underline.
 - The bar is transparent over photo headers and turns solid white on scroll (D30). There is no utility bar.
 

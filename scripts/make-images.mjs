@@ -1,6 +1,6 @@
 // Converts every photo in assets-src/photos to WebP in public/images, at
 // several widths so phones download far fewer pixels than desktops:
-//   <name>-640.webp, <name>-960.webp, <name>-1440.webp
+//   <name>-480.webp, <name>-768.webp, <name>-1080.webp, <name>-1440.webp
 // plus <name>-2400.webp for the photos used as full-bleed backgrounds.
 // app/content/images.ts turns these into a srcset. Run: pnpm images
 // Commit the output so builds and CI never need sharp or the originals.
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url"
 
 import sharp from "sharp"
 
-const widths = [640, 960, 1440]
+const widths = [480, 768, 1080, 1440]
 const sourceDir = fileURLToPath(
   new URL("../assets-src/photos", import.meta.url)
 )
@@ -42,7 +42,7 @@ for (const file of files) {
     const info = await sharp(source)
       .rotate()
       .resize({ width: Math.min(width, sourceWidth) })
-      .webp({ quality: 76, effort: 5 })
+      .webp({ quality: 74, effort: 6 })
       .toFile(`${outDir}/${name}-${width}.webp`)
     console.log(
       `${name}-${width}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`
@@ -57,7 +57,7 @@ for (const file of files) {
 }
 
 // Client and partner logos: assets-src/partners -> public/images/partners/<name>.webp,
-// fitted inside a 360 x 240 box (twice the size they are shown at) and never
+// fitted inside a 192 x 192 box (three times the 64 px they are shown at) and never
 // upscaled. Names are the file names; app/content/company.ts lists them.
 const partnersIn = fileURLToPath(
   new URL("../assets-src/partners", import.meta.url)
@@ -74,8 +74,8 @@ for (const file of readdirSync(partnersIn)) {
   const info = await sharp(readFileSync(`${partnersIn}/${file}`))
     .rotate()
     .resize({
-      width: 360,
-      height: 240,
+      width: 192,
+      height: 192,
       fit: "inside",
       withoutEnlargement: true,
     })

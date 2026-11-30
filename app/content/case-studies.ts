@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: "Samona Products case study | Media Consultants Limited",
       description:
-        "Packaging and label design, the Samona Magazine and promotional campaigns for Samona Products, by Media Consultants Limited in Kampala.",
+        "Packaging and label design, the Samona Magazine and promotional campaigns for Samona Products, by Media Consultants Limited in Kampala, Uganda.",
     },
   },
   {
@@ -91,10 +91,9 @@ export const caseStudies: CaseStudy[] = [
       "Market visibility support",
     ],
     seo: {
-      title:
-        "Jomayi Property Consultants case study | Media Consultants Limited",
+      title: "Jomayi Property Consultants case study | MCL",
       description:
-        "Advertising campaigns, media placement and corporate profiling for Jomayi Property Consultants, by Media Consultants Limited in Kampala.",
+        "Advertising campaigns, media placement and corporate profiling for Jomayi Property Consultants, by Media Consultants Limited in Kampala, Uganda.",
     },
   },
 ]

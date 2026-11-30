@@ -144,10 +144,9 @@ export const pillars: ServicePillar[] = [
       },
     ],
     seo: {
-      title:
-        "Opinion Polls & Reputation Management | Media Consultants Limited",
+      title: "Research & Reputation Management | Media Consultants Limited",
       description:
-        "Public opinion polls, audience surveys, research reporting and crisis communication for institutions and brands in Uganda.",
+        "Public opinion polls, audience and customer surveys, research reporting, crisis communication and reputation management for institutions and brands in Uganda.",
     },
   },
   {
@@ -199,7 +198,7 @@ export const pillars: ServicePillar[] = [
     seo: {
       title: "Website Design & Branding | Media Consultants Limited",
       description:
-        "Website design and management, social media, packaging and brand identity design for organisations in Kampala and across Uganda.",
+        "Website design and management, social media, packaging design and brand identity for companies, schools and institutions in Kampala and across Uganda.",
     },
   },
   {
@@ -256,7 +255,7 @@ export const pillars: ServicePillar[] = [
     seo: {
       title: "Video Production & Events | Media Consultants Limited",
       description:
-        "Corporate documentaries, photography, workshops, launches, rapporteur services and brand activations in Uganda.",
+        "Corporate documentaries, photography, workshops, launches, rapporteur services and brand activations for organisations in Kampala and across Uganda.",
     },
   },
 ]

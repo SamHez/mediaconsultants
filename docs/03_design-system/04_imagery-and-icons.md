@@ -64,7 +64,7 @@ Avoid handshakes, people in headsets, laptop-on-a-desk flat-lays, mostly non-Afr
 - No filters or duotones. Colour-correct for natural tone only.
 - Text sits on a photo only in full-bleed heroes and page headers (D26). Those use one overlay made from the `surface-inverse` token (never a hex or black), the text is white (`surface-inverse-foreground`), and the photo has a calm, dark area for the text. Everywhere else, text and image sit side by side.
 - Hero photos are decorative: `alt=""`, because the `h1` carries the meaning.
-- Every photo is exported at 640, 960 and 1440 px, and a photo used as a full-bleed background also at 2400 px (`extraWidths` in `scripts/make-images.mjs`, mirrored by `wideVariants` in `app/content/images.ts`). Components pass a `sizes` hint that reflects how wide the picture really displays after cropping: a wide photo cropped to a narrow card shows much wider than the card.
+- Every photo is exported at 480, 768, 1080 and 1440 px, and a photo used as a full-bleed background also at 2400 px (`extraWidths` in `scripts/make-images.mjs`, mirrored by `wideVariants` in `app/content/images.ts`). Components pass a `sizes` hint that reflects how wide the picture really displays after cropping: a wide photo cropped to a narrow card shows much wider than the card.
 - Every image has `alt` text that describes what's in it, not "image of".
 
 ## Logos

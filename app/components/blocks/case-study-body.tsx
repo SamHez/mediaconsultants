@@ -38,6 +38,7 @@ export function CaseStudyBody({ study }: CaseStudyBodyProps) {
               {pillars.map((pillar) => (
                 <dd key={pillar.slug}>
                   <Link
+                    prefetch="intent"
                     to={`/services/${pillar.slug}`}
                     className="rounded-sm font-medium text-primary underline-offset-4 hover:underline"
                   >

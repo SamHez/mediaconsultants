@@ -9,7 +9,7 @@ import { Badge } from "~/components/ui/badge"
 import { caseStudyCopy, getCaseStudy } from "~/content/case-studies"
 import { headerPhoto } from "~/content/images"
 import { getPillar } from "~/content/services"
-import { breadcrumbSchema } from "~/lib/schema"
+import { breadcrumbSchema, webPageSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 /** The case study for an address like /work/samona-products. */
@@ -26,6 +26,12 @@ export function meta({ location }: { location: Location }) {
     description: study.seo.description,
     path,
     jsonLd: [
+      webPageSchema({
+        kind: "WebPage",
+        path,
+        name: study.seo.title,
+        description: study.seo.description,
+      }),
       breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Our work", path: "/work" },

@@ -36,13 +36,14 @@ The rules live in [`public/.htaccess`](../../public/.htaccess). In short:
 1. Redirect HTTP to HTTPS and `www` to the bare domain (301).
 2. `DirectorySlash Off`, so `/about` is served straight from `/about/index.html`, and `/about/` redirects to `/about`. This keeps one URL per page, matching the canonical tags and the sitemap.
 3. `ErrorDocument 404 /404.html` for a real 404 status.
-4. Long caching for fingerprinted `.js`, `.css` and `.woff2`. `no-cache` for HTML, XML and text. One day for images.
-5. Security headers and gzip.
-6. Block dotfiles (except `.well-known`), `config*.php` and `.log` files.
+4. File types for WebP, WOFF2 and module scripts, which some hosts do not know.
+5. Caching: one year for fingerprinted `.js`, `.css` and `.woff2`; `no-cache` for HTML, XML and text; one week plus a day of `stale-while-revalidate` for photos (`.webp`, `.jpg`, `.svg`); one day for `.png`, `.ico` and `.pdf` (favicons, social image, capability statement).
+6. Security headers, and compression: Brotli where the host has `mod_brotli`, gzip everywhere else (`text/javascript` included, which is what module scripts are served as).
+7. Block dotfiles (except `.well-known`), `config*.php` and `.log` files.
 
 Notes:
 
-- The long cache applies to **hashed build assets** and fonts. Images in `public/` that keep fixed names (favicon, Open Graph images) should get a shorter cache. Handle those in a second rule when they exist.
+- The long cache applies to **hashed build assets** and fonts. Photos keep fixed names, so they get a week, not a year: a replaced photo reaches returning visitors within a week. The logo and favicon URLs carry `?v=` (`app/lib/asset-version.ts`), so a new logo shows at once. Bump that version whenever `pnpm logo` is re-run.
 - A `Content-Security-Policy` header is added after launch, once we know every origin the pages use. A wrong policy breaks pages, so it isn't included on day one.
 - The rules above are the plan. **Test them on the real host before launch**, including the 404 status, the `www` redirect and trailing-slash behaviour. Hosts differ.
 

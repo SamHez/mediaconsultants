@@ -10,7 +10,7 @@ import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { aboutPage } from "~/content/about"
 import { processTitle, team, values } from "~/content/company"
 import { headerPhoto, photos } from "~/content/images"
-import { breadcrumbSchema, type Crumb } from "~/lib/schema"
+import { breadcrumbSchema, webPageSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 const crumbs: Crumb[] = [
@@ -19,12 +19,22 @@ const crumbs: Crumb[] = [
 ]
 
 export function meta() {
+  const title = "About Media Consultants Limited | Kampala Communications Firm"
+  const description =
+    "Media Consultants Limited is a Kampala communications firm built on journalism and ICT. Meet our leadership and see our values and credentials."
   return buildMeta({
-    title: "About Us | Media Consultants Limited",
-    description:
-      "Media Consultants Limited is a Kampala communications firm built on journalism and ICT. Meet our leadership and see our values and credentials.",
+    title,
+    description,
     path: "/about",
-    jsonLd: [breadcrumbSchema(crumbs)],
+    jsonLd: [
+      webPageSchema({
+        kind: "AboutPage",
+        path: "/about",
+        name: title,
+        description,
+      }),
+      breadcrumbSchema(crumbs),
+    ],
   })
 }
 

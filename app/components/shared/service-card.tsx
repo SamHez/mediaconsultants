@@ -47,6 +47,7 @@ export function ServiceCard({
           <div className="flex flex-col gap-1.5">
             <Heading className="text-h3">
               <Link
+                prefetch="intent"
                 to={`/services/${pillar.slug}`}
                 className="rounded-sm after:absolute after:inset-0"
               >

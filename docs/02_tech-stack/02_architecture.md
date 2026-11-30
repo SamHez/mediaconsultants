@@ -98,7 +98,7 @@ Insights posts (Phase 2) are MDX files with frontmatter: title, description, dat
 ## Images
 
 - Originals (about 1600 px JPEGs) live in `assets-src/photos/`, with their sources and licences in `CREDITS.md`.
-- `pnpm images` (`scripts/make-images.mjs`, using `sharp`) writes each photo to `public/images/` as WebP at 640, 960 and 1440 px (plus 2400 px for the press photo, used as a full-bleed background) (D37). The output is committed, so builds and CI never run `sharp`.
+- `pnpm images` (`scripts/make-images.mjs`, using `sharp`) writes each photo to `public/images/` as WebP at 480, 768, 1080 and 1440 px (plus 2400 px for the press photo, used as a full-bleed background) (D37). The output is committed, so builds and CI never run `sharp`.
 - `app/content/images.ts` maps each photo to its `src` (the 1440 px file) and a `srcSet` of all its widths. Pages spread one into `ResponsiveImage` and add their own `alt`.
 - `ResponsiveImage` sets `sizes`, lazy loading and `fetchpriority`. Portrait (4:5) crops request larger files, because they use only part of a landscape photo.
 - The hero image is the page's LCP element: `priority` gives it `fetchpriority="high"` and no lazy loading, and React emits a matching preload link.

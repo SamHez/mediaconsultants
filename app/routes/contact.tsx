@@ -9,7 +9,12 @@ import { contactPage } from "~/content/contact"
 import { headerPhoto } from "~/content/images"
 import { site } from "~/content/site"
 import { serviceOptions } from "~/lib/contact-schema"
-import { breadcrumbSchema, localBusinessSchema, type Crumb } from "~/lib/schema"
+import {
+  breadcrumbSchema,
+  localBusinessSchema,
+  webPageSchema,
+  type Crumb,
+} from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 const crumbs: Crumb[] = [
@@ -18,11 +23,22 @@ const crumbs: Crumb[] = [
 ]
 
 export function meta() {
+  const title = "Contact Media Consultants Limited | Kampala Office"
+  const description = `Contact Media Consultants Limited about PR, media and digital work. ${site.address.street}, ${site.address.city}. Call or WhatsApp ${site.phone.display}.`
   return buildMeta({
-    title: "Contact Us | Media Consultants Limited",
-    description: `Talk to Media Consultants Limited. ${site.address.full}. Call or WhatsApp ${site.phone.display}.`,
+    title,
+    description,
     path: "/contact",
-    jsonLd: [localBusinessSchema(), breadcrumbSchema(crumbs)],
+    jsonLd: [
+      webPageSchema({
+        kind: "ContactPage",
+        path: "/contact",
+        name: title,
+        description,
+      }),
+      localBusinessSchema(),
+      breadcrumbSchema(crumbs),
+    ],
   })
 }
 

@@ -17,13 +17,11 @@ Added with `pnpm dlx shadcn@latest add <name>`. Swap any lucide icon imports for
 | `label` | | contact form | ✅ |
 | `field` | `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup` | contact form | ✅ |
 | `native-select` | Native `<select>` for "Service of interest". Better on phones than a custom select. | contact form | ✅ |
-| `navigation-menu` | Desktop Services dropdown | SiteHeader | ✅ |
-| `sheet` | `side="right"`, for mobile navigation | MobileNav | ✅ |
 | `accordion` | `type="single" collapsible` | FAQ on service pages | ✅ |
 | `separator` | | footer, lists | ✅ |
 | `alert` | `default`, `destructive`, plus a `success` variant we add | form status | ✅ |
 
-Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec calls for them.
+Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec calls for them. `navigation-menu` and `sheet` were removed (D55): the header dropdown and the mobile panel are plain React and the native `<dialog>`, which kept about 80 KB of script out of every page.
 
 ## Layer 2: `components/layout/`
 
@@ -32,7 +30,9 @@ Don't add `card`, `carousel`, `dialog`, `tooltip` or `sonner` unless a page spec
 | `Container` | `size: "site" \| "narrow"` | Max width and side gutter. Every section's content sits in one. | ✅ |
 | `Section` | `tone: "default" \| "subtle" \| "inverse"`, `spacing: "default" \| "compact" \| "top" \| "none"`, plus `id` and `aria-labelledby`. `top` clears the fixed island header for a section that opens the page (404). The v1 `tint` and `brand` tones were removed. | Vertical rhythm and background for every page section | ✅ |
 | `SiteHeader` | — | The island (D34): a white `rounded-xl` bar with a border and `shadow-overlay`, inset from the window and aligned to the container, fixed over the photo header. Logo, 15px links at 85% navy with an orange bar under the current page, the Services menu (pillar icons in peach circles, blurb, "All services") dropping 10px below the bar, phone number from `xl`, and the orange `cta` button at the large (48px) size. | ✅ |
-| `MobileNav` | — | Sheet with nav links, the orange `cta` button, call and WhatsApp. Its trigger sits inside the island. | ✅ |
+| `ServicesMenu` | `triggerClassName`, `current`, `scrolled`, `pathname` | The Services entry in the desktop navigation: a button that opens a panel with the four practice areas. Opens on hover (140 ms grace so the pointer can cross the gap), click, Enter or Space; closes on Escape (focus returns to the button), an outside click, focus leaving and a page change. A click right after a hover keeps it open. The panel is always in the HTML (hidden and `inert` until opened) so its links stay crawlable. Plain React, no menu library (D55). | SiteHeader | ✅ |
+| `MobileNav` | — | Slide-in panel on the native `<dialog>` element (focus trap, Escape and inert background come from the browser): nav links, the orange `cta` button, call and WhatsApp. Closes on Escape, a tap on the dimmed area, the close button and a page change; the page behind does not scroll while it is open. Its trigger sits inside the island. | ✅ |
+| `NavigationProgress` | — | A 2px orange line along the top of the window while the next page loads. Shown only if a navigation takes longer than 150 ms, so on a good connection (links prefetch on hover and touch) it never appears. Decorative, hidden from screen readers. Mounted once in the site layout. | Every page | ✅ |
 | `ScrollToTop` | — | A round navy button with an orange arrow, fixed to the bottom-right corner (z-30, under the header). Hidden until the page has scrolled 600px, then fades in; it glides to the top, or jumps under reduced motion. Hidden from the tab order and screen readers while it is hidden. Mounted once in the site layout; the footer no longer has its own. | Every page | ✅ |
 | `SiteFooter` | — | Light (D35). Logo, description and tagline; Company and Services links (two columns on phones); contact details with magenta icons; a legal line with Reg. No., TIN and the privacy link. | ✅ |
 | `SkipLink` | — | "Skip to content". The first focusable element on every page. | ✅ |

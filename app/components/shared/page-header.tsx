@@ -73,9 +73,9 @@ export function PageHeader({
         <ResponsiveImage
           src={photo.src}
           srcSet={photo.srcSet}
-          // A wide photo cropped to a short band is scaled up to fill it, so on
-          // phones the image is shown much wider than the screen.
-          sizes="(min-width: 768px) 100vw, 180vw"
+          // On phones the photo sits under a heavy navy wash, so a file the width
+          // of the screen is sharp enough and far lighter than a wider one.
+          sizes="100vw"
           alt=""
           ratio="fill"
           square

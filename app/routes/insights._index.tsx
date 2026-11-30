@@ -3,7 +3,7 @@ import { InsightsGrid } from "~/components/blocks/insights-grid"
 import { PageHeader } from "~/components/shared/page-header"
 import { headerPhoto } from "~/content/images"
 import { insightsCopy, postsByDate } from "~/content/insights"
-import { breadcrumbSchema, type Crumb } from "~/lib/schema"
+import { breadcrumbSchema, webPageSchema, type Crumb } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 const crumbs: Crumb[] = [
@@ -12,12 +12,22 @@ const crumbs: Crumb[] = [
 ]
 
 export function meta() {
+  const title = "Insights on Media and PR in Uganda | Media Consultants Limited"
+  const description =
+    "Practical articles on media relations, crisis communication, public opinion research and digital work in Uganda, from Media Consultants Limited."
   return buildMeta({
-    title: "Insights | Media Consultants Limited",
-    description:
-      "Practical articles on media relations, crisis communication, public opinion research and digital work in Uganda, from Media Consultants Limited.",
+    title,
+    description,
     path: "/insights",
-    jsonLd: [breadcrumbSchema(crumbs)],
+    jsonLd: [
+      webPageSchema({
+        kind: "CollectionPage",
+        path: "/insights",
+        name: title,
+        description,
+      }),
+      breadcrumbSchema(crumbs),
+    ],
   })
 }
 

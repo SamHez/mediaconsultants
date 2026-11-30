@@ -6,17 +6,10 @@ import {
   Menu01Icon,
   WhatsappIcon,
 } from "@hugeicons/core-free-icons"
-import { useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router"
 
 import { Button } from "~/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-  SheetTrigger,
-} from "~/components/ui/sheet"
 import { ButtonLink } from "~/components/shared/button-link"
 import { Logo } from "~/components/shared/logo"
 import { pillars } from "~/content/services"
@@ -25,41 +18,81 @@ import { primaryCta, primaryNav, site } from "~/content/site"
 const linkClass =
   "flex min-h-11 items-center rounded-md px-3 font-medium hover:bg-muted aria-[current=page]:bg-secondary"
 
-/** Full-screen-height side panel navigation for phones and tablets. */
+/**
+ * Side panel navigation for phones and tablets, built on the native `<dialog>`
+ * element: the browser traps focus inside it, closes it on Escape and makes the
+ * page behind it inert, so no script library is needed. A tap on the dimmed
+ * area, on a link or on the close button also closes it.
+ */
 export function MobileNav() {
   const { pathname } = useLocation()
-  // The panel is open only for the page it was opened on, so navigating
-  // closes it without an effect.
-  const [openPath, setOpenPath] = useState<string | null>(null)
-  const open = openPath === pathname
-  const setOpen = (next: boolean) => setOpenPath(next ? pathname : null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const titleId = useId()
+
+  // Whatever way a visitor reaches another page, the panel closes.
+  useEffect(() => {
+    dialog.current?.close()
+  }, [pathname])
+
+  // A tap on the dimmed area lands on the dialog element itself, not on the
+  // panel's content. Added here, not in the markup, because the dialog already
+  // has its own keyboard handling (Escape) and this is only a pointer shortcut.
+  useEffect(() => {
+    const element = dialog.current
+    if (!element) return
+    const onClick = (event: MouseEvent) => {
+      if (event.target === element) element.close()
+    }
+    element.addEventListener("click", onClick)
+    return () => element.removeEventListener("click", onClick)
+  }, [])
+
+  // Keep the page behind from scrolling while the panel is open.
+  useEffect(() => {
+    document.documentElement.classList.toggle("overflow-hidden", open)
+    return () => document.documentElement.classList.remove("overflow-hidden")
+  }, [open])
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        render={<Button variant="ghost" size="icon" className="lg:hidden" />}
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="lg:hidden"
         aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          dialog.current?.showModal()
+          setOpen(true)
+        }}
       >
         <HugeiconsIcon
           icon={Menu01Icon}
           className="size-6"
           aria-hidden="true"
         />
-      </SheetTrigger>
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        className="w-full max-w-sm gap-0 p-0"
+      </Button>
+
+      <dialog
+        ref={dialog}
+        aria-labelledby={titleId}
+        onClose={() => setOpen(false)}
+        className="fixed inset-y-0 right-0 left-auto m-0 hidden h-dvh max-h-none w-full max-w-sm flex-col gap-0 bg-popover p-0 text-popover-foreground shadow-overlay backdrop:bg-foreground/10 backdrop:backdrop-blur-xs open:flex open:animate-in open:duration-200 open:slide-in-from-right-10 open:fade-in lg:hidden lg:open:hidden"
       >
+        <h2 id={titleId} className="sr-only">
+          Menu
+        </h2>
         <div className="flex items-center justify-between border-b px-(--gutter) py-3">
-          <Link to="/">
+          <Link prefetch="intent" to="/" aria-label={site.name}>
             <Logo className="h-8" />
           </Link>
           <Button
             variant="ghost"
             size="icon"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={() => dialog.current?.close()}
           >
             <HugeiconsIcon
               icon={Cancel01Icon}
@@ -68,10 +101,6 @@ export function MobileNav() {
             />
           </Button>
         </div>
-        <SheetTitle className="sr-only">Menu</SheetTitle>
-        <SheetDescription className="sr-only">
-          Site navigation and contact options
-        </SheetDescription>
 
         <nav
           aria-label="Mobile"
@@ -80,6 +109,7 @@ export function MobileNav() {
           {primaryNav.map((link) => (
             <div key={link.href} className="flex flex-col">
               <NavLink
+                prefetch="intent"
                 to={link.href}
                 end={link.href === "/services"}
                 className={linkClass}
@@ -91,6 +121,7 @@ export function MobileNav() {
                   {pillars.map((pillar) => (
                     <li key={pillar.slug}>
                       <NavLink
+                        prefetch="intent"
                         to={`/services/${pillar.slug}`}
                         className="flex min-h-11 items-center px-4 text-muted-foreground hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                       >
@@ -128,7 +159,7 @@ export function MobileNav() {
             </ButtonLink>
           </div>
         </div>
-      </SheetContent>
-    </Sheet>
+      </dialog>
+    </>
   )
 }

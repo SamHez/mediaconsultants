@@ -55,7 +55,7 @@ export function ArrowLink({
   }
 
   return (
-    <Link to={href} className={classes}>
+    <Link prefetch="intent" to={href} className={classes}>
       {children}
       {icon}
     </Link>

@@ -15,6 +15,18 @@ const ratios = {
   fill: "h-full",
 } as const
 
+// Intrinsic size hints for each ratio. CSS sizes the image from its frame, so
+// these only tell the browser the shape before the file arrives.
+const dimensions = {
+  "4/3": [1200, 900],
+  "3/2": [1200, 800],
+  "4/5": [1200, 1500],
+  "1/1": [1000, 1000],
+  "16/9": [1280, 720],
+  "21/9": [1260, 540],
+  fill: [1440, 810],
+} as const satisfies Record<keyof typeof ratios, readonly [number, number]>
+
 const focuses = {
   center: "object-center",
   top: "object-top",
@@ -93,6 +105,8 @@ export function ResponsiveImage({
         srcSet={srcSet}
         alt={alt}
         sizes={sizesHint}
+        width={dimensions[ratio][0]}
+        height={dimensions[ratio][1]}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

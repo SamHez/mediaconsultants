@@ -27,7 +27,7 @@ export function ButtonLink({
       nativeButton={false}
       render={
         isInternal ? (
-          <Link to={href} />
+          <Link prefetch="intent" to={href} />
         ) : (
           // Children are supplied by Button when it renders this element.
           // eslint-disable-next-line jsx-a11y/anchor-has-content

@@ -5,6 +5,51 @@ import { absoluteUrl } from "~/lib/url"
 
 const context = "https://schema.org"
 
+function postalAddress() {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressCountry: site.address.countryCode,
+  }
+}
+
+/** The site itself, so search engines can tie every page to one publisher. */
+export function websiteSchema() {
+  return {
+    "@context": context,
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    inLanguage: "en-UG",
+    publisher: { "@id": `${site.url}/#organization` },
+  }
+}
+
+type PageKind = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage"
+
+/** Says what kind of page this is, and ties it to the site and organisation. */
+export function webPageSchema(page: {
+  kind: PageKind
+  path: string
+  name: string
+  description: string
+}) {
+  const url = absoluteUrl(page.path)
+  return {
+    "@context": context,
+    "@type": page.kind,
+    "@id": `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: "en-UG",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+  }
+}
+
 export function organizationSchema() {
   return {
     "@context": context,
@@ -17,6 +62,15 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phone.tel,
     slogan: site.tagline,
+    address: postalAddress(),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: site.phone.tel,
+      email: site.email,
+      areaServed: site.address.countryCode,
+      availableLanguage: "English",
+    },
     ...(site.socials.length > 0
       ? { sameAs: site.socials.map((s) => s.href) }
       : {}),
@@ -35,12 +89,7 @@ export function localBusinessSchema() {
     email: site.email,
     telephone: site.phone.tel,
     image: absoluteUrl("/og/default.png"),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      addressCountry: site.address.countryCode,
-    },
+    address: postalAddress(),
     areaServed: { "@type": "Country", name: "Uganda" },
     openingHoursSpecification: [
       {
@@ -122,7 +171,8 @@ export function articleSchema(post: {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
-    image: absoluteUrl(post.image),
+    inLanguage: "en-UG",
+    image: [absoluteUrl(post.image)],
     url: absoluteUrl(`/insights/${post.slug}`),
     author:
       post.author === site.name

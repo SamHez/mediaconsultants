@@ -12,16 +12,20 @@ import { homeClients, homeFaq, homeProcess, homeServices } from "~/content/home"
 import { photos } from "~/content/images"
 import { testimonials, testimonialsCopy } from "~/content/testimonials"
 import { pillars } from "~/content/services"
-import { faqSchema, localBusinessSchema } from "~/lib/schema"
+import { faqSchema, localBusinessSchema, websiteSchema } from "~/lib/schema"
 import { buildMeta } from "~/lib/seo"
 
 export function meta() {
   return buildMeta({
-    title: "Media Consultants Limited | PR & Media Agency in Kampala",
+    title: "Media Consultants Limited | PR & Media Agency in Kampala, Uganda",
     description:
       "Kampala-based PR, media buying, research and digital agency. We help government institutions, schools and brands across Uganda get seen and trusted.",
     path: "/",
-    jsonLd: [localBusinessSchema(), faqSchema([...homeFaq.items])],
+    jsonLd: [
+      websiteSchema(),
+      localBusinessSchema(),
+      faqSchema([...homeFaq.items]),
+    ],
   })
 }
 
