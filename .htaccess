@@ -25,8 +25,18 @@ DirectorySlash Off
 # 4. A real 404 status for missing pages.
 ErrorDocument 404 /404.html
 
-# 5. Caching: build assets are fingerprinted, so they can be cached for a year.
-#    HTML must always be revalidated so visitors see new deploys.
+# 5. File types. Some hosts do not know WebP, WOFF2 or module scripts.
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType text/javascript .js .mjs
+</IfModule>
+
+# 6. Caching. Build assets in /assets/ are fingerprinted (the file name changes
+#    when the content does), so they can be cached for a year. HTML is always
+#    revalidated so visitors see a new deploy at once. Photos keep their names
+#    (logo and favicon URLs carry ?v=), so they get a week with a day of grace:
+#    a replaced photo reaches returning visitors within a week.
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -34,7 +44,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(png|jpg|jpeg|webp|avif|svg|ico)$">
+  <FilesMatch "\.(webp|avif|jpg|jpeg|svg)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+  <FilesMatch "\.(png|ico|pdf)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
 
@@ -45,12 +58,16 @@ ErrorDocument 404 /404.html
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
-# 6. Compression.
+# 7. Compression. Brotli where the host has it (about 15 to 20 percent smaller
+#    than gzip), gzip everywhere else. Images and fonts are already compressed.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
-# 7. Never serve dotfiles (except .well-known for certificates) or config.
+# 8. Never serve dotfiles (except .well-known for certificates) or config.
 <FilesMatch "^\.(?!well-known)">
   Require all denied
 </FilesMatch>

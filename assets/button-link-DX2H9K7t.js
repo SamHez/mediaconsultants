@@ -1,1 +1,0 @@
-import{L as e,t}from"./button-4El_p1Nf.js";import{t as n}from"./jsx-runtime-yw6KVMdT.js";var r=n();function i({href:n,external:i,download:a,...o}){let s=n.startsWith(`/`)&&!i&&!a;return(0,r.jsx)(t,{nativeButton:!1,render:s?(0,r.jsx)(e,{to:n}):(0,r.jsx)(`a`,{href:n,download:a||void 0,...i?{target:`_blank`,rel:`noopener noreferrer`}:{}}),...o})}export{i as t};
