@@ -63,7 +63,6 @@ export function InsightCard({
         </div>
         <Heading className={feature ? "text-h2" : "text-h3"}>
           <Link
-            prefetch="intent"
             to={`/insights/${post.slug}`}
             className="rounded-sm after:absolute after:inset-0"
           >

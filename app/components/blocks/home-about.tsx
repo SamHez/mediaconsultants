@@ -15,15 +15,15 @@ import { photos } from "~/content/images"
 import { site } from "~/content/site"
 
 /**
- * "Who we are" under the home hero: a photo on an offset navy block with the
+ * "Who we are" under the home hero: a photo on an offset dark block with the
  * tagline on a card across its corner, and beside it a short introduction, two
  * checkable facts and a link to the About page.
  */
 export function HomeAbout() {
   return (
     <Section tone="subtle" aria-labelledby="about-title">
-      <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-x-24">
-        <div className="relative reveal lg:col-span-6 lg:pb-5 lg:pl-5">
+      <div className="grid items-center gap-14 lg:grid-cols-2 xl:gap-x-24">
+        <div className="relative reveal lg:pb-5 lg:pl-5">
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-0 hidden h-3/4 w-1/2 rounded-lg bg-surface-inverse lg:block"
@@ -58,7 +58,7 @@ export function HomeAbout() {
           </div>
         </div>
 
-        <div className="flex reveal-2 flex-col gap-10 lg:col-span-6">
+        <div className="flex reveal-2 flex-col gap-10">
           <div className="flex flex-col gap-5">
             <Eyebrow>{homeAbout.eyebrow}</Eyebrow>
             <SectionHeading id="about-title" title={homeAbout.title} />

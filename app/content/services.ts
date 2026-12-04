@@ -33,7 +33,7 @@ export const pillars: ServicePillar[] = [
   {
     slug: "media-relations",
     title: "Media Relations & Strategic Content",
-    short: "Media relations",
+    short: "Media Relations",
     icon: "newspaper",
     tagline:
       "Stories written and placed in print, radio, television and digital media.",
@@ -95,7 +95,7 @@ export const pillars: ServicePillar[] = [
   {
     slug: "research-reputation",
     title: "Research, Public Opinion & Reputation Management",
-    short: "Research and reputation",
+    short: "Research and Reputation",
     icon: "survey",
     tagline:
       "Audience research that informs policy, protects trust and guides stakeholder engagement.",
@@ -152,7 +152,7 @@ export const pillars: ServicePillar[] = [
   {
     slug: "digital-branding",
     title: "Digital, Web & Creative Branding",
-    short: "Digital and branding",
+    short: "Digital and Branding",
     icon: "computer",
     tagline:
       "Websites, social media and visual identities that help an organisation stand out.",
@@ -204,7 +204,7 @@ export const pillars: ServicePillar[] = [
   {
     slug: "production-events",
     title: "Production, Events & Stakeholder Engagement",
-    short: "Production and events",
+    short: "Production and Events",
     icon: "movie",
     tagline:
       "Film, photography and events that connect organisations with their people.",

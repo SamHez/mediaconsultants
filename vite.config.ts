@@ -7,6 +7,12 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  server: {
+    watch: {
+      // Prerendering and typegen write these files while the dev server runs.
+      ignored: ["**/build/**", "**/.react-router/**"],
+    },
+  },
   // Bundle the icon packs into the server build so only the icons we use are
   // included. Left external, Node loads all ~15,000 icon modules at prerender.
   ssr: {

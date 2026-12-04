@@ -40,7 +40,6 @@ export function CaseStudyCard({
       <div className="flex flex-col gap-2">
         <Heading className="text-h3">
           <Link
-            prefetch="intent"
             to={`/work/${study.slug}`}
             className="rounded-sm after:absolute after:inset-0"
           >

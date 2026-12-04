@@ -6,45 +6,39 @@ import { ButtonLink } from "~/components/shared/button-link"
 import { RotatingText } from "~/components/shared/rotating-text"
 import { homeHero } from "~/content/home"
 
-/**
- * Home opener (D35). A navy band over the ribbons image with the headline (its
- * orange second line cycles through `homeHero.rotatingLines`), one line and
- * two actions. The three cards that follow are `HomeHighlights`.
- */
 export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative bg-surface-inverse"
+      className="relative isolate overflow-hidden bg-surface-inverse"
     >
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        <img
-          src="/images/hero-ribbons.webp"
-          alt=""
-          width={1752}
-          height={897}
-          decoding="async"
-          fetchPriority="high"
-          className="size-full animate-settle object-cover object-near-right lg:object-right"
-        />
-      </div>
+      <div aria-hidden="true" className="home-hero-backdrop absolute inset-0" />
+      <img
+        aria-hidden="true"
+        src="/images/hero-media-768.webp"
+        srcSet="/images/hero-media-768.webp 768w, /images/hero-media-1440.webp 1440w"
+        sizes="(min-width: 1440px) 1440px, 100vw"
+        width={1440}
+        height={720}
+        alt=""
+        decoding="async"
+        className="home-hero-photos pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-56 w-full max-w-[90rem] object-cover object-center opacity-30 sm:h-72 lg:h-96 lg:opacity-45"
+      />
       <Container className="relative">
         <div
           data-tone="inverse"
-          className="group/section flex max-w-4xl flex-col items-start gap-6 pt-40 pb-24 text-surface-inverse-foreground lg:pt-52 lg:pb-36"
+          className="group/section mx-auto flex max-w-5xl flex-col items-center gap-4 pt-32 pb-14 text-center text-surface-inverse-foreground lg:gap-5 lg:pt-40 lg:pb-20"
         >
-          <h1 id="hero-title" className="text-display">
-            <span className="block animate-rise anim-delay-100">
-              {homeHero.title}
-            </span>{" "}
-            <span className="block animate-rise text-brand-accent-strong anim-delay-200">
+          <h1 id="hero-title" className="text-display font-semibold">
+            <span className="block">{homeHero.title}</span>{" "}
+            <span className="block text-brand-accent-strong">
               <RotatingText items={homeHero.rotatingLines} />
             </span>
           </h1>
-          <p className="max-w-2xl animate-rise text-lead text-surface-inverse-foreground/80 anim-delay-300">
+          <p className="max-w-2xl text-lead text-surface-inverse-foreground/90">
             {homeHero.lead}
           </p>
-          <div className="mt-2 flex animate-rise flex-wrap items-center gap-3 anim-delay-400">
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href={homeHero.primary.href} size="lg" variant="cta">
               {homeHero.primary.label}
               <HugeiconsIcon

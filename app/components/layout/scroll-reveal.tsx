@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router"
 
-const SELECTOR = ".reveal, .reveal-2, .reveal-3, .reveal-draw"
+const SELECTOR = ".reveal, .reveal-2, .reveal-3"
 
 /**
  * Switches on the scroll reveal. Blocks marked `reveal`, `reveal-2` or
@@ -33,8 +33,6 @@ export function ScrollReveal() {
       return true
     })
 
-    document.documentElement.classList.add("reveal-ready")
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -45,9 +43,15 @@ export function ScrollReveal() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
     )
-    waiting.forEach((el) => observer.observe(el))
+    for (const block of waiting) {
+      block.classList.add("reveal-pending")
+      observer.observe(block)
+    }
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      for (const block of waiting) block.classList.remove("reveal-pending")
+    }
   }, [pathname])
 
   return null

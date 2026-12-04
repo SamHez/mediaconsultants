@@ -21,7 +21,7 @@ const defaultPhoto = {
 
 /**
  * The four-step engagement process (layout after Flux, D35): heading and a
- * numbered list on one side, a tall photo on the other. Numbered because the
+ * connected numbered list beside a wide photo. Numbered because the
  * order matters.
  */
 export function ProcessSteps({
@@ -34,8 +34,8 @@ export function ProcessSteps({
 }: ProcessStepsProps) {
   return (
     <Section tone={tone} aria-labelledby={id}>
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div className="flex flex-col gap-10">
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="flex flex-col gap-7">
           <div className="flex reveal flex-col items-start gap-4">
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             <h2 id={id} className="max-w-heading text-h2">
@@ -45,10 +45,13 @@ export function ProcessSteps({
               <p className="max-w-md text-lead text-muted-foreground">{lead}</p>
             ) : null}
           </div>
-          <ol className="flex flex-col gap-7">
+          <ol role="list" className="flex flex-col">
             {process.map((step, index) => (
-              <li key={step.title} className="flex reveal gap-5">
-                <IconBox className="font-heading font-medium tabular-nums">
+              <li
+                key={step.title}
+                className="relative flex gap-4 not-last:pb-5 not-last:before:absolute not-last:before:top-5 not-last:before:bottom-0 not-last:before:left-[calc(1.375rem-0.5px)] not-last:before:w-px not-last:before:bg-brand-accent/40"
+              >
+                <IconBox className="relative font-heading font-medium tabular-nums">
                   {index + 1}
                 </IconBox>
                 <div className="flex flex-col gap-1 pt-1">
@@ -66,7 +69,7 @@ export function ProcessSteps({
           src={photo.src}
           srcSet={photo.srcSet}
           alt={photo.alt}
-          ratio="4/5"
+          ratio="16/9"
           focus="left"
           accent="bl"
           className="reveal-2 rounded-lg"

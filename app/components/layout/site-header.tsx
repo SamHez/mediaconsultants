@@ -11,11 +11,11 @@ import { Logo } from "~/components/shared/logo"
 import { primaryCta, primaryNav } from "~/content/site"
 import { cn } from "~/lib/utils"
 
-// 15px navy links at 85% ink that fill with a soft background on hover; the
-// current page gets full ink and a short orange bar under the label.
+// Header links at 85% ink that fill with a soft background on hover; the
+// current page gets full ink and a short pink bar under the label.
 const navLink = cn(
-  "relative inline-flex h-11 items-center rounded-md px-4 text-base font-medium text-foreground/85 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-  "after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0",
+  "relative inline-flex h-11 items-center rounded-md px-3 text-base font-medium text-foreground/85 transition-colors duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring xl:px-4",
+  "after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-brand-accent after:opacity-0 xl:after:inset-x-4",
   "aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100",
   "data-current:text-foreground data-current:after:opacity-100"
 )
@@ -57,15 +57,17 @@ export function SiteHeader() {
       <Container>
         <div
           className={cn(
-            "pointer-events-auto flex items-center justify-between gap-6 rounded-xl bg-background pr-3 pl-5 shadow-overlay transition-[height,padding] duration-300 ease-out",
-            scrolled ? "h-16 lg:h-18 lg:pr-3 lg:pl-6" : "h-18 lg:h-22 lg:px-10"
+            "pointer-events-auto flex items-center justify-between gap-3 rounded-xl bg-background pr-3 pl-5 shadow-overlay transition-[height,padding] duration-300 ease-out xl:gap-6",
+            scrolled
+              ? "h-16 lg:h-18 lg:pr-3 lg:pl-6"
+              : "h-18 lg:h-22 lg:px-6 xl:px-10"
           )}
         >
-          <Link prefetch="intent" to="/" className="shrink-0 rounded-md">
+          <Link to="/" className="shrink-0 rounded-md">
             <Logo
               className={cn(
                 "transition-[height] duration-300 ease-out",
-                scrolled ? "h-6 lg:h-7" : "h-7 lg:h-8"
+                scrolled ? "h-12 lg:h-13" : "h-14 lg:h-17"
               )}
             />
           </Link>
@@ -85,7 +87,7 @@ export function SiteHeader() {
                   <li key={link.href}>
                     <NavLink
                       to={link.href}
-                      prefetch="intent"
+                      end={link.href === "/"}
                       className={navLink}
                     >
                       {link.label}

@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight02Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { useId } from "react"
 import { Link } from "react-router"
 
 import { IconBox } from "~/components/shared/icon-box"
@@ -17,10 +18,7 @@ type ServiceCardProps = {
   headingLevel?: "h2" | "h3"
 }
 
-/**
- * One practice area as a card: photo, icon, title, summary, a few example
- * services and a link. The whole card is clickable through the title link.
- */
+/** A practice area with one link covering the entire card. */
 export function ServiceCard({
   pillar,
   linkLabel,
@@ -28,60 +26,53 @@ export function ServiceCard({
   headingLevel: Heading = "h3",
 }: ServiceCardProps) {
   const { photo, alt } = pillarPhotos[pillar.slug]
+  const titleId = useId()
 
   return (
-    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover">
-      <ResponsiveImage
-        {...photos[photo]}
-        alt={alt}
-        ratio="16/9"
-        square
-        className="[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover/card:[&_img]:scale-105"
-        sizes="(min-width: 768px) 400px, 100vw"
-      />
-      <div className="flex flex-1 flex-col gap-5 p-6 lg:p-7">
-        <div className="flex items-start gap-4">
-          <IconBox>
+    <article className="h-full">
+      <Link
+        to={`/services/${pillar.slug}`}
+        aria-labelledby={titleId}
+        className="group/card flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-brand-accent/50 hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <ResponsiveImage
+          {...photos[photo]}
+          alt={alt}
+          ratio="16/9"
+          square
+          sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+        />
+        <div className="relative flex flex-1 flex-col gap-3 px-5 pt-9 pb-5 xl:px-6">
+          <IconBox className="absolute -top-6 left-5 size-12 border-4 border-white xl:left-6">
             <PillarIcon name={pillar.icon} />
           </IconBox>
-          <div className="flex flex-col gap-1.5">
-            <Heading className="text-h3">
-              <Link
-                prefetch="intent"
-                to={`/services/${pillar.slug}`}
-                className="rounded-sm after:absolute after:inset-0"
-              >
-                {pillar.title}
-              </Link>
-            </Heading>
-            <p className="text-muted-foreground">{pillar.tagline}</p>
-          </div>
+          <Heading id={titleId} className="text-h3">
+            {pillar.title}
+          </Heading>
+          <p className="text-muted-foreground">{pillar.tagline}</p>
+          {examples > 0 ? (
+            <ul className="flex flex-col gap-2.5 border-t pt-4">
+              {pillar.services.slice(0, examples).map((service) => (
+                <li key={service.name} className="flex items-start gap-2.5">
+                  <HugeiconsIcon
+                    icon={Tick02Icon}
+                    className="mt-0.5 size-4 shrink-0 text-brand-accent"
+                    aria-hidden="true"
+                  />
+                  {service.name}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <span
+            aria-hidden="true"
+            className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-brand-accent-strong"
+          >
+            {linkLabel}
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" />
+          </span>
         </div>
-        {examples > 0 ? (
-          <ul className="flex flex-col gap-2.5 border-t pt-5">
-            {pillar.services.slice(0, examples).map((service) => (
-              <li key={service.name} className="flex items-start gap-2.5">
-                <HugeiconsIcon
-                  icon={Tick02Icon}
-                  className="mt-0.5 size-4 shrink-0 text-brand-accent"
-                  aria-hidden="true"
-                />
-                {service.name}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <span
-          aria-hidden="true"
-          className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-primary"
-        >
-          {linkLabel}
-          <HugeiconsIcon
-            icon={ArrowRight02Icon}
-            className="size-4 transition-transform duration-150 group-hover/card:translate-x-0.5"
-          />
-        </span>
-      </div>
+      </Link>
     </article>
   )
 }

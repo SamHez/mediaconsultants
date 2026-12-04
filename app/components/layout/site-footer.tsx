@@ -36,8 +36,8 @@ export function SiteFooter() {
       <Container className="grid grid-cols-2 gap-x-8 gap-y-12 pt-16 pb-12 lg:grid-cols-12 lg:pt-20">
         <div className="col-span-2 flex flex-col gap-6 lg:col-span-4">
           <div className="flex flex-col gap-3">
-            <Link prefetch="intent" to="/" className="w-fit rounded-md">
-              <Logo tone="inverse" loading="lazy" className="h-9" />
+            <Link to="/" className="w-fit rounded-md">
+              <Logo loading="lazy" className="h-18" />
             </Link>
             <p className="text-sm font-medium tracking-wide text-surface-inverse-foreground">
               {site.tagline}
@@ -53,7 +53,7 @@ export function SiteFooter() {
           <ul className="flex flex-col gap-3.5 text-sm">
             {footerCompanyLinks.map((link) => (
               <li key={link.href}>
-                <Link prefetch="intent" to={link.href} className={linkClass}>
+                <Link to={link.href} className={linkClass}>
                   {link.label}
                 </Link>
               </li>
@@ -66,11 +66,7 @@ export function SiteFooter() {
           <ul className="flex flex-col gap-3.5 text-sm">
             {pillars.map((pillar) => (
               <li key={pillar.slug}>
-                <Link
-                  prefetch="intent"
-                  to={`/services/${pillar.slug}`}
-                  className={linkClass}
-                >
+                <Link to={`/services/${pillar.slug}`} className={linkClass}>
                   {pillar.short}
                 </Link>
               </li>
@@ -141,7 +137,7 @@ export function SiteFooter() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <Link prefetch="intent" to="/privacy" className={linkClass}>
+          <Link to="/privacy" className={linkClass}>
             Privacy policy
           </Link>
         </div>

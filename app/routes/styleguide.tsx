@@ -32,38 +32,38 @@ export function meta() {
 const swatches = [
   {
     name: "primary",
-    note: "navy-900 #0F173D · text, dark bands, quiet buttons",
+    note: "ink-900 #181619 · text, dark bands, quiet buttons",
     className: "bg-primary",
   },
-  { name: "primary-hover", note: "navy-700", className: "bg-primary-hover" },
+  { name: "primary-hover", note: "ink-700", className: "bg-primary-hover" },
   {
     name: "surface-inverse-raised",
-    note: "navy-800 · cards inside navy sections",
+    note: "ink-800 · cards inside dark sections",
     className: "bg-surface-inverse-raised",
   },
   {
     name: "cta",
-    note: "orange-500 #ED743B · the main call to action, navy label",
+    note: "pink-400 #F476B3 · the main call to action",
     className: "bg-cta",
   },
   {
     name: "brand-accent",
-    note: "orange-600 · marks, icons, rules, focus ring",
+    note: "pink-600 · marks, icons, rules, focus ring",
     className: "bg-brand-accent",
   },
   {
     name: "brand-accent-strong",
-    note: "orange-700 #B84416 · eyebrows, orange text",
+    note: "pink-700 #9A1B5B · eyebrows and accent text",
     className: "bg-brand-accent-strong",
   },
   {
     name: "surface-accent",
-    note: "orange-100 · icon circles, closing panel",
+    note: "pink-100 · icon circles, closing panel",
     className: "bg-surface-accent",
   },
   {
     name: "surface-subtle",
-    note: "neutral-50 #F5F6FA · light sections",
+    note: "pink-50 #FDF4F8 · light sections",
     className: "bg-surface-subtle",
   },
   {
@@ -247,8 +247,8 @@ export default function Styleguide() {
           The light section ground
         </h2>
         <p className="max-w-prose text-muted-foreground">
-          neutral-50 (#F5F6FA), a cool grey taken from the reference. It
-          alternates with white; navy and peach are the two accent grounds.
+          Pale pink (#FDF4F8) alternates with white sections. Near-black
+          distinguishes the hero and other dark sections.
         </p>
       </Section>
 

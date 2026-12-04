@@ -37,7 +37,6 @@ export default function Home() {
       <HomeAbout />
       <ClientMarquee
         id="clients-title"
-        eyebrow={homeClients.eyebrow}
         title={homeClients.title}
         partners={partnerLogos}
       />

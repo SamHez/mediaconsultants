@@ -5,7 +5,7 @@
 
 /*
   Design tokens for Media Consultants Limited (v2, redesign plan).
-  Source of truth: docs/03_design-system/02_tokens.md. Change values there first.
+  The shared palette is based on the Media Consultants Limited logo.
   The site is light-only. The `dark` variant is pinned to a class that is never
   applied, so shadcn's `dark:` utilities compile but never fire.
 */
@@ -77,7 +77,7 @@
   --container-heading: 22ch;
   --container-menu: 46rem;
 
-  --shadow-overlay: 0 8px 24px oklch(0.223 0.073 270.4 / 0.12);
+  --shadow-overlay: 0 8px 24px rgb(24 22 25 / 0.12);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-marquee: marquee 48s linear infinite;
@@ -133,91 +133,68 @@
 :root {
   color-scheme: light;
 
-  /*
-    Palette v3: navy and orange, sampled from the client's reference
-    (navy #0F173D, orange #ED743B, rust #B84416, ground #F5F6FA). Every
-    pairing in docs/03_design-system/02_tokens.md was measured with WCAG 2.2.
-  */
+  /* Brand pink and near-black, with neutral surfaces for supporting content. */
+  --ink-50: #f7f5f6;
+  --ink-700: #3b3439;
+  --ink-800: #272327;
+  --ink-900: #181619;
 
-  /* Navy, hue 270.4. 900 is the reference navy, #0F173D. */
-  --navy-50: oklch(0.975 0.008 270.4);
-  --navy-100: oklch(0.948 0.016 270.4);
-  --navy-200: oklch(0.895 0.03 270.4);
-  --navy-300: oklch(0.81 0.05 270.4);
-  --navy-400: oklch(0.69 0.075 270.4);
-  --navy-500: oklch(0.56 0.1 270.4);
-  --navy-600: oklch(0.46 0.11 270.4);
-  --navy-700: oklch(0.37 0.1 270.4);
-  --navy-800: oklch(0.3 0.085 270.4);
-  --navy-900: oklch(0.223 0.073 270.4);
-  --navy-950: oklch(0.17 0.055 270.4);
+  --pink-50: #fdf4f8;
+  --pink-100: #fae5ef;
+  --pink-200: #f6c7dd;
+  --pink-400: #f476b3;
+  --pink-500: #dc3a8f;
+  --pink-600: #c22975;
+  --pink-700: #9a1b5b;
 
-  /* Orange, hue 43.8. 500 is the reference button, #ED743B; 700 is the
-     reference link, #B84416. */
-  --orange-50: oklch(0.975 0.013 43.8);
-  --orange-100: oklch(0.948 0.027 43.8);
-  --orange-200: oklch(0.9 0.055 43.8);
-  --orange-300: oklch(0.82 0.107 43.8);
-  --orange-400: oklch(0.74 0.155 43.8);
-  --orange-500: oklch(0.692 0.165 43.8);
-  --orange-600: oklch(0.62 0.17 43.8);
-  --orange-700: oklch(0.541 0.16 39.3);
-  --orange-800: oklch(0.45 0.12 43.8);
-  --orange-900: oklch(0.37 0.095 43.8);
-
-  /* Neutrals, tinted toward the navy hue. 50 is the reference ground. */
-  --neutral-50: oklch(0.973 0.005 270.4);
-  --neutral-100: oklch(0.945 0.007 270.4);
-  --neutral-200: oklch(0.91 0.01 270.4);
-  --neutral-300: oklch(0.85 0.014 270.4);
-  --neutral-450: oklch(0.66 0.022 270.4);
-  --neutral-500: oklch(0.56 0.026 270.4);
-  --neutral-600: oklch(0.48 0.03 270.4);
-  --neutral-800: oklch(0.32 0.035 270.4);
+  --neutral-50: #f6f5f6;
+  --neutral-200: #e5dfe3;
+  --neutral-450: #a59aa1;
+  --neutral-600: #615761;
 
   /* Semantic tokens (these are what components use) */
   --background: oklch(1 0 0);
-  --foreground: var(--navy-900);
+  --foreground: var(--ink-900);
   --card: oklch(1 0 0);
-  --card-hover: var(--orange-100);
-  --card-foreground: var(--navy-900);
+  --card-hover: var(--pink-100);
+  --card-foreground: var(--ink-900);
   --popover: oklch(1 0 0);
-  --popover-foreground: var(--navy-900);
-  --primary: var(--navy-900);
+  --popover-foreground: var(--ink-900);
+  --primary: var(--ink-900);
   --primary-foreground: oklch(1 0 0);
-  --primary-hover: var(--navy-700);
-  --secondary: var(--navy-50);
-  --secondary-foreground: var(--navy-900);
+  --primary-hover: var(--ink-700);
+  --secondary: var(--ink-50);
+  --secondary-foreground: var(--ink-900);
   --muted: var(--neutral-50);
   --muted-foreground: var(--neutral-600);
-  --accent: var(--navy-50);
-  --accent-foreground: var(--navy-900);
-  /* The main call to action: orange fill, navy label (white fails on it). */
-  --cta: var(--orange-500);
-  --cta-foreground: var(--navy-900);
-  --cta-hover: var(--orange-400);
+  --accent: var(--ink-50);
+  --accent-foreground: var(--ink-900);
+  /* The brighter pink keeps the dark CTA label readable at body size. */
+  --cta: var(--pink-400);
+  --cta-foreground: var(--ink-900);
+  --cta-hover: var(--pink-200);
   /* Marks, icons and rules (3:1 or more on every ground). */
-  --brand-accent: var(--orange-600);
-  /* Orange text: eyebrows, the odd highlighted word (4.5:1 or more). */
-  --brand-accent-strong: var(--orange-700);
+  --brand-accent: var(--pink-600);
+  /* Pink text on light surfaces, including eyebrows and highlighted copy. */
+  --brand-accent-strong: var(--pink-700);
   /* WhatsApp green, a deeper step than the brand #25D366 so the icon holds 3:1
-     on white and peach (#139948). For the WhatsApp icon only. */
+     on white and pale pink (#139948). For the WhatsApp icon only. */
   --whatsapp: oklch(0.6 0.16 150);
   --destructive: oklch(0.55 0.2 25);
   --success: oklch(0.52 0.13 150);
   --warning: oklch(0.55 0.119 70);
   --border: var(--neutral-200);
   --input: var(--neutral-450);
-  --ring: var(--orange-600);
-  /* The tinted section ground: a pale peach from the orange accent. Cards flip
+  --ring: var(--pink-600);
+  /* The tinted section ground: a pale pink. Cards flip
      against it: white on tint, tint on white. Change --tint to retint both. */
-  --tint: var(--orange-50);
+  --tint: var(--pink-50);
   --surface-subtle: var(--tint);
   --surface-tint: var(--tint);
-  /* Peach: icon circles and the closing call-to-action panel. */
-  --surface-accent: var(--orange-100);
-  --surface-inverse: var(--navy-900);
-  --surface-inverse-raised: var(--navy-800);
+  /* Pale pink: icon circles and the closing call-to-action panel. */
+  --surface-accent: var(--pink-100);
+  --surface-inverse: var(--ink-900);
+  --surface-inverse-raised: var(--ink-800);
   --surface-inverse-foreground: oklch(1 0 0);
 
   --gutter: clamp(1rem, 4vw, 2rem);
@@ -275,9 +252,57 @@
   --radius-xl: 0.5rem;
 }
 
-/* The hero photo on a phone: near the right edge, but a little way in. */
-@utility object-near-right {
-  object-position: 90% 50%;
+.home-hero-backdrop {
+  background:
+    radial-gradient(
+      ellipse at 6% 90%,
+      color-mix(in srgb, var(--pink-700) 32%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 94% 0%,
+      color-mix(in srgb, var(--pink-700) 25%, transparent),
+      transparent 48%
+    ),
+    var(--surface-inverse);
+}
+
+.home-hero-backdrop::before,
+.home-hero-backdrop::after {
+  position: absolute;
+  width: max(82%, 42rem);
+  height: clamp(17rem, 38vw, 37rem);
+  border: 1px solid color-mix(in srgb, var(--pink-400) 20%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.home-hero-backdrop::before {
+  top: -43%;
+  right: -18%;
+  transform: rotate(-21deg);
+  box-shadow:
+    0 18px 0 color-mix(in srgb, var(--pink-500) 7%, transparent),
+    0 36px 0 color-mix(in srgb, var(--pink-500) 4%, transparent);
+}
+
+.home-hero-backdrop::after {
+  bottom: -67%;
+  left: -18%;
+  transform: rotate(12deg);
+  box-shadow:
+    0 -20px 0 color-mix(in srgb, var(--pink-500) 8%, transparent),
+    0 -40px 0 color-mix(in srgb, var(--pink-500) 4%, transparent);
+}
+
+.home-hero-photos {
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.45) 20%,
+    black 48%,
+    black 64%,
+    transparent
+  );
 }
 
 /* Focal point for crops where the subject sits left of centre. */
@@ -297,9 +322,8 @@
 }
 
 /* Scroll reveal: a block rises and fades in the first time it scrolls into
-   view. The ScrollReveal component adds "reveal-ready" to the page and
-   "in-view" to each block as it arrives. Until then nothing is hidden, so
-   without JavaScript, or with reduced motion, every block is simply visible.
+   view. The ScrollReveal component marks only blocks below the viewport as pending.
+   Everything else is visible immediately, including on client navigation.
    reveal-2 and reveal-3 wait a little longer, so the blocks in one row
    arrive one after another. */
 @utility reveal {
@@ -308,7 +332,7 @@
     transform 700ms var(--ease-out),
     box-shadow 150ms;
 
-  .reveal-ready &:not(.in-view) {
+  &.reveal-pending {
     opacity: 0;
     transform: translateY(1.75rem);
   }
@@ -320,7 +344,7 @@
     transform 700ms var(--ease-out) 120ms,
     box-shadow 150ms;
 
-  .reveal-ready &:not(.in-view) {
+  &.reveal-pending {
     opacity: 0;
     transform: translateY(1.75rem);
   }
@@ -332,23 +356,9 @@
     transform 700ms var(--ease-out) 240ms,
     box-shadow 150ms;
 
-  .reveal-ready &:not(.in-view) {
+  &.reveal-pending {
     opacity: 0;
     transform: translateY(1.75rem);
-  }
-}
-
-/* The hand-drawn arrow: a PNG used as a mask and filled with the text colour.
-   Inside a "reveal-draw" block that ScrollReveal has not yet marked in-view it
-   is clipped away, then wiped in from the left. */
-@utility hand-arrow {
-  background-color: currentColor;
-  mask: url("/images/hand-arrow.png") center / contain no-repeat;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 1400ms var(--ease-out) 300ms;
-
-  .reveal-ready .reveal-draw:not(.in-view) & {
-    clip-path: inset(0 100% 0 0);
   }
 }
 
@@ -412,30 +422,30 @@
     outline-offset: 2px;
   }
 
-  /* Inside navy grounds (dark sections, photo headers, the footer) the accent
-     tokens step up to the bright orange, so marks, eyebrows and the focus
+  /* Inside dark grounds (dark sections, photo headers, the footer) the accent
+     tokens step up to the bright pink, so marks, eyebrows and the focus
      ring stay vivid without each component needing a dark-ground variant. */
   /* Cards flip against the section they sit in (flat, no shadows): tinted on a
-     white section, white on a tinted one. Navy sections set their own. */
+     white section, white on a tinted one. Dark sections set their own. */
   [data-tone="default"] {
     --card: var(--tint);
-    --card-hover: var(--orange-100);
+    --card-hover: var(--pink-100);
   }
 
   [data-tone="subtle"] {
     --card: oklch(1 0 0);
-    --card-hover: var(--orange-100);
+    --card-hover: var(--pink-100);
   }
 
   [data-tone="inverse"] {
-    --brand-accent: var(--orange-400);
-    --brand-accent-strong: var(--orange-400);
-    --ring: var(--orange-400);
+    --brand-accent: var(--pink-400);
+    --brand-accent-strong: var(--pink-400);
+    --ring: var(--pink-400);
   }
 
   ::selection {
-    background: var(--orange-200);
-    color: var(--navy-900);
+    background: var(--pink-200);
+    color: var(--ink-900);
   }
 
   @media (prefers-reduced-motion: reduce) {

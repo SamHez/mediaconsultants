@@ -1,7 +1,6 @@
 import { Section } from "~/components/layout/section"
 import { ArrowLink } from "~/components/shared/arrow-link"
 import { Eyebrow } from "~/components/shared/eyebrow"
-import { HandArrow } from "~/components/shared/hand-arrow"
 import {
   Accordion,
   AccordionContent,
@@ -18,10 +17,7 @@ type FaqListProps = {
   link?: { label: string; href: string }
 }
 
-/**
- * Questions and answers: heading, a line and a link on the left, the
- * accordion on the right. The same list feeds the FAQPage JSON-LD.
- */
+/** Uses the same questions and answers as the FAQPage structured data. */
 export function FaqList({
   id,
   faqs,
@@ -31,29 +27,33 @@ export function FaqList({
   link,
 }: FaqListProps) {
   return (
-    <Section aria-labelledby={id}>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
-        <div className="flex reveal flex-col items-start gap-4 lg:col-span-5">
+    <Section aria-labelledby={id} spacing="compact">
+      <div className="grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-[minmax(14rem,2fr)_3fr]">
+        <div className="flex flex-col items-start justify-center gap-3 border-b bg-surface-accent p-6 md:border-r md:border-b-0 lg:p-9">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h2 id={id} className="max-w-heading text-h2">
+          <h2 id={id} className="text-h2">
             {title}
           </h2>
-          {lead ? <p className="text-muted-foreground">{lead}</p> : null}
-          {link ? <ArrowLink href={link.href}>{link.label}</ArrowLink> : null}
-          {/* Points down at the questions when they stack under the heading on a
-              phone; beside them from lg it points across, as drawn. */}
-          <HandArrow className="my-6 ml-24 h-16 w-22 rotate-95 self-start text-brand-accent-strong lg:mt-6 lg:mr-10 lg:mb-0 lg:ml-0 lg:rotate-0 lg:self-end" />
+          {lead ? (
+            <p className="max-w-xs text-muted-foreground">{lead}</p>
+          ) : null}
+          {link ? (
+            <ArrowLink href={link.href} className="mt-1">
+              {link.label}
+            </ArrowLink>
+          ) : null}
         </div>
-        <Accordion
-          defaultValue={faqs[0] ? [faqs[0].question] : []}
-          className="reveal-2 lg:col-span-7"
-        >
+        <Accordion keepMounted className="gap-2 p-3 sm:p-4 lg:p-5">
           {faqs.map((faq) => (
-            <AccordionItem key={faq.question} value={faq.question}>
-              <AccordionTrigger className="py-5 text-h4">
+            <AccordionItem
+              key={faq.question}
+              value={faq.question}
+              className="rounded-lg border border-border bg-background transition-colors data-open:border-brand-accent/40 data-open:bg-surface-subtle"
+            >
+              <AccordionTrigger className="min-h-12 items-center gap-3 px-4 py-3 text-h4 hover:bg-surface-subtle hover:no-underline **:data-[slot=accordion-trigger-icon]:text-brand-accent-strong">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent>
+              <AccordionContent className="px-4 pb-4">
                 <p className="max-w-prose text-muted-foreground">
                   {faq.answer}
                 </p>

@@ -145,7 +145,6 @@ export function ServicesMenu({
                 <li key={pillar.slug}>
                   <Link
                     to={`/services/${pillar.slug}`}
-                    prefetch="intent"
                     className="flex h-full items-start gap-4 rounded-md p-4 transition-colors outline-none hover:bg-secondary focus-visible:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-accent text-brand-accent">
@@ -169,7 +168,6 @@ export function ServicesMenu({
               </p>
               <Link
                 to="/services"
-                prefetch="intent"
                 className="inline-flex items-center gap-1.5 rounded-sm font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {servicesMenu.allLabel}

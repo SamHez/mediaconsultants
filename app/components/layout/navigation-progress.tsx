@@ -9,12 +9,10 @@ type Phase = "idle" | "loading" | "finishing"
 const SHOW_AFTER = 150
 
 /**
- * A thin orange line along the top of the window while the next page loads.
+ * A thin pink line along the top of the window while the next page loads.
  *
- * Links prefetch a page as soon as a visitor points at them, so on a good
- * connection a page opens at once and this never appears. On a slow one it
- * shows that the click registered: the line creeps across, then completes and
- * fades when the page arrives. Decorative, so it is hidden from screen readers.
+ * On slower connections the line shows that a click registered. It completes
+ * and fades when the page arrives.
  */
 export function NavigationProgress() {
   const busy = useNavigation().state !== "idle"

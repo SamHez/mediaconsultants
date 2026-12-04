@@ -50,9 +50,10 @@ export const site = {
 export type NavLink = { label: string; href: string }
 
 export const primaryNav: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our work", href: "/work" },
+  { label: "Our Work", href: "/work" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ]
@@ -60,7 +61,7 @@ export const primaryNav: NavLink[] = [
 export const footerCompanyLinks: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our work", href: "/work" },
+  { label: "Our Work", href: "/work" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ]

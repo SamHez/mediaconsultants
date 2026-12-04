@@ -69,6 +69,6 @@ Avoid handshakes, people in headsets, laptop-on-a-desk flat-lays, mostly non-Afr
 
 ## Logos
 
-- **MCL logo:** `public/images/logo/logo.webp` (navy and orange) and `logo-inverse.webp` (navy parts white, orange kept) for dark bands. Rendered by `Logo`. Both, the favicons and the touch icon are built from `assets-src/logo/mcl-logo-source.png` by `npm run logo`. An SVG is still wanted (Q12).
+- **MCL logo.** The website logo and favicons keep the pink oval and its white details on a transparent background. Run `npm run logo` to build `public/images/logo/logo.webp`, the favicons and the touch icon from `assets-src/logo/mcl-logo-source.png`.
 - **Client and media-house logos:** only with permission (Q4). Until then, show names in text.
 - Logos shown on the site appear in a single neutral colour, all at the same visual height.

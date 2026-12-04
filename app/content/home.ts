@@ -9,7 +9,7 @@ import { site } from "~/content/site"
 export const homeHero = {
   title: "Strategic communication.",
   /**
-   * The orange second line cycles through these: the client's headline, then
+   * The pink second line cycles through these: the client's headline, then
    * the four practice areas by name. The first is the one screen readers and
    * search engines get, so keep it first.
    */
@@ -40,13 +40,12 @@ export const homeAbout = {
 } as const
 
 export const homeClients = {
-  eyebrow: "Our clients",
-  title: "Our clientele and sector experience",
+  title: "Clients & Sectors",
 } as const
 
 export const homeServices = {
-  eyebrow: "Our services",
-  title: "Media, research, digital and production",
+  eyebrow: "Media, research, digital and production",
+  title: "Our Services",
   cardLink: "Explore",
 } as const
 

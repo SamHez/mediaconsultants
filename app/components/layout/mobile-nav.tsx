@@ -85,8 +85,8 @@ export function MobileNav() {
           Menu
         </h2>
         <div className="flex items-center justify-between border-b px-(--gutter) py-3">
-          <Link prefetch="intent" to="/" aria-label={site.name}>
-            <Logo className="h-8" />
+          <Link to="/" aria-label={site.name}>
+            <Logo />
           </Link>
           <Button
             variant="ghost"
@@ -109,9 +109,9 @@ export function MobileNav() {
           {primaryNav.map((link) => (
             <div key={link.href} className="flex flex-col">
               <NavLink
-                prefetch="intent"
                 to={link.href}
-                end={link.href === "/services"}
+                end={link.href === "/" || link.href === "/services"}
+                onClick={() => dialog.current?.close()}
                 className={linkClass}
               >
                 {link.label}
@@ -121,7 +121,6 @@ export function MobileNav() {
                   {pillars.map((pillar) => (
                     <li key={pillar.slug}>
                       <NavLink
-                        prefetch="intent"
                         to={`/services/${pillar.slug}`}
                         className="flex min-h-11 items-center px-4 text-muted-foreground hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                       >
