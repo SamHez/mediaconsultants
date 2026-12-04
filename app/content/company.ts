@@ -153,7 +153,7 @@ export function splitClient(client: string): { name: string; detail?: string } {
 
 /**
  * Client logos for the Home strip. Files are made from assets-src/partners by
- * `pnpm images`. The Ministry of Defence is never shown here: the client
+ * `npm run images`. The Ministry of Defence is never shown here: the client
  * wants it named but without its logo (D42). Its file is in assets-src/partners-withheld.
  */
 export const partnerLogos: readonly { name: string; logo: string }[] = [

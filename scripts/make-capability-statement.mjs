@@ -1,6 +1,6 @@
 // Builds public/downloads/mcl-capability-statement.pdf (two A4 pages) from the
 // site's own content files, so the PDF never disagrees with the website (D41).
-// Run: pnpm capability. Re-run whenever site.ts, company.ts, services.ts or
+// Run: npm run capability. Re-run whenever site.ts, company.ts, services.ts or
 // capability.ts change, then commit the PDF.
 //
 // The content is TypeScript with "~/" imports, so it is loaded through Vite's

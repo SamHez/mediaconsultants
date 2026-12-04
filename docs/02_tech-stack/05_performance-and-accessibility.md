@@ -30,7 +30,7 @@ Measure on the built site with Lighthouse, using mobile settings.
 - The footer logo and every picture below the first screen load lazily. The logo is 400 px wide (12 KB).
 - Brotli (or gzip) for text, and a week of caching for photos. See [06_deployment.md](06_deployment.md).
 
-## Measured (Lighthouse 13, the built site through `pnpm preview`)
+## Measured (Lighthouse 13, the built site through `npm run preview`)
 
 | Page | Mobile (simulated slow 4G) | Desktop |
 |---|---|---|

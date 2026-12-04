@@ -1,6 +1,6 @@
 // Serves build/client the way the Apache host will: clean URLs without a
 // trailing slash, gzip for text files, long caching for fingerprinted assets,
-// and a real 404 status. Run: pnpm build && pnpm preview
+// and a real 404 status. Run: npm run build && npm run preview
 // It is a stand-in for local checks and Lighthouse. It does not read .htaccess.
 
 import { createReadStream, existsSync, statSync } from "node:fs"

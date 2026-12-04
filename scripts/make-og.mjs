@@ -1,5 +1,5 @@
 // Renders scripts/og/default.html to public/og/default.png (1200x630) using
-// the Chrome or Edge already installed on the machine. Run: pnpm og
+// the Chrome or Edge already installed on the machine. Run: npm run og
 // Re-run whenever the logo or tagline changes, then commit the PNG.
 
 import { execFileSync } from "node:child_process"

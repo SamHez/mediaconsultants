@@ -10,19 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm format:check
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
       # React Router v8 prerendering can fail intermittently on busy machines
       # (known issues #15255 and #15745), so the build is retried once.
       - name: Build
-        run: pnpm build || (echo "Build failed, retrying once" && pnpm build)
+        run: npm run build || (echo "Build failed, retrying once" && npm run build)
       - uses: actions/upload-artifact@v4
         with:
           name: site

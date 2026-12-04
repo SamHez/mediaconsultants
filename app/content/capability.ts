@@ -1,5 +1,5 @@
 /**
- * The capability statement PDF (D41). `pnpm capability` builds it from this
+ * The capability statement PDF (D41). `npm run capability` builds it from this
  * copy plus site.ts, company.ts and services.ts, so the PDF and the site never
  * disagree. Re-run it whenever any of those facts change, then commit the PDF.
  */

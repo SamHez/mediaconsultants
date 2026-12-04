@@ -12,7 +12,7 @@ export default defineConfig({
   ssr: {
     noExternal: ["@hugeicons/core-free-icons", "@hugeicons/react"],
   },
-  // Scan every app file when `pnpm dev` starts, so all dependencies are
+  // Scan every app file when `npm run dev` starts, so all dependencies are
   // pre-bundled up front. Otherwise Vite finds them page by page (the contact
   // form's libraries only on /contact), re-bundles mid-request, and the page
   // fails with "Failed to fetch dynamically imported module" until reloaded.

@@ -33,8 +33,8 @@ Stack: React Router v8 (framework mode, `ssr: false` with prerendering), React 1
 
 ## Commands
 
-- `pnpm dev`: dev server
-- `pnpm check`: typecheck, lint, format check, build and the SEO audit. Must pass before every push.
-- `pnpm seo`: audits the built pages (titles, descriptions, headings, canonicals, JSON-LD, images, links, sitemap). Run after `pnpm build`.
-- `pnpm build`: static output in `build/client`
-- `pnpm format`: Prettier (also sorts Tailwind classes)
+- `npm run dev`: dev server
+- `npm run check`: typecheck, lint, format check, build and the SEO audit. Must pass before every push.
+- `npm run seo`: audits the built pages (titles, descriptions, headings, canonicals, JSON-LD, images, links, sitemap). Run after `npm run build`.
+- `npm run build`: static output in `build/client`
+- `npm run format`: Prettier (also sorts Tailwind classes)

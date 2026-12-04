@@ -1,6 +1,6 @@
 /**
  * Photographs used on the site. Files are generated from assets-src/photos by
- * `pnpm images` and live in public/images as WebP at 480, 768, 1080 and 1440 px wide
+ * `npm run images` and live in public/images as WebP at 480, 768, 1080 and 1440 px wide
  * (plus 2400 px for full-bleed backgrounds), served to the browser as a srcset.
  * Sources are in assets-src/photos/CREDITS.md.
  *

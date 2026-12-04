@@ -14,7 +14,7 @@ What to confirm with the client (updates Q1):
 
 ## Build output
 
-`pnpm build` produces `build/client/`: static HTML, CSS, JS, images and everything from `public/`. **Upload the contents of `build/client/` into the domain's document root** (`public_html/` on cPanel, `httpdocs/` on Plesk). Ignore `build/server/`. It's a leftover stub and isn't deployed.
+`npm run build` produces `build/client/`: static HTML, CSS, JS, images and everything from `public/`. **Upload the contents of `build/client/` into the domain's document root** (`public_html/` on cPanel, `httpdocs/` on Plesk). Ignore `build/server/`. It's a leftover stub and isn't deployed.
 
 ## Deploy methods
 
@@ -43,7 +43,7 @@ The rules live in [`public/.htaccess`](../../public/.htaccess). In short:
 
 Notes:
 
-- The long cache applies to **hashed build assets** and fonts. Photos keep fixed names, so they get a week, not a year: a replaced photo reaches returning visitors within a week. The logo and favicon URLs carry `?v=` (`app/lib/asset-version.ts`), so a new logo shows at once. Bump that version whenever `pnpm logo` is re-run.
+- The long cache applies to **hashed build assets** and fonts. Photos keep fixed names, so they get a week, not a year: a replaced photo reaches returning visitors within a week. The logo and favicon URLs carry `?v=` (`app/lib/asset-version.ts`), so a new logo shows at once. Bump that version whenever `npm run logo` is re-run.
 - A `Content-Security-Policy` header is added after launch, once we know every origin the pages use. A wrong policy breaks pages, so it isn't included on day one.
 - The rules above are the plan. **Test them on the real host before launch**, including the 404 status, the `www` redirect and trailing-slash behaviour. Hosts differ.
 

@@ -7,7 +7,7 @@ Versions were checked on npm on 2026-11-25. Pin exact versions in `package.json`
 | Layer | Choice | Version | Notes |
 |---|---|---|---|
 | Runtime | Node.js | 24.x (local: 24.22.1) | React Router v8 needs 22.22 or later. |
-| Package manager | pnpm | local install | One lockfile (`pnpm-lock.yaml`). Don't mix in npm or yarn. |
+| Package manager | npm | ships with Node | One lockfile (`package-lock.json`). Don't mix in pnpm or yarn. |
 | Framework | React Router (framework mode) | 8.5.3 | `react-router` and `@react-router/dev`. |
 | UI library | React | 19.3.x | React Router v8 needs 19.2.7 or later. |
 | Build tool | Vite | 8.x | Comes with the React Router template. |

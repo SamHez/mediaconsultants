@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm seo",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run seo",
     "seo": "node scripts/seo-audit.mjs",
     "og": "node scripts/make-og.mjs",
     "preview": "node scripts/preview.mjs",
@@ -57,5 +57,9 @@
   "engines": {
     "node": ">=22.22.0"
   },
-  "packageManager": "pnpm@12.11.2"
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
 }

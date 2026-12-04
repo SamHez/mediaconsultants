@@ -1,6 +1,6 @@
 # Design tokens (v3 palette)
 
-All values are defined once in `app/app.css`. Components use the **semantic** names, never the raw scales. Tailwind's default colour palette is switched off (`--color-*: initial`), so `text-gray-500` doesn't exist and can't creep in. Every token shows in the dev-only style guide at `/styleguide` (`pnpm dev` only).
+All values are defined once in `app/app.css`. Components use the **semantic** names, never the raw scales. Tailwind's default colour palette is switched off (`--color-*: initial`), so `text-gray-500` doesn't exist and can't creep in. Every token shows in the dev-only style guide at `/styleguide` (`npm run dev` only).
 
 ## Colour (D44)
 

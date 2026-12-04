@@ -18,6 +18,6 @@ These are not photographs of MCL staff or clients. Alt text describes what is pi
 ## Adding or replacing a photo
 
 1. Put a JPEG (about 1600 px wide or more) in this folder.
-2. Run `pnpm images` to write one 1440 px WebP to `public/images/`.
+2. Run `npm run images` to write one 1440 px WebP to `public/images/`.
 3. Add or update its entry in `app/content/images.ts`.
 4. Add a row to the table above.

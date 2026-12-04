@@ -1,5 +1,5 @@
 // Checks the built site (build/client) for the SEO basics, page by page.
-// Run: pnpm seo (after pnpm build). It also runs as the last step of pnpm check.
+// Run: npm run seo (after npm run build). It also runs as the last step of npm run check.
 //
 // Errors fail the run. Warnings are worth a look but do not fail it.
 // Plain Node, no dependencies, so it works anywhere the build does.

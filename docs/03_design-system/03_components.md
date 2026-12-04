@@ -6,7 +6,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 
 ## Layer 1: `components/ui/` (shadcn primitives)
 
-Added with `pnpm dlx shadcn@latest add <name>`. Swap any lucide icon imports for Remix Icon right after adding (see the mapping at the end of this file).
+Added with `npx shadcn@latest add <name>`. Swap any lucide icon imports for Remix Icon right after adding (see the mapping at the end of this file).
 
 | Component | Variants and notes | Used by | Status |
 |---|---|---|---|

@@ -5,7 +5,7 @@
 //                                         for navy grounds (footer, PDF, OG)
 //   public/favicon.ico, favicon-32.png, favicon-192.png, apple-touch-icon.png
 //                                         made from the mark (mouse and laptop)
-// Run: pnpm logo. Commit the output. To change the logo, replace the source PNG
+// Run: npm run logo. Commit the output. To change the logo, replace the source PNG
 // and run it again, then update the `width` and `height` in
 // app/components/shared/logo.tsx if the proportions changed, and bump
 // logoVersion in app/lib/asset-version.ts so browsers drop the cached logo.

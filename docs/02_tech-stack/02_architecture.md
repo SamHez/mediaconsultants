@@ -34,7 +34,7 @@ mediaconsultants/
 │   └── api/contact.php  config.example.php
 ├── scripts/
 │   ├── postbuild.mjs            # sitemap.xml and 404.html
-│   └── make-og.mjs  og/default.html   # renders the Open Graph image (pnpm og)
+│   └── make-og.mjs  og/default.html   # renders the Open Graph image (npm run og)
 ├── components.json              # shadcn config
 ├── react-router.config.ts  vite.config.ts  eslint.config.js  prettier.config.js
 ├── .github/workflows/           # ci.yml, deploy.yml
@@ -98,7 +98,7 @@ Insights posts (Phase 2) are MDX files with frontmatter: title, description, dat
 ## Images
 
 - Originals (about 1600 px JPEGs) live in `assets-src/photos/`, with their sources and licences in `CREDITS.md`.
-- `pnpm images` (`scripts/make-images.mjs`, using `sharp`) writes each photo to `public/images/` as WebP at 480, 768, 1080 and 1440 px (plus 2400 px for the press photo, used as a full-bleed background) (D37). The output is committed, so builds and CI never run `sharp`.
+- `npm run images` (`scripts/make-images.mjs`, using `sharp`) writes each photo to `public/images/` as WebP at 480, 768, 1080 and 1440 px (plus 2400 px for the press photo, used as a full-bleed background) (D37). The output is committed, so builds and CI never run `sharp`.
 - `app/content/images.ts` maps each photo to its `src` (the 1440 px file) and a `srcSet` of all its widths. Pages spread one into `ResponsiveImage` and add their own `alt`.
 - `ResponsiveImage` sets `sizes`, lazy loading and `fetchpriority`. Portrait (4:5) crops request larger files, because they use only part of a landscape photo.
 - The hero image is the page's LCP element: `priority` gives it `fetchpriority="high"` and no lazy loading, and React emits a matching preload link.

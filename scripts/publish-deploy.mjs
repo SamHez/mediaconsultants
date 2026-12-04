@@ -5,7 +5,7 @@
 // (the contents of build/client, including .htaccess) at its root, so
 // checking it out in cPanel's Git Version Control gives a working site.
 //
-// Run: pnpm publish:site
+// Run: npm run publish:site
 // Then in cPanel: Git Version Control > Manage > Update from Remote
 // (the checked-out branch there must be `deploy`).
 //
@@ -30,7 +30,7 @@ const show = (cmd, cwd = root) => {
 }
 
 // 1. Build.
-show("pnpm build")
+show("npm run build")
 if (!existsSync(join(buildDir, "index.html"))) {
   throw new Error("build/client/index.html is missing: the build failed")
 }

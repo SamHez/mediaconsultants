@@ -2,7 +2,7 @@
 
 The website for [Media Consultants Limited](https://mediaconsultants.co.ug), a media, public relations and digital communications agency in Kampala, Uganda.
 
-**Status:** launch pages built and passing `pnpm check`. Photography, final logo and deployment are outstanding. See [docs/CHECKLIST.md](docs/CHECKLIST.md).
+**Status:** launch pages built and passing `npm run check`. Photography, final logo and deployment are outstanding. See [docs/CHECKLIST.md](docs/CHECKLIST.md).
 
 ## Stack
 
@@ -14,14 +14,14 @@ All planning lives in [docs/](docs/README.md): the brief, decisions, design syst
 
 ## Getting started
 
-Needs Node 22.22 or later (24 recommended) and pnpm.
+Needs Node 22.22 or later (24 recommended) and npm.
 
 ```bash
-pnpm install
-pnpm dev          # local dev server
-pnpm check        # typecheck, lint, format check and a full build (run before every push)
-pnpm build        # static site in build/client, plus sitemap.xml and 404.html
-pnpm og           # regenerate public/og/default.png (needs Chrome or Edge)
+npm install
+npm run dev          # local dev server
+npm run check        # typecheck, lint, format check and a full build (run before every push)
+npm run build        # static site in build/client, plus sitemap.xml and 404.html
+npm run og           # regenerate public/og/default.png (needs Chrome or Edge)
 ```
 
 Upload the contents of `build/client/` to the host's document root. See [docs/02_tech-stack/06_deployment.md](docs/02_tech-stack/06_deployment.md).

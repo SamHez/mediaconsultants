@@ -6,7 +6,7 @@ Tick items in the same commit as the work. `[x]` done · `[ ]` to do · `[~]` pa
 
 ## Redesign v2 (D27)
 
-A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each phase passes `pnpm check`, is screenshotted at 1440 and 390 px, and is approved before the next one starts.
+A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each phase passes `npm run check`, is screenshotted at 1440 and 390 px, and is approved before the next one starts.
 
 - [x] Plan: critique of v1, direction, palette, type, page structure and phases
 - [x] Phase 1, foundation: logo-based navy and magenta tokens (D28); General Sans self-hosted and the new type scale (D29); `tint` tone removed; `brand` tone set to raised navy for now; focus ring turns white on navy; favicon recoloured; dev-only `/styleguide` (D32); tokens, principles and decisions docs updated
@@ -62,6 +62,7 @@ A full remake following [05_redesign/00_plan.md](05_redesign/00_plan.md). Each p
 - [x] Logo and favicon URLs carry a version (`logoVersion` in `app/lib/asset-version.ts`): the files keep fixed names and the host caches images for a day, so the old logo stayed visible after a deploy. Bump it whenever `pnpm logo` is re-run
 - [x] Performance round (D55): header dropdown (`ServicesMenu`) and mobile panel (`MobileNav` on the native `<dialog>`) replace the Base UI navigation menu and sheet, so about 25 KB gzipped (80 KB raw) less script on every page; links prefetch on hover and touch; `NavigationProgress` loading line along the top for slow navigations; hero image `fetchpriority="high"` with a scale-only settle (no fade) so it counts as painted at once; photos at 480, 768, 1080 and 1440 px (`pnpm images`), partner logos at 192 px, logo at 400 px (12 KB); footer logo lazy; header photo `sizes="100vw"`; Brotli and a week of caching for photos in `.htaccess`. Lighthouse mobile 90 to 91, desktop 100 (was 84 to 90 and 99)
 - [x] SEO round (D56): titles at 65 characters or fewer and keyword-led, descriptions 140 to 160 and unique; robots meta with `max-image-preview:large`; `og:image:alt`; `og:type` article with a published time on Insights posts; `WebSite`, `AboutPage`, `ContactPage`, `CollectionPage` and case-study `WebPage` JSON-LD, plus a postal address and contact point on the organisation; sitemap `lastmod` only where a page has a real date; `public/llms.txt`; every image has `width` and `height`; new `pnpm seo` audit runs at the end of `pnpm check`
+- [x] Switched from pnpm to npm (D57): `package-lock.json`, CI and deploy workflows, scripts and docs
 - [ ] Client review of palette v3 (the logo now carries the orange, so the magenta question is closed)
 
 ## Design pass v1 (superseded by v2)

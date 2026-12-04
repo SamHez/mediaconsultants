@@ -10,7 +10,7 @@ import { caseStudies } from "./content/case-studies"
 import { postsByDate } from "./content/insights"
 import { pillars } from "./content/services"
 
-// The style guide exists only in `pnpm dev`. Production builds leave the route
+// The style guide exists only in `npm run dev`. Production builds leave the route
 // out entirely, so it can't be reached through the SPA fallback either.
 const devOnly =
   process.env.NODE_ENV === "production"

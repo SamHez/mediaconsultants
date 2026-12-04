@@ -60,4 +60,4 @@ Route components contain composition only. Logic and data shaping go in `lib/` o
 - Branches: `feat/<scope>`, `fix/<scope>`, `docs/<scope>`, `chore/<scope>`.
 - Commits use Conventional Commits, for example `feat(home): add process steps block`.
 - One logical change per commit. Update [CHECKLIST.md](../CHECKLIST.md) in the same commit.
-- Before every push, `pnpm check` must pass: typecheck, lint and build.
+- Before every push, `npm run check` must pass: typecheck, lint and build.

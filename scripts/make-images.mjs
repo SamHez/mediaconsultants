@@ -2,7 +2,7 @@
 // several widths so phones download far fewer pixels than desktops:
 //   <name>-480.webp, <name>-768.webp, <name>-1080.webp, <name>-1440.webp
 // plus <name>-2400.webp for the photos used as full-bleed backgrounds.
-// app/content/images.ts turns these into a srcset. Run: pnpm images
+// app/content/images.ts turns these into a srcset. Run: npm run images
 // Commit the output so builds and CI never need sharp or the originals.
 //
 // Add a photo: drop a JPEG (about 1600px wide) in assets-src/photos, run this
