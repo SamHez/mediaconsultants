@@ -35,7 +35,7 @@ export function PageHeader({
   narrow = false,
 }: PageHeaderProps) {
   const content = (
-    <div className="flex flex-col gap-5">
+    <div className="reveal flex flex-col gap-5">
       <Eyebrow>{eyebrow}</Eyebrow>
       <SectionHeading as="h1" id="page-title" title={title} lead={lead} />
       {actions ? (

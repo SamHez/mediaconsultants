@@ -10,6 +10,7 @@ type FeatureGridProps = {
   columns?: 2 | 3 | 4
   /** Puts each point on a `rounded-lg` card (raised navy inside inverse sections). */
   cards?: boolean
+  inlineIcon?: boolean
   className?: string
 }
 
@@ -27,6 +28,7 @@ export function FeatureGrid({
   items,
   columns = 2,
   cards = false,
+  inlineIcon = false,
   className,
 }: FeatureGridProps) {
   return (
@@ -48,10 +50,17 @@ export function FeatureGrid({
               "rounded-lg bg-card p-7 group-data-[tone=inverse]/section:bg-surface-inverse-raised lg:p-8"
           )}
         >
-          <IconBox>
-            <ContentIcon name={item.icon} />
-          </IconBox>
-          <h3 className="text-h3">{item.title}</h3>
+          <div
+            className={cn(
+              "flex gap-4",
+              inlineIcon ? "items-center" : "flex-col items-start"
+            )}
+          >
+            <IconBox>
+              <ContentIcon name={item.icon} />
+            </IconBox>
+            <h3 className="text-h3">{item.title}</h3>
+          </div>
           <p className="text-muted-foreground group-data-[tone=inverse]/section:text-surface-inverse-foreground/75">
             {item.description}
           </p>

@@ -287,7 +287,7 @@ export default function Styleguide() {
       <FooterCta
         id="sg-raised"
         title="Talk to us about your next campaign"
-        lead="FooterCta on peach. Every page ends with it except Contact."
+        lead="The closing banner uses deep pink with white text and actions."
       />
     </main>
   )

@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run build || (echo "Build failed, retrying once" && npm run build)
+      - run: npm run seo
       - name: Upload build/client to the document root
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

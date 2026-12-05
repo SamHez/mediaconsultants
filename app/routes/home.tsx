@@ -3,6 +3,7 @@ import { FaqList } from "~/components/blocks/faq-list"
 import { FooterCta } from "~/components/blocks/footer-cta"
 import { HomeHero } from "~/components/blocks/home-hero"
 import { HomeAbout } from "~/components/blocks/home-about"
+import { InsightsSlider } from "~/components/blocks/insights-slider"
 import { ProcessSteps } from "~/components/blocks/process-steps"
 import { ServiceBento } from "~/components/blocks/service-bento"
 import { TestimonialGrid } from "~/components/blocks/testimonial-grid"
@@ -67,7 +68,9 @@ export default function Home() {
         title={homeFaq.title}
         lead={homeFaq.lead}
         link={homeFaq.link}
+        showArrow
       />
+      <InsightsSlider />
       <FooterCta id="cta-title" />
     </>
   )

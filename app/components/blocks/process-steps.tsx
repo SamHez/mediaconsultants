@@ -4,6 +4,8 @@ import { IconBox } from "~/components/shared/icon-box"
 import { ResponsiveImage } from "~/components/shared/responsive-image"
 import { process } from "~/content/company"
 import { photos } from "~/content/images"
+import { revealStagger } from "~/lib/reveal"
+import { cn } from "~/lib/utils"
 
 type ProcessStepsProps = {
   id: string
@@ -36,7 +38,7 @@ export function ProcessSteps({
     <Section tone={tone} aria-labelledby={id}>
       <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="flex flex-col gap-7">
-          <div className="flex reveal flex-col items-start gap-4">
+          <div className="reveal flex flex-col items-start gap-4">
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             <h2 id={id} className="max-w-heading text-h2">
               {title}
@@ -45,7 +47,7 @@ export function ProcessSteps({
               <p className="max-w-md text-lead text-muted-foreground">{lead}</p>
             ) : null}
           </div>
-          <ol role="list" className="flex flex-col">
+          <ol className="flex flex-col">
             {process.map((step, index) => (
               <li
                 key={step.title}
@@ -54,7 +56,12 @@ export function ProcessSteps({
                 <IconBox className="relative font-heading font-medium tabular-nums">
                   {index + 1}
                 </IconBox>
-                <div className="flex flex-col gap-1 pt-1">
+                <div
+                  className={cn(
+                    "flex flex-col gap-1 pt-1",
+                    revealStagger(index)
+                  )}
+                >
                   <h3 className="text-h4">
                     <span className="sr-only">Step {index + 1}: </span>
                     {step.title}

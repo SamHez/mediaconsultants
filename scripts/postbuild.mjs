@@ -3,8 +3,7 @@
 //      only when it has a real modified date (an article's dateModified in its
 //      JSON-LD). Stamping every page with the build date would be untrue, and
 //      search engines stop trusting a lastmod that changes without the page.
-//   2. Copies 404/index.html to 404.html so the host can serve it with a real
-//      404 status (see ErrorDocument in public/.htaccess).
+//   2. Writes the custom 404 document and removes the unused SPA fallback.
 // Plain Node on purpose: no dependencies, no TypeScript.
 
 import {
@@ -14,14 +13,12 @@ import {
   writeFileSync,
   copyFileSync,
   existsSync,
+  rmSync,
 } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("../build/client", import.meta.url))
-const siteUrl = (
-  process.env.VITE_SITE_URL ?? "https://mediaconsultants.co.ug"
-).replace(/\/$/, "")
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -38,10 +35,11 @@ for (const file of walk(root)) {
   if (!rel.endsWith("index.html")) continue
   const path = "/" + rel.replace(/index\.html$/, "").replace(/\/$/, "")
   if (path === "/404") continue // the error page is not listed in the sitemap
-  const modified = readFileSync(file, "utf8").match(
-    /"dateModified":"(\d{4}-\d{2}-\d{2})/
-  )?.[1]
-  pages.push({ path: path === "/" ? "/" : path, modified })
+  const html = readFileSync(file, "utf8")
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  if (!canonical) throw new Error(`Missing canonical URL for ${path || "/"}`)
+  const modified = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1]
+  pages.push({ path: path || "/", canonical, modified })
 }
 pages.sort((a, b) =>
   a.path === "/" ? -1 : b.path === "/" ? 1 : a.path.localeCompare(b.path)
@@ -49,7 +47,7 @@ pages.sort((a, b) =>
 
 const urls = pages
   .map((p) => {
-    const loc = `    <loc>${siteUrl}${p.path === "/" ? "" : p.path}</loc>`
+    const loc = `    <loc>${p.canonical}</loc>`
     const lastmod = p.modified ? `\n    <lastmod>${p.modified}</lastmod>` : ""
     return `  <url>\n${loc}${lastmod}\n  </url>`
   })
@@ -64,6 +62,7 @@ console.log(`sitemap.xml: ${pages.length} URLs`)
 const notFound = join(root, "404", "index.html")
 if (existsSync(notFound)) {
   copyFileSync(notFound, join(root, "404.html"))
+  rmSync(join(root, "__spa-fallback.html"), { force: true })
   console.log("404.html written")
 } else {
   console.error("404/index.html is missing: the 404 route did not prerender")

@@ -146,6 +146,7 @@
   --pink-500: #dc3a8f;
   --pink-600: #c22975;
   --pink-700: #9a1b5b;
+  --pink-900: #71133e;
 
   --neutral-50: #f6f5f6;
   --neutral-200: #e5dfe3;
@@ -321,45 +322,52 @@
   );
 }
 
-/* Scroll reveal: a block rises and fades in the first time it scrolls into
-   view. The ScrollReveal component marks only blocks below the viewport as pending.
-   Everything else is visible immediately, including on client navigation.
-   reveal-2 and reveal-3 wait a little longer, so the blocks in one row
-   arrive one after another. */
-@utility reveal {
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out),
-    box-shadow 150ms;
+/* Start the entrance only when the block intersects. Its starting frame
+   stays readable, including during a stagger or a fast jump down the page. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.reveal, .reveal-2, .reveal-3).in-view {
+    animation: scroll-reveal 700ms var(--ease-out) backwards;
+  }
 
-  &.reveal-pending {
-    opacity: 0;
-    transform: translateY(1.75rem);
+  .reveal-2.in-view {
+    animation-delay: 105ms;
+  }
+
+  .reveal-3.in-view {
+    animation-delay: 210ms;
+  }
+
+  .reveal-draw.in-view .hand-arrow {
+    animation: draw-hand-arrow 950ms var(--ease-out) both;
   }
 }
 
-@utility reveal-2 {
-  transition:
-    opacity 700ms var(--ease-out) 120ms,
-    transform 700ms var(--ease-out) 120ms,
-    box-shadow 150ms;
-
-  &.reveal-pending {
-    opacity: 0;
-    transform: translateY(1.75rem);
+@keyframes scroll-reveal {
+  from {
+    opacity: 0.65;
+    translate: 0 1.5rem;
   }
 }
 
-@utility reveal-3 {
-  transition:
-    opacity 700ms var(--ease-out) 240ms,
-    transform 700ms var(--ease-out) 240ms,
-    box-shadow 150ms;
-
-  &.reveal-pending {
-    opacity: 0;
-    transform: translateY(1.75rem);
+@keyframes draw-hand-arrow {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.hand-arrow {
+  background-color: currentColor;
+  mask: url("/images/hand-arrow.png") center / contain no-repeat;
+}
+
+.closing-cta {
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--pink-700), transparent 70%),
+    var(--pink-900);
 }
 
 /* Start delay in milliseconds for an entrance animation: `anim-delay-300`. */

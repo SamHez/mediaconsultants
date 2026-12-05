@@ -40,7 +40,7 @@ export function ServiceBento({
       aria-labelledby={id}
       spacing={stack ? "default" : "compact"}
     >
-      <div className="mx-auto flex max-w-2xl reveal flex-col items-center gap-4 text-center">
+      <div className="reveal mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h2 id={id} className="text-h2">
           {title}

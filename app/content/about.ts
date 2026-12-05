@@ -1,6 +1,6 @@
 /**
  * Copy for the About and Our work pages (layout after Flux, D35). Facts come
- * from MCL Profile-2026 through company.ts and site.ts.
+ * from MCL Profile-2026 through company.ts and site.ts. TITLE A media consultancy built on journalism and ICT
  */
 
 import type { IconName } from "~/content/icons"
@@ -10,7 +10,7 @@ import { site } from "~/content/site"
 export const aboutPage = {
   header: {
     eyebrow: "About MCL",
-    title: "A media consultancy built on journalism and ICT",
+    title: "Who We Are",
     lead: "A Kampala firm for public relations, advertising and strategic communication, built on media practice and modern ICT.",
   },
   overview: {
@@ -42,7 +42,7 @@ export const aboutPage = {
 export const workPage = {
   header: {
     eyebrow: "Our work",
-    title: "Our clientele and sector experience",
+    title: "Sector Experience & Clientele",
     lead: "We work with institutions in government, defence, education, real estate and consumer manufacturing.",
   },
   clients: {

@@ -5,7 +5,7 @@ import { MediaNetworkStrip } from "~/components/blocks/media-network-strip"
 import { Section } from "~/components/layout/section"
 import { ContentIcon } from "~/components/shared/content-icon"
 import { IconBox } from "~/components/shared/icon-box"
-import { clientSectors, splitClient } from "~/content/company"
+import { clientSectors, partnerLogos, splitClient } from "~/content/company"
 import { cn } from "~/lib/utils"
 import { revealStagger } from "~/lib/reveal"
 
@@ -18,11 +18,7 @@ type SectorGridProps = {
   tone?: "default" | "subtle"
 }
 
-/**
- * Clients grouped by sector (layout after Flux, D35): a centred heading, then
- * `rounded-lg` cards, two across. Each card: a tinted icon box beside the sector title, the clients as a chevron list (name, then a lighter detail
- * line), and what we did in a tinted strip at the foot. Names only: no logos here (Q4; the Ministry of Defence logo is never shown, D42).
- */
+/** Groups clients by sector and shows the logos cleared for display. */
 export function SectorGrid({
   id,
   title,
@@ -32,7 +28,7 @@ export function SectorGrid({
 }: SectorGridProps) {
   return (
     <Section tone={tone} aria-labelledby={id}>
-      <div className="mx-auto flex max-w-2xl reveal flex-col items-center gap-4 text-center">
+      <div className="reveal mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
         <h2 id={id} className="text-h2">
           {title}
         </h2>
@@ -60,13 +56,28 @@ export function SectorGrid({
               <ul className="flex flex-col gap-3.5">
                 {sector.clients.map((client) => {
                   const { name, detail } = splitClient(client)
+                  const logo = partnerLogos.find(
+                    (partner) => partner.name === name
+                  )
                   return (
-                    <li key={client} className="flex items-start gap-2.5">
-                      <HugeiconsIcon
-                        icon={ArrowRight01Icon}
-                        className="mt-0.5 size-4 shrink-0 text-brand-accent"
-                        aria-hidden="true"
-                      />
+                    <li key={client} className="flex items-center gap-3">
+                      {logo ? (
+                        <img
+                          src={logo.logo}
+                          alt=""
+                          width={48}
+                          height={48}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-12 shrink-0 rounded-sm bg-background object-contain p-1"
+                        />
+                      ) : (
+                        <HugeiconsIcon
+                          icon={ArrowRight01Icon}
+                          className="size-4 shrink-0 text-brand-accent"
+                          aria-hidden="true"
+                        />
+                      )}
                       <span className="flex flex-col gap-0.5">
                         <span className="font-medium">{name}</span>
                         {detail ? (

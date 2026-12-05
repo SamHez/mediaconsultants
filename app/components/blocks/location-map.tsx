@@ -18,7 +18,7 @@ export function LocationMap({ id }: LocationMapProps) {
 
   return (
     <Section aria-labelledby={id}>
-      <div className="grid reveal gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-12">
+      <div className="reveal grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-12">
         <div className="lg:col-span-7">
           <SectionHeading
             id={id}
@@ -32,7 +32,7 @@ export function LocationMap({ id }: LocationMapProps) {
           </ArrowLink>
         </div>
       </div>
-      <div className="mt-10 h-96 reveal-2 overflow-hidden rounded-lg bg-muted lg:mt-12 lg:h-120">
+      <div className="reveal-2 mt-10 h-96 overflow-hidden rounded-lg bg-muted lg:mt-12 lg:h-120">
         <iframe
           title={`Map showing ${site.name} at ${site.address.street}`}
           src={`https://www.google.com/maps?q=${query}&output=embed`}

@@ -40,6 +40,8 @@ if (!existsSync(join(buildDir, ".htaccess"))) {
   )
 }
 
+show("npm run seo")
+
 const source = run("git rev-parse --short HEAD")
 const sourceBranch = run("git rev-parse --abbrev-ref HEAD")
 

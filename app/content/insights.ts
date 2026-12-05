@@ -283,6 +283,16 @@ export const postsByDate = [...posts].sort((a, b) =>
   b.date.localeCompare(a.date)
 )
 
+const postsPerPage = 3
+
+export const insightPages = Array.from(
+  { length: Math.max(1, Math.ceil(postsByDate.length / postsPerPage)) },
+  (_, index) => ({
+    path: index === 0 ? "/insights" : `/insights/page/${index + 1}`,
+    posts: postsByDate.slice(index * postsPerPage, (index + 1) * postsPerPage),
+  })
+)
+
 export function getPost(slug: string): InsightPost | undefined {
   return postsByDate.find((post) => post.slug === slug)
 }
@@ -297,11 +307,11 @@ export function formatPostDate(date: string): string {
   }).format(new Date(`${date}T00:00:00Z`))
 }
 
-/** Copy for the Insights pages. */
+/** Copy for the Insights pages. TITLE Insights on media and communication in Uganda */
 export const insightsCopy = {
   header: {
     eyebrow: "Insights",
-    title: "Insights on media and communication in Uganda",
+    title: "Latest Insights",
     lead: "Short, practical articles from our team on media relations, research, reputation and digital work.",
   },
   listTitle: "Latest articles",

@@ -7,7 +7,7 @@ import {
 
 // Relative import on purpose: this file is loaded before the "~/" alias exists.
 import { caseStudies } from "./content/case-studies"
-import { postsByDate } from "./content/insights"
+import { insightPages, postsByDate } from "./content/insights"
 import { pillars } from "./content/services"
 
 // The style guide exists only in `npm run dev`. Production builds leave the route
@@ -39,7 +39,11 @@ export default [
         id: `case-study-${study.slug}`,
       })
     ),
-    route("insights", "routes/insights._index.tsx"),
+    ...insightPages.map(({ path }, index) =>
+      route(path.slice(1), "routes/insights._index.tsx", {
+        id: `insights-page-${index + 1}`,
+      })
+    ),
     ...postsByDate.map((post) =>
       route(`insights/${post.slug}`, "routes/insights.$slug.tsx", {
         id: `insight-${post.slug}`,

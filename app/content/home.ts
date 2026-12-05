@@ -7,22 +7,34 @@
 import { site } from "~/content/site"
 
 export const homeHero = {
-  title: "Strategic communication.",
+  title: "Strategic Communication.",
   /**
    * The pink second line cycles through these: the client's headline, then
    * the four practice areas by name. The first is the one screen readers and
    * search engines get, so keep it first.
    */
   rotatingLines: [
-    "Measurable impact.",
-    "Media relations.",
-    "Research and reputation.",
-    "Digital and branding.",
-    "Production and events.",
+    "Measurable Impact.",
+    "Media Relations.",
+    "Research and Reputation.",
+    "Digital and Branding.",
+    "Production and Events.",
   ],
   lead: "Media Consultants Limited is a Ugandan media, public relations and digital communications agency. We combine traditional media practice with modern ICT to help government institutions, companies and brands shape public perception and stay visible.",
   primary: { label: "Start a project", href: "/contact" },
   secondary: { label: "Explore our services", href: "/services" },
+  clientCount: "20+",
+  featuredClients: [
+    "Ministry of Defence",
+    "Samona",
+    "Jomayi",
+    "Naalya Schools",
+  ],
+  highlights: [
+    { icon: "newspaper", label: "Strategy, PR & Research" },
+    { icon: "movie", label: "Production & Events" },
+    { icon: "computer", label: "Digital & Branding" },
+  ],
 } as const
 
 /**

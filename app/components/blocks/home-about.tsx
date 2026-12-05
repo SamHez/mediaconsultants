@@ -23,7 +23,7 @@ export function HomeAbout() {
   return (
     <Section tone="subtle" aria-labelledby="about-title">
       <div className="grid items-center gap-14 lg:grid-cols-2 xl:gap-x-24">
-        <div className="relative reveal lg:pb-5 lg:pl-5">
+        <div className="reveal relative lg:pb-5 lg:pl-5">
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-0 hidden h-3/4 w-1/2 rounded-lg bg-surface-inverse lg:block"
@@ -58,7 +58,7 @@ export function HomeAbout() {
           </div>
         </div>
 
-        <div className="flex reveal-2 flex-col gap-10">
+        <div className="reveal-2 flex flex-col gap-10">
           <div className="flex flex-col gap-5">
             <Eyebrow>{homeAbout.eyebrow}</Eyebrow>
             <SectionHeading id="about-title" title={homeAbout.title} />

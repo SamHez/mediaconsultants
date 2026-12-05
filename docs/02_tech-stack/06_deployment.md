@@ -21,11 +21,19 @@ What to confirm with the client (updates Q1):
 | Method | When to use |
 |---|---|
 | **Manual upload** (File Manager or FTP) | The first launch, or if automation isn't available. Zip `build/client/`, upload, extract. |
-| **GitHub Actions → FTPS/SFTP** (default for updates) | CI builds the site, then uploads only the changed files with `SamKirkland/FTP-Deploy-Action` (or an `rsync`-over-SSH step if SSH is enabled). Credentials live in GitHub Secrets. |
+| **Git and cPanel** | Run `npm run publish:site` locally to build, audit and push `origin/deploy`. Update the cPanel checkout from that branch. |
+| **GitHub Actions → FTPS** | The manual `Deploy to Momentum Hosting` workflow builds, audits and uploads the output using the repository's FTPS secrets. |
 
 Shared hosting rarely has Node, so the site is always built in CI or locally and never on the server.
 
 Deploy order matters: upload `assets/` first, then the HTML files, so no page ever points at a missing file. The deploy action does this by default for a full sync.
+
+### Git and cPanel
+
+1. Commit the source changes on your working branch and run `npm ci` followed by `npm run publish:site`. The publish command builds from the current working tree and pushes a separate `deploy` commit to `origin`.
+2. In cPanel, check the domain's **Document Root** in **Domains**. In **Git Version Control**, confirm the correct checkout is on `deploy`. Open **Manage → Pull or Deploy → Update from Remote**.
+3. If the checkout is the document root, updating it serves the new files. If the checkout is outside the document root, copy the built files from it to the document root, or upload and extract a ZIP of `build/client/` there. cPanel's **Deploy HEAD Commit** applies only when the checkout has a deployment manifest.
+4. Open the homepage, a service, a work case study, an Insights article, and `/sitemap.xml`. Verify that a missing page returns HTTP 404 and that `/about/index.html` and `/about/` both redirect to `/about`. Submit `https://mediaconsultants.co.ug/sitemap.xml` in Google Search Console and use **URL Inspection → Test Live URL** on key pages.
 
 ## Server rules: `public/.htaccess`
 
@@ -34,7 +42,7 @@ Shipped in `public/`, so it lands in the document root with every build.
 The rules live in [`public/.htaccess`](../../public/.htaccess). In short:
 
 1. Redirect HTTP to HTTPS and `www` to the bare domain (301).
-2. `DirectorySlash Off`, so `/about` is served straight from `/about/index.html`, and `/about/` redirects to `/about`. This keeps one URL per page, matching the canonical tags and the sitemap.
+2. `DirectorySlash Off`, so `/about` is served from its prerendered file. Direct requests to `/about/` and `/about/index.html` redirect to `/about`.
 3. `ErrorDocument 404 /404.html` for a real 404 status.
 4. File types for WebP, WOFF2 and module scripts, which some hosts do not know.
 5. Caching: one year for fingerprinted `.js`, `.css` and `.woff2`; `no-cache` for HTML, XML and text; one week plus a day of `stale-while-revalidate` for photos (`.webp`, `.jpg`, `.svg`); one day for `.png`, `.ico` and `.pdf` (favicons, social image, capability statement).
@@ -49,7 +57,7 @@ Notes:
 
 ### The 404 page
 
-React Router also writes `__spa-fallback.html`, which boots the app client-side. Apache would serve that with status 200, so we don't use it. Instead:
+The build removes React Router’s unused SPA fallback and ships a custom static 404:
 
 1. The 404 route is listed in `prerenderPaths()` as `/404`, so it is prerendered.
 2. `scripts/postbuild.mjs` copies `build/client/404/index.html` to `build/client/404.html`.
@@ -75,17 +83,13 @@ If Momentum turns out not to allow outgoing SMTP, the fallback is **Web3Forms**,
 
 Local testing: PHP 8.5 is installed on the dev machine (via Laravel Herd). Point `MCL_CONTACT_CONFIG` at a config file with `'transport' => 'file'`, run `php -S 127.0.0.1:8099 -t public`, and post JSON to `/api/contact.php`. This was done on 2026-11-25 and confirmed: valid enquiries are accepted and written out; bad input returns 400 with the field names; a filled honeypot or a submission under 3 seconds returns a silent success and sends nothing; a foreign `Origin` returns 403; a name containing a line break plus `Bcc:` produces no extra header; the sixth request in an hour returns 429. **Not yet tested:** real delivery through Momentum's mail system (Phase 7).
 
-## Environment variables (build time)
+## Canonical URLs
 
-| Name | Used for |
-|---|---|
-| `VITE_SITE_URL` | `https://mediaconsultants.co.ug`, used for canonical URLs, Open Graph URLs and the sitemap |
-
-Commit `.env.example`. Never commit `.env`. There's no form access key in the front-end build, because the PHP script holds the secrets server-side.
+The production origin is set in `app/content/site.ts`. The build takes sitemap URLs from the canonical tags in the generated HTML, keeping sitemap and page metadata in sync.
 
 ## CI (GitHub Actions)
 
-On every push and PR: install, typecheck, lint and build, retrying the build once (see the known prerender issues in [01_stack.md](01_stack.md)). On a push to `main`, a second job uploads `build/client/` to the host over FTPS using repository secrets. Lighthouse CI and Playwright are added in Phase 2.
+CI runs type checking, linting, formatting, the build and the production HTML SEO audit on pushes to `main` and pull requests. The FTPS deployment workflow is manual and runs the same build and SEO audit before uploading.
 
 ## Launch steps
 

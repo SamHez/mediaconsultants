@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { useEffect, useId, useRef, useState } from "react"
-import { Link } from "react-router"
+import { Link, NavLink } from "react-router"
 
 import { PillarIcon } from "~/components/shared/pillar-icon"
 import { pillars } from "~/content/services"
@@ -21,16 +21,7 @@ type ServicesMenuProps = {
 
 const CLOSE_DELAY = 140
 
-/**
- * The Services entry in the main navigation: a button that opens a panel with
- * the four practice areas. It opens on hover (with a short grace period so the
- * pointer can cross the gap), on click and on Enter or Space, and closes on
- * Escape, on a click elsewhere, when focus leaves it and when the page changes.
- *
- * It is plain React on purpose. The navigation-menu primitive it replaced added
- * about 80 KB of script to every page for this one dropdown. The panel is
- * always in the HTML, hidden until opened, so its links stay crawlable.
- */
+/** The Services link opens the index. Hover or the adjacent toggle shows its practice areas. */
 export function ServicesMenu({
   triggerClassName,
   current,
@@ -45,16 +36,16 @@ export function ServicesMenu({
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const timer = useRef<number | undefined>(undefined)
-  // True while the panel is open only because the pointer is over it, so the
-  // click that usually follows a hover keeps it open instead of closing it.
-  const openedByHover = useRef(false)
   const panelId = useId()
 
   const cancelClose = () => window.clearTimeout(timer.current)
   const closeSoon = () => {
     cancelClose()
-    openedByHover.current = false
-    timer.current = window.setTimeout(() => setOpenPath(null), CLOSE_DELAY)
+    timer.current = window.setTimeout(() => {
+      if (!document.getElementById(panelId)?.contains(document.activeElement)) {
+        setOpenPath(null)
+      }
+    }, CLOSE_DELAY)
   }
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -77,7 +68,6 @@ export function ServicesMenu({
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse") return
           cancelClose()
-          if (!open) openedByHover.current = true
           setOpen(true)
         }}
         onPointerLeave={(event) => {
@@ -95,35 +85,44 @@ export function ServicesMenu({
           }
         }}
       >
-        <button
-          ref={trigger}
-          type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          data-current={current ? "" : undefined}
-          data-popup-open={open ? "" : undefined}
-          onClick={() => {
-            if (openedByHover.current) {
-              openedByHover.current = false
-              return
-            }
-            setOpen(!open)
-          }}
-          className={cn(
-            triggerClassName,
-            "gap-1 data-popup-open:bg-muted data-popup-open:text-foreground"
-          )}
-        >
-          Services
-          <HugeiconsIcon
-            icon={ArrowDown01Icon}
+        <div className="flex items-center">
+          <NavLink
+            to="/services"
+            end
+            data-current={current ? "" : undefined}
+            onClick={() => {
+              cancelClose()
+              setOpen(false)
+            }}
             className={cn(
-              "size-3 transition-transform duration-300",
-              open && "rotate-180"
+              triggerClassName,
+              "pr-1.5 after:right-1.5 xl:pr-1.5 xl:after:right-1.5"
             )}
-            aria-hidden="true"
-          />
-        </button>
+          >
+            Services
+          </NavLink>
+          <button
+            ref={trigger}
+            type="button"
+            aria-label="Services submenu"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => {
+              cancelClose()
+              setOpen(!open)
+            }}
+            className="grid h-11 w-7 shrink-0 place-items-center rounded-md text-foreground/85 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <HugeiconsIcon
+              icon={ArrowDown01Icon}
+              className={cn(
+                "size-3 transition-transform duration-300",
+                open && "rotate-180"
+              )}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
 
         {/* The outer box carries the padding that bridges the gap to the header
           bar, so the pointer never leaves the menu on the way down. It is

@@ -7,13 +7,10 @@ import { Badge } from "~/components/ui/badge"
 import { photos } from "~/content/images"
 import { formatPostDate, type InsightPost } from "~/content/insights"
 import { getPillar } from "~/content/services"
-import { cn } from "~/lib/utils"
 
 type InsightCardProps = {
   post: InsightPost
   linkLabel: string
-  /** A wide card with the photo beside the text, for the newest post. */
-  feature?: boolean
   headingLevel?: "h2" | "h3"
 }
 
@@ -24,44 +21,26 @@ type InsightCardProps = {
 export function InsightCard({
   post,
   linkLabel,
-  feature = false,
   headingLevel: Heading = "h3",
 }: InsightCardProps) {
   const pillar = getPillar(post.pillar)
 
   return (
-    <article
-      className={cn(
-        "group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover",
-        feature && "lg:grid lg:grid-cols-12"
-      )}
-    >
+    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-card transition-colors duration-200 hover:bg-card-hover">
       <ResponsiveImage
         {...photos[post.cover]}
         alt={post.coverAlt}
         ratio="16/9"
         square
-        className={cn(
-          "[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover/card:[&_img]:scale-105",
-          feature && "lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-80"
-        )}
-        sizes={
-          feature
-            ? "(min-width: 1024px) 760px, 100vw"
-            : "(min-width: 768px) 400px, 100vw"
-        }
+        className="[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover/card:[&_img]:scale-105"
+        sizes="(min-width: 1024px) 410px, (min-width: 640px) 50vw, 100vw"
       />
-      <div
-        className={cn(
-          "flex flex-1 flex-col gap-4 p-6 lg:p-7",
-          feature && "lg:col-span-5 lg:justify-center lg:p-10"
-        )}
-      >
+      <div className="flex flex-1 flex-col gap-4 p-6 lg:p-7">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           {pillar ? <Badge variant="secondary">{pillar.short}</Badge> : null}
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
         </div>
-        <Heading className={feature ? "text-h2" : "text-h3"}>
+        <Heading className="text-h3">
           <Link
             to={`/insights/${post.slug}`}
             className="rounded-sm after:absolute after:inset-0"

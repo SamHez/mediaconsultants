@@ -53,6 +53,21 @@ const known = new Set(pages.map((p) => p.path))
 const titles = new Map()
 const descriptions = new Map()
 
+const internalLinks = new Map()
+
+function sameSiteUrl(href, page) {
+  const url = URL.parse(decode(href), siteUrl + page)
+  return url?.origin === siteUrl ? url : null
+}
+
+function checkAsset(page, href) {
+  const url = sameSiteUrl(href, page)
+  if (!url) return
+  const file = join(root, url.pathname)
+  if (!existsSync(file) || !statSync(file).isFile())
+    fail(page, "missing asset " + url.pathname)
+}
+
 for (const { path, html } of pages) {
   const is404 = path === "/404"
   const meta = (attr, value) =>
@@ -104,7 +119,13 @@ for (const { path, html } of pages) {
   const robots = meta("name", "robots")
   if (is404 && !robots.includes("noindex"))
     fail(path, "404 page must be noindex")
-  if (!is404 && robots.includes("noindex")) fail(path, "page is set to noindex")
+  if (!is404 && /\b(noindex|nofollow|none)\b/i.test(robots))
+    fail(path, "robots meta prevents indexing or following links")
+  for (const [, directives] of html.matchAll(
+    /<meta name="googlebot" content="([^"]*)"/gi
+  ))
+    if (!is404 && /\b(noindex|nofollow|none)\b/i.test(directives))
+      fail(path, "Googlebot-specific meta prevents indexing or following links")
   if (!is404 && !robots.includes("max-image-preview:large"))
     warn(path, "robots meta lacks max-image-preview:large")
 
@@ -122,6 +143,11 @@ for (const { path, html } of pages) {
     fail(path, "og:url does not match the canonical")
   if (!/<html lang="en"/.test(html)) fail(path, 'html lang is not "en"')
   if (!/<meta name="viewport"/.test(html)) fail(path, "no viewport meta")
+  checkAsset(path, meta("property", "og:image"))
+  if (
+    !/<main\b[^>]*>[\s\S]*?<h1\b[^>]*>[\s\S]*?<\/h1>[\s\S]*?<\/main>/.test(html)
+  )
+    fail(path, "the initial HTML has no main content with a page heading")
 
   // ---- Headings: one h1, no skipped levels ----
   const headings = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) =>
@@ -142,7 +168,25 @@ for (const { path, html } of pages) {
     if (!/\balt=/.test(tag)) fail(path, `image without alt: ${src}`)
     if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag))
       fail(path, `image without width and height (layout shift): ${src}`)
+    if (src === "(no src)") fail(path, "image has no source")
+    else checkAsset(path, src)
+    const srcSet = tag.match(/\bsrcset="([^"]*)"/i)?.[1]
+    if (srcSet)
+      for (const candidate of srcSet.split(","))
+        checkAsset(path, candidate.trim().split(/\s+/)[0])
   }
+  for (const tag of html.match(/<link\b[^>]*>/g) ?? []) {
+    if (
+      !/\brel="(?:stylesheet|modulepreload|preload|icon|apple-touch-icon)"/.test(
+        tag
+      )
+    )
+      continue
+    const href = tag.match(/\bhref="([^"]+)"/)?.[1]
+    if (href) checkAsset(path, href)
+  }
+  for (const [, src] of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g))
+    checkAsset(path, src)
 
   // ---- Structured data: valid JSON with a type ----
   const blocks = [
@@ -163,8 +207,13 @@ for (const { path, html } of pages) {
   }
   if (!is404 && !types.includes("Organization"))
     fail(path, "no Organization JSON-LD")
-  if (path.startsWith("/insights/") && !types.includes("Article"))
+  if (/^\/insights\/[^/]+$/.test(path) && !types.includes("Article"))
     fail(path, "an insight post needs Article JSON-LD")
+  if (
+    /^\/insights(?:\/page\/\d+)?$/.test(path) &&
+    !types.includes("CollectionPage")
+  )
+    fail(path, "an Insights listing needs CollectionPage JSON-LD")
   if (path.startsWith("/services/") && !types.includes("Service"))
     fail(path, "a service page needs Service JSON-LD")
   if (
@@ -176,13 +225,32 @@ for (const { path, html } of pages) {
     warn(path, "no BreadcrumbList JSON-LD")
 
   // ---- Internal links point at pages that exist ----
-  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
-    const target = href.split("#")[0].split("?")[0].replace(/\/$/, "") || "/"
-    if (known.has(target)) continue
-    if (existsSync(join(root, target))) continue // a file such as the PDF
-    fail(path, `link to ${href} has no page or file behind it`)
+  const destinations = new Set()
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
+    const url = sameSiteUrl(href, path)
+    if (!url) continue
+    const target = url.pathname.replace(/\/$/, "") || "/"
+    if (known.has(target)) {
+      destinations.add(target)
+      continue
+    }
+    const file = join(root, target)
+    if (existsSync(file) && statSync(file).isFile()) continue
+    fail(path, "link to " + href + " has no page or file behind it")
+  }
+  internalLinks.set(path, destinations)
+}
+
+// Follow the prerendered anchor links from the homepage to detect orphan URLs.
+const reachable = new Set(["/"])
+for (const path of reachable) {
+  for (const target of internalLinks.get(path) ?? []) {
+    if (target !== "/404") reachable.add(target)
   }
 }
+for (const path of known)
+  if (path !== "/404" && !reachable.has(path))
+    fail(path, "unreachable from the homepage through HTML links")
 
 // ---- Duplicates across pages ----
 for (const [title, where] of titles)
@@ -196,13 +264,21 @@ const sitemap = existsSync(join(root, "sitemap.xml"))
   ? readFileSync(join(root, "sitemap.xml"), "utf8")
   : ""
 if (!sitemap) fail("sitemap.xml", "missing")
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  ([, href]) => decode(href)
+)
+const expectedUrls = new Set()
 for (const { path } of pages) {
   if (path === "/404") continue
-  const loc = path === "/" ? siteUrl : `${siteUrl}${path}`
-  if (!sitemap.includes(`<loc>${loc}</loc>`))
-    fail("sitemap.xml", `does not list ${loc}`)
+  const loc = path === "/" ? siteUrl : siteUrl + path
+  expectedUrls.add(loc)
+  if (!sitemapUrls.includes(loc)) fail("sitemap.xml", "does not list " + loc)
 }
-if (sitemap.includes("/404<")) fail("sitemap.xml", "lists the 404 page")
+for (const url of new Set(sitemapUrls))
+  if (!expectedUrls.has(url))
+    fail("sitemap.xml", "lists a non-indexable URL: " + url)
+if (new Set(sitemapUrls).size !== sitemapUrls.length)
+  fail("sitemap.xml", "lists duplicate URLs")
 
 const robotsTxt = existsSync(join(root, "robots.txt"))
   ? readFileSync(join(root, "robots.txt"), "utf8")
@@ -210,6 +286,14 @@ const robotsTxt = existsSync(join(root, "robots.txt"))
 if (!robotsTxt.includes(`Sitemap: ${siteUrl}/sitemap.xml`))
   fail("robots.txt", "does not point to the sitemap")
 if (!existsSync(join(root, "404.html"))) fail("404.html", "missing")
+if (!existsSync(join(root, ".htaccess")))
+  fail(".htaccess", "missing from the deployment")
+if (existsSync(join(root, "__spa-fallback.html")))
+  fail(
+    "__spa-fallback.html",
+    "unused fallback must be excluded from deployment"
+  )
+
 if (!existsSync(join(root, "llms.txt"))) warn("llms.txt", "missing")
 
 // ---- Report ----

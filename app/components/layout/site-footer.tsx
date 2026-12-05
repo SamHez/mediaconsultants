@@ -132,7 +132,7 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex items-center justify-between gap-6 pb-8 text-sm text-surface-inverse-foreground/70">
+      <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-8 text-sm text-surface-inverse-foreground/70">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-8">
           <p>
             © {year} {site.name}. All rights reserved.
@@ -141,6 +141,18 @@ export function SiteFooter() {
             Privacy policy
           </Link>
         </div>
+        <p>
+          Powered by{" "}
+          <a
+            href="https://swavemedia.co/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm font-medium text-surface-inverse-foreground underline decoration-brand-accent/60 underline-offset-4 hover:text-brand-accent"
+          >
+            Swave Media
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </Container>
     </footer>
   )

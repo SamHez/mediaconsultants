@@ -3,7 +3,7 @@
 export const contactPage = {
   header: {
     eyebrow: "Contact MCL",
-    title: "Tell us about your project",
+    title: "Get in Touch Today",
     lead: "Send a brief and we will come back to you. You can also call, WhatsApp or visit our Kampala office.",
   },
   details: {

@@ -15,13 +15,7 @@ type FooterCtaProps = {
   briefHref?: string
 }
 
-/**
- * The closing call to action: a rounded peach panel inside the content width,
- * just above the navy footer, so the page doesn't end on two navy blocks.
- * Heading and a line on the left; the navy main button and WhatsApp on the
- * right.
- * Every page ends with it except Contact.
- */
+/** The closing call to action shared across the site. */
 export function FooterCta({
   id,
   title = closingCta.title,
@@ -31,37 +25,44 @@ export function FooterCta({
   return (
     <section aria-labelledby={id} className="py-(--section-y-compact)">
       <Container>
-        <div className="grid reveal gap-10 rounded-xl bg-surface-accent px-6 py-12 text-foreground sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-16 lg:py-16">
-          <div className="flex flex-col gap-4 lg:col-span-6">
+        <div
+          data-tone="inverse"
+          className="closing-cta reveal relative isolate grid items-center gap-7 overflow-hidden rounded-[1rem] px-6 py-10 text-white sm:px-10 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:px-16 lg:py-16"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -bottom-44 -z-10 size-96 rounded-full border border-white/15 ring-[2.75rem] ring-white/5"
+          />
+          <div className="flex flex-col gap-4">
             <h2 id={id} className="max-w-heading text-h2">
               {title}
             </h2>
-            <p className="max-w-md text-muted-foreground">{lead}</p>
+            <p className="max-w-md text-lead text-white/90">{lead}</p>
           </div>
-          <div className="flex flex-col items-start gap-5 lg:col-span-6 lg:items-end">
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <ButtonLink href={briefHref} size="lg">
-                {closingCta.primaryLabel}
-                <HugeiconsIcon
-                  icon={ArrowRight02Icon}
-                  data-icon="inline-end"
-                  aria-hidden="true"
-                />
-              </ButtonLink>
-              <ButtonLink
-                href={site.phone.whatsapp}
-                external
-                size="lg"
-                variant="outline"
-              >
-                <HugeiconsIcon
-                  icon={WhatsappIcon}
-                  className="text-whatsapp"
-                  aria-hidden="true"
-                />
-                {closingCta.secondaryLabel}
-              </ButtonLink>
-            </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <ButtonLink
+              href={briefHref}
+              size="lg"
+              variant="inverse"
+              className="focus-visible:ring-white focus-visible:ring-offset-transparent"
+            >
+              {closingCta.primaryLabel}
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                data-icon="inline-end"
+                aria-hidden="true"
+              />
+            </ButtonLink>
+            <ButtonLink
+              href={site.phone.whatsapp}
+              external
+              size="lg"
+              variant="inverse-outline"
+              className="focus-visible:ring-white focus-visible:ring-offset-transparent"
+            >
+              <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
+              {closingCta.secondaryLabel}
+            </ButtonLink>
           </div>
         </div>
       </Container>

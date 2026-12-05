@@ -63,7 +63,7 @@ export function ClientMarquee({ id, title, partners }: ClientMarqueeProps) {
       <h2 id={id} className="reveal text-center text-h2">
         {title}
       </h2>
-      <div className="mt-6 reveal-2 overflow-hidden py-2 motion-safe:marquee-fade">
+      <div className="reveal-2 mt-6 overflow-hidden py-2 motion-safe:marquee-fade">
         <div className="flex w-max animate-marquee pause-on-hover motion-reduce:mx-auto motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center">
           <LogoList partners={partners} />
           <LogoList partners={partners} hidden />

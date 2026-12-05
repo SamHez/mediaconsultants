@@ -8,16 +8,27 @@ DirectorySlash Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Protect dot directories when the build is served from a Git checkout.
+  RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L]
+
   # 1. One hostname, always HTTPS.
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://mediaconsultants.co.ug%{REQUEST_URI} [L,R=301]
 
-  # 2. One URL per page: /about/ redirects to /about.
+  # 2. Send public error aliases to the 404 handler. Allow its internal request.
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^(?:404(?:/index\.html|\.html)?/?|__spa-fallback\.html)$ - [R=404,L]
+
+  # 3. Distinguish a direct request for index.html from our internal rewrite.
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s])
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(?:index\.html|(.+)/index\.html)$ /$1 [R=301,L,NE]
+
   RewriteCond %{REQUEST_URI} !^/$
   RewriteRule ^(.+)/$ /$1 [L,R=301]
 
-  # 3. Serve /about from the prerendered /about/index.html.
+  # Serve /about from the prerendered /about/index.html.
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.+)$ /$1/index.html [L]
 </IfModule>

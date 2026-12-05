@@ -15,6 +15,7 @@ type FaqListProps = {
   title?: string
   lead?: string
   link?: { label: string; href: string }
+  showArrow?: boolean
 }
 
 /** Uses the same questions and answers as the FAQPage structured data. */
@@ -25,25 +26,36 @@ export function FaqList({
   title = "Common questions",
   lead,
   link,
+  showArrow = false,
 }: FaqListProps) {
   return (
     <Section aria-labelledby={id} spacing="compact">
       <div className="grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-[minmax(14rem,2fr)_3fr]">
-        <div className="flex flex-col items-start justify-center gap-3 border-b bg-surface-accent p-6 md:border-r md:border-b-0 lg:p-9">
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h2 id={id} className="text-h2">
-            {title}
-          </h2>
-          {lead ? (
-            <p className="max-w-xs text-muted-foreground">{lead}</p>
-          ) : null}
-          {link ? (
-            <ArrowLink href={link.href} className="mt-1">
-              {link.label}
-            </ArrowLink>
-          ) : null}
+        <div className="flex flex-col justify-center border-b bg-surface-accent p-6 md:border-r md:border-b-0 lg:p-9">
+          <div className="reveal flex flex-col items-start gap-3">
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            <h2 id={id} className="text-h2">
+              {title}
+            </h2>
+            {lead ? (
+              <p className="max-w-xs text-muted-foreground">{lead}</p>
+            ) : null}
+            {link ? (
+              <ArrowLink href={link.href} className="mt-1">
+                {link.label}
+              </ArrowLink>
+            ) : null}
+            {showArrow ? (
+              <span
+                aria-hidden="true"
+                className="reveal-draw mt-1 ml-8 h-11 w-16 rotate-65 text-brand-accent-strong md:ml-0 md:h-12 md:w-20 md:rotate-0 md:self-end"
+              >
+                <span className="hand-arrow block size-full" />
+              </span>
+            ) : null}
+          </div>
         </div>
-        <Accordion keepMounted className="gap-2 p-3 sm:p-4 lg:p-5">
+        <Accordion keepMounted className="reveal-2 gap-2 p-3 sm:p-4 lg:p-5">
           {faqs.map((faq) => (
             <AccordionItem
               key={faq.question}

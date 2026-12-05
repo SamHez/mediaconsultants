@@ -22,8 +22,10 @@ jobs:
       # (known issues #15255 and #15745), so the build is retried once.
       - name: Build
         run: npm run build || (echo "Build failed, retrying once" && npm run build)
+      - run: npm run seo
       - uses: actions/upload-artifact@v4
         with:
           name: site
           path: build/client
+          include-hidden-files: true
           retention-days: 14

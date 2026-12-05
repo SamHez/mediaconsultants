@@ -1,7 +1,7 @@
 // Relative import on purpose: react-router.config.ts loads this file before
 // Vite sets up the "~/" alias, so "~/" paths do not resolve here.
 import { caseStudies } from "../content/case-studies"
-import { postsByDate } from "../content/insights"
+import { insightPages, postsByDate } from "../content/insights"
 import { pillars } from "../content/services"
 
 /** Pages that appear in the sitemap. */
@@ -13,7 +13,7 @@ export function sitemapPaths(): string[] {
     ...pillars.map((p) => `/services/${p.slug}`),
     "/work",
     ...caseStudies.map((s) => `/work/${s.slug}`),
-    "/insights",
+    ...insightPages.map(({ path }) => path),
     ...postsByDate.map((p) => `/insights/${p.slug}`),
     "/contact",
     "/privacy",
